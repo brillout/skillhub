@@ -31,7 +31,7 @@ link for them to approve, then run it again.
 | `seo internal-links --site <site>` or `--url <url>` | `seo_internal_links` | Links to add across a site, or to one page |
 | `seo lint <files>` or `--url <url>` | `seo_lint` | Lines in a draft, title, description or live page that read as AI-written, each with a fix; `--only ai` for AI patterns alone; no sign-in |
 | `seo feedback` | `seo_feedback` | Send a bug or idea about these tools, with your proposed fix, to the maintainer; show the person the text and send only if they agree |
-| `seo sites` | `seo_sites` | The properties the person can read |
+| `seo sites` | `seo_sites` | The properties the person can read, and their plan's usage left |
 | `seo site new <folder>`, then `seo site guide <step>` | CLI only | Build a new data-driven site on Astro and Cloudflare, one step at a time. Its build runs `seo site check` |
 
 Each result ends with the command to run next. Start small and ask for more:
@@ -79,6 +79,9 @@ quota, and reuses saved inspections up to 7 days old, so paging or `--detail
 full` costs no quota. Run it once for a baseline and keep the full result (`--detail full`).
 Run it again each week with the same number and compare by URL and reason: a
 new reason, or a URL that moved to fix, is what to report.
+404s in Search Console are normal and don't hurt rankings: act only on the
+ones labelled fix, and never block removed URLs in robots.txt or redirect them
+to the home page.
 `seo` keeps no history, so you store the results. Once this runs weekly, the
 person can turn off Search Console's indexing emails. For one URL from such an
 email, run `seo page --url <url>`.
