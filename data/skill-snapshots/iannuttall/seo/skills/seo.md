@@ -21,12 +21,12 @@ link for them to approve, then run it again.
 |---|---|---|
 | `seo next --site <site>` | `seo_next` | The next step in the SEO loop for the site, with its jobs; start here when asked to work on a site's SEO |
 | `seo report --site <site>` | `seo_report` | Search Console overview and sections; with no site, last week across the sites in the weekly site audit; `--section teardown` when asked to write a teardown of any site |
-| `seo page --url <url>` | `seo_page` | One URL: live page, index status, queries |
+| `seo page --url <url>` | `seo_page` | One URL: live page, index status, queries, Core Web Vitals from real Chrome users |
 | `seo compare --site <site> --date <date>` | `seo_compare` | Before and after a date, with Google updates |
 | `seo index --site <site>` | `seo_index` | Google's indexing reasons, labelled, and pages that lost their clicks |
 | `seo submit <url...>`, `--indexmysite` | `seo_submit` | Ask Bing and others to crawl pages (IndexNow, free, after `seo submit key <site>`), or send them to Google with Index My Site (the person's credits; quote first, send with `--yes` or `confirm: true` only after they agree) |
-| `seo research <action>` | `seo_research` | Keywords, keyword ideas, SERP (organic position, mobile) and SERP overlap, whether Google indexed any URL (`index_check`), top pages, competitors, backlinks, pages by backlinks, link gaps, AI answer citations, link and listicle targets (`--pages`, or `ai_answers` with competitors), for a site, subfolder (`example.com/blog/`) or page; provider optional; next pages are free for a day |
-| `seo data --site <site>` | `seo_data` | Raw Search Console, Bing, Clicky, Simple Analytics or Google Analytics rows |
+| `seo research <action>` | `seo_research` | Keywords, keyword ideas, SERP (organic position, mobile), SERP overlap and keyword clusters for a page plan (`serp_overlap` with 11 to 1,000 keywords), whether Google indexed any URL (`index_check`), top pages, competitors, backlinks, pages by backlinks, link gaps, AI answer citations, link and listicle targets (`--pages`, or `ai_answers` with competitors), local search from a city (`--location`) with the local pack, Google Maps rank grids (`maps_grid`) and Google Business Profile comparisons (`business_profile`), for a site, subfolder (`example.com/blog/`) or page; provider optional; next pages are free for a day |
+| `seo data --site <site>` | `seo_data` | Raw Search Console, Bing, Clicky, Simple Analytics or Google Analytics rows, including the site's own search terms |
 | `seo crawl --url <url>` | `seo_crawl` | Technical issues across a site |
 | `seo internal-links --site <site>` or `--url <url>` | `seo_internal_links` | Links to add across a site, or to one page |
 | `seo lint <files>` or `--url <url>` | `seo_lint` | Lines in a draft, title, description or live page that read as AI-written, each with a fix; `--only ai` for AI patterns alone; no sign-in |
