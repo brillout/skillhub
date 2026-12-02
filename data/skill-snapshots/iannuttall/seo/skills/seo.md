@@ -1,6 +1,6 @@
 ---
 name: seo
-description: SEO and AEO for a business, run by its AI agent from its own data. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO or AEO question, such as getting found in Google and named in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
+description: SEO, AEO and AI SEO for a business, run by its AI agent from its own data. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO, AEO or AI SEO question, such as getting found in Google and named in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
 ---
 
 # seo
@@ -20,7 +20,7 @@ link for them to approve, then run it again.
 | CLI | MCP tool | Returns |
 |---|---|---|
 | `seo next --site <site>` | `seo_next` | The next step in the SEO loop for the site, with its jobs; start here when asked to work on a site's SEO |
-| `seo report --site <site>` | `seo_report` | Search Console overview and sections; with no site, last week across the sites in the weekly site audit; `--section teardown` when asked to write a teardown of any site |
+| `seo report --site <site>` | `seo_report` | Search Console overview and sections; with no site, last week across the sites in the weekly site audit; `--section teardown` when asked to reverse-engineer a site or write a teardown of any site |
 | `seo page --url <url>` | `seo_page` | One URL: live page, index status, queries, Core Web Vitals from real Chrome users |
 | `seo compare --site <site> --date <date>` | `seo_compare` | Before and after a date, with Google updates |
 | `seo index --site <site>` | `seo_index` | Google's indexing reasons, labelled, and pages that lost their clicks |
@@ -32,6 +32,7 @@ link for them to approve, then run it again.
 | `seo lint <files>` or `--url <url>` | `seo_lint` | Lines in a draft, title, description or live page that read as AI-written, each with a fix; `--only ai` for AI patterns alone; no sign-in |
 | `seo feedback` | `seo_feedback` | Send a bug or idea about these tools, with your proposed fix, to the maintainer; show the person the text and send only if they agree |
 | `seo sites` | `seo_sites` | The properties the person can read, and their plan's usage left |
+| `seo account` | `seo_account` | Everything the account page does: connections, audited sites, alerts, plan and billing. `connect` returns a link where the person signs in or types a key. Never ask for a key, password or token in the chat |
 | `seo site new <folder>`, then `seo site guide <step>` | CLI only | Build a new data-driven site on Astro and Cloudflare, one step at a time. Its build runs `seo site check` |
 
 Each result ends with the command to run next. Start small and ask for more:
@@ -55,6 +56,12 @@ Record a change made outside the loop with
 `--mark fixed --suggestion <page URL> --fixed-on <day>`. To run on a
 schedule, use the run prompt from `seo next --autopilot` (`autopilot`) as
 written.
+
+AI answers to the site's questions also show the searches ChatGPT ran
+before answering (fan-out); the other engines do not report theirs. Judge
+a search by how often it comes back across checks and questions, never
+by one answer, and cover it with a section or a page for a group of
+them, never one page per search.
 
 ## Issues kept between sessions
 
