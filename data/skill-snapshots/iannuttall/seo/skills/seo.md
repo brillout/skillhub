@@ -1,6 +1,6 @@
 ---
 name: seo
-description: SEO, AEO and AI SEO for a business, run by its AI agent from its own data. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO, AEO or AI SEO question, such as getting found in Google and named in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
+description: SEO, AEO and AI SEO for a business, run by its AI agent from its own data. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO, AEO or AI SEO question, such as getting found in Google and mentioned in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
 ---
 
 # seo
@@ -45,7 +45,9 @@ When the person asks you to use `seo` or improve a site's SEO without a
 narrower question, run `seo next`. It keeps the site's business context
 (what it sells, who buys, conversion pages) and its issues list, and returns one
 step, such as research the business context, unblock pages, improve pages that rank,
-or plan new pages and earn links. Do the step's jobs, ask the person before anything goes
+or plan new pages and earn links. `--history` (`history`) reads the
+saved context and its earlier versions without changing anything;
+`--context` only saves. Do the step's jobs, ask the person before anything goes
 live, mark each job, then run `seo next` again. The project's own rules come first, so a job that breaks one is
 dismissed with the rule as the reason.
 
