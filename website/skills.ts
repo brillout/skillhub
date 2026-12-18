@@ -231,6 +231,51 @@ export function crumbsHtml(repo: string, ...more: string[]): string {
   return `<p class="crumbs">${links.join(` <span aria-hidden="true">/</span> `)}</p>`;
 }
 
+/** GitHub's mark: Octicons' mark-github. */
+const GITHUB_MARK = `<svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>`;
+
+/** Downloads, which skills.sh counts: the icon of the Downloads tiles (see prop-icons.ts). */
+const DOWNLOAD_MARK = `<svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.75 6.75 8 10l3.25-3.25M2.25 11v1.5c0 .7.55 1.25 1.25 1.25h9c.7 0 1.25-.55 1.25-1.25V11" /></svg>`;
+
+/** A link of the card beside a page's name: an icon, a word, and what it leads to in its tooltip. */
+export interface TitleLink {
+  href: string;
+  icon: "github" | "skills.sh";
+  text: string;
+  title: string;
+}
+
+/**
+ * A page's name, under its crumbs, and beside it one card: its links over its thumbs and Save. The
+ * first link is its owner's, with their GitHub avatar, which every owner of the catalog has. The
+ * links were a line of their own under the install command, and the buttons alone beside the name.
+ */
+export function titleRowHtml(
+  repo: string,
+  crumbs: string,
+  name: string,
+  links: TitleLink[],
+  actions: string,
+): string {
+  const owner = ownerName(repo);
+  const avatar = `<img class="owner-avatar" src="https://avatars.githubusercontent.com/${encodeURIComponent(repo.split("/")[0])}?s=40" alt="" width="18" height="18" referrerpolicy="no-referrer" />`;
+  const items = [
+    `<a href="${ownerHref(repo)}" title="All skills from ${esc(owner)}">${avatar}${esc(owner)}</a>`,
+    ...links.map(
+      (l) =>
+        `<a href="${esc(l.href)}" title="${esc(l.title)}">${l.icon === "github" ? GITHUB_MARK : DOWNLOAD_MARK}${esc(l.text)}</a>`,
+    ),
+  ];
+  return `
+    <div class="title-row">
+      <div class="title-main">${crumbs}<h1>${name}</h1></div>
+      <div class="title-card">
+        <p class="title-links">${items.join("")}</p>
+        <div class="title-actions">${actions}</div>
+      </div>
+    </div>`;
+}
+
 /** A TLDR's glance as a list of labelled facts, or its first `max` items. */
 export function glanceHtml(glance: Tldr["glance"], max = glance.length): string {
   const items = glance

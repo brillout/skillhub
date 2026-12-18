@@ -9,13 +9,13 @@ import {
   installsOf,
   NUMBER_LABELS,
   publishedOf,
-  repoHref,
   repoKey,
   repoName,
   skillHref,
   skillsOf,
   starsOf,
   tldrHtml,
+  titleRowHtml,
   weekOf,
 } from "../../skills.ts";
 import type { ClientSkill as Skill } from "../../client-data.ts";
@@ -97,25 +97,32 @@ export default function Page(pageContext: PageContextServer): string {
   const repo = repoKey(b);
   return `
     <div class="page skill-page bundle-page">
-      <div class="head-card">
-        <div class="head-main">
-          ${crumbsHtml(repo)}
-          <div class="title-row"><h1>${esc(b.agentReview.name)} <span class="kind">Bundle of ${plural(b.agentReview.skills.length, "skill")}</span></h1><div class="title-actions">${thumbsHtml(saveKey("bundle", b.id), b.agentReview.name)}${saveButton(saveKey("bundle", b.id), b.agentReview.name)}</div></div>
-          ${
-            b.agentReview.tldr?.glance.length
-              ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(b.agentReview.tldr.glance)}</section>`
-              : `<p class="lede">${textHtml(b.agentReview.description)}</p>`
-          }
-        </div>
-        <div class="get" id="install">
-          ${b.agentReview.install
-            .map(
-              ({ label, command }, i) =>
-                `<p class="install-label" id="install-${i + 1}">${esc(label)}</p><div class="install"><code>${commandHtml(command)}</code>${copyButton(command, `install-${i + 1}`)}</div>`,
-            )
-            .join("")}
-          <p class="links"><a href="https://github.com/${esc(repo)}">Source on GitHub</a><a href="${repoHref(repo)}">All skills from ${esc(repoName(repo))}</a></p>
-        </div>
+      ${titleRowHtml(
+        repo,
+        crumbsHtml(repo),
+        `${esc(b.agentReview.name)} <span class="kind">Bundle of ${plural(b.agentReview.skills.length, "skill")}</span>`,
+        [
+          {
+            href: `https://github.com/${repo}`,
+            icon: "github",
+            text: "GitHub",
+            title: "Its source on GitHub",
+          },
+        ],
+        `${thumbsHtml(saveKey("bundle", b.id), b.agentReview.name)}${saveButton(saveKey("bundle", b.id), b.agentReview.name)}`,
+      )}
+      ${
+        b.agentReview.tldr?.glance.length
+          ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(b.agentReview.tldr.glance)}</section>`
+          : `<p class="lede">${textHtml(b.agentReview.description)}</p>`
+      }
+      <div class="get" id="install">
+        ${b.agentReview.install
+          .map(
+            ({ label, command }, i) =>
+              `<p class="install-label" id="install-${i + 1}">${esc(label)}</p><div class="install"><code>${commandHtml(command)}</code>${copyButton(command, `install-${i + 1}`)}</div>`,
+          )
+          .join("")}
       </div>
       ${b.agentReview.tldr ? tldrHtml(b.agentReview.tldr, "the repo", b.skew) : ""}
       ${tiles(b)}

@@ -3779,38 +3779,8 @@ h3 + .cloud {
   text-decoration: underline;
 }
 
-/*
- * A skill's or a bundle's head: one sheet, what it is over how to get it. Its foot is how to install
- * it, a band in code's color under a rule, with the links to where it comes from. Under the TLDR, as
- * it was, ten lines of prose and more, the command was at the first screen's bottom edge on a
- * laptop, or under it.
- */
-.head-card {
-  margin: 0 0 24px;
-  border-radius: 8px;
-  background: var(--paper);
-  box-shadow: var(--shadow-border);
-}
-
-.head-main {
-  padding: 20px 24px 24px;
-}
-
-/* The sheet's own padding is the room under its last part, whatever that is: a fact, a note. */
-.head-main > :last-child,
-.head-main > :last-child > .glance {
-  margin-bottom: 0;
-}
-
-.head-card .get {
-  padding: 16px 24px;
-  border-top: 1px solid var(--rule);
-  border-radius: 0 0 8px 8px;
-  background: var(--paper-2);
-}
-
-.head-card .links {
-  margin: 12px 0 0;
+.skill-page .get {
+  margin-top: 24px;
 }
 
 .in-bundle {
@@ -5255,63 +5225,100 @@ html[data-logged-in]:not([data-account]) .account::before {
 }
 
 /*
- * A page's name, which wraps, with its thumbs and Save button top right, beside it, as in a row of
- * the list: under a long name that took the whole line, the button was on a line of its own, at the
- * left.
+ * A page's crumbs and name, which wraps, and top right, beside them, one card: its links, an icon
+ * each, over its thumbs and Save. The links were a line of their own under the install command, and
+ * the buttons alone beside the name.
  *
- * Beside them the name keeps its longest word whole, which is what its least width is, no wider
- * than the page: a name with a word too long for what the buttons leave, 182px on a phone, takes
- * the line, and they go under it, still at the right. Squeezed into what they left, it broke inside
- * the word, "implementatio" over "n": on 16 skills' pages at 390px, 90 at 360px, and two in five
- * at 320px.
+ * Beside the card the name keeps its longest word whole, which is what its least width is, no wider
+ * than the page: a name with a word too long for what the card leaves takes the line, and the card
+ * goes under it. Squeezed into what the buttons left, it broke inside the word, "implementatio" over
+ * "n": on 16 skills' pages at 390px, 90 at 360px, and two in five at 320px.
  */
 .title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 16px 24px;
   margin: 0 0 8px;
 }
 
-.page .title-row h1 {
+.title-main {
   flex: 1;
   max-width: 100%;
+}
+
+.page .title-row h1 {
   margin: 0;
   overflow-wrap: break-word;
 }
 
-/* Its buttons, together: where the name takes the line they go under it as one, at the right. */
-.title-actions {
+.title-card {
   display: flex;
   flex: none;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+}
+
+/* Where it comes from: quieter than the page's links, as the crumbs are, an icon leading each. */
+.title-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.title-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.title-links a:hover {
+  color: var(--garnet-text);
+  text-decoration: underline;
+}
+
+.link-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The owner's GitHub avatar: an outline, in case it's as light as the card. */
+.owner-avatar {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--image-outline);
+}
+
+.title-actions {
+  display: flex;
   gap: 16px;
-  margin-left: auto;
 }
 
-/* Centered on the name's first line: 41px tall, the buttons 33px. */
-.title-row :is(.save, .thumbs) {
-  margin-top: 4px;
-}
-
-/* On a phone the name's line is 28px, shorter than the buttons, which mustn't make it taller. */
-@media (max-width: 900px) {
-  .title-row :is(.save, .thumbs) {
-    margin-top: -3px;
-    margin-bottom: -3px;
+/* Up to a small tablet's width, the card goes under the name, which has the line to itself: beside
+   it, a name was left a third of the line, "human-" over "parsable", and a name of several short
+   words stacked up to seven lines high, beside as much of nothing under the card. */
+@media (max-width: 600px) {
+  .title-main {
+    flex-basis: 100%;
   }
 }
 
 @media (max-width: 480px) {
-  /*
-   * A page's name has the line to itself unless it fits on one beside its buttons, which then go
-   * under it, at the right: a name of several short words, each of which fits what the buttons
-   * leave, 182px, stacked up to seven lines high in it, beside as much of nothing under them.
-   */
-  .page .title-row h1 {
-    flex-basis: auto;
-  }
-
   /* The tags' table's first column is as wide as its longest word, Publisher, not a fixed 112px
      of a phone's 288: category:software-engineering then keeps its line. */
   .tag-detail th {
@@ -5384,14 +5391,5 @@ html[data-logged-in]:not([data-account]) .account::before {
 
   .queue-repo::after {
     inset: -2px -4px -10px;
-  }
-}
-
-/* On a phone, the buttons beside a page's name, as tall as a finger needs, still don't make the
-   name's line taller: see .title-row above. */
-@media (pointer: coarse) and (max-width: 900px) {
-  .title-row :is(.save, .thumbs) {
-    margin-top: -8px;
-    margin-bottom: -8px;
   }
 }

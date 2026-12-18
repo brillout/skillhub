@@ -18,7 +18,6 @@ import {
   installCommand,
   NUMBER_LABELS,
   publishedOf,
-  repoHref,
   repoKey,
   repoName,
   short,
@@ -27,6 +26,8 @@ import {
   tagInfo,
   tagsOf,
   tldrHtml,
+  titleRowHtml,
+  type TitleLink,
 } from "../../skills.ts";
 import type { Skill, SkillMd } from "../../../data/types.ts";
 import { github } from "../../github.ts";
@@ -120,11 +121,25 @@ export default function Page(pageContext: PageContextServer): string {
   const gh = github(s);
   const sh = s["skills.sh"];
   const state = s.skillMd;
-  const links = [
+  const repo = repoKey(s);
+  const links: TitleLink[] = [
+    {
+      href: `https://github.com/${gh.repo}${gh.dir ? `/tree/HEAD/${encodeURI(gh.dir)}` : ""}`,
+      icon: "github",
+      text: "GitHub",
+      title: "Its source on GitHub",
+    },
     // A skill skills.sh doesn't list yet has no page there.
-    ...(sh.unlisted ? [] : [`<a href="${esc(sh.url)}">skills.sh page</a>`]),
-    `<a href="https://github.com/${esc(gh.repo)}${gh.dir ? `/tree/HEAD/${esc(encodeURI(gh.dir))}` : ""}">Source on GitHub</a>`,
-    `<a href="${repoHref(repoKey(s))}">All skills from ${esc(repoName(repoKey(s)))}</a>`,
+    ...(sh.unlisted
+      ? []
+      : [
+          {
+            href: sh.url,
+            icon: "skills.sh" as const,
+            text: "skills.sh",
+            title: "Its page on skills.sh, which counts its downloads",
+          },
+        ]),
   ];
   const bundle = bundleOf.get(s.id)?.bundle;
   // A skill that only works inside its bundle is installed with it: its page says "Install <the
@@ -136,36 +151,38 @@ export default function Page(pageContext: PageContextServer): string {
       ? // What it installs first, then where: after a label that has its own colon or semicolon,
         // as one in two has, ": installs …" ran on, "…headless Chromium: installs Claude SEO".
         `<p class="install-label">Installs <a href="${bundleHref(whole.id)}">${esc(whole.agentReview.name)}</a>, the bundle it works in. ${esc(glanceEnd(with_.label))}</p>
-        <div class="install"><code>${commandHtml(with_.command)}</code>${copyButton(with_.command)}</div>`
+        <div class="install"><code>${commandHtml(with_.command)}</code>${copyButton(with_.command)}</div>
+        ${whole.agentReview.install.length > 1 ? `<p class="links"><a href="${bundleHref(whole.id)}#install">Other ways to install it</a></p>` : ""}`
       : `<div class="install"><code>${commandHtml(installCommand(s))}</code>${copyButton(installCommand(s))}</div>`;
-  if (whole && whole.agentReview.install.length > 1)
-    links.unshift(`<a href="${bundleHref(whole.id)}#install">Other ways to install it</a>`);
   // What calls for a look before installing, such as a republished skill's flag, which says to
   // distrust its ranking: up here, before its command and its numbers, as its preview has it and as
   // its row says down its left edge. In the tags' table alone, it came after them all.
   const cautions = s.agentReview.tags.filter((t) => CAUTION.includes(t) && tagInfo.has(t));
-  // The page's head, one sheet: what it is, then how to get it, on a laptop's first screen. See
-  // .head-card in style.css.
+  // Its command right under what it is, on a laptop's first screen: under its TLDR, ten lines of
+  // prose and more, it was at that screen's bottom edge, or under it.
   return `
     <div class="page skill-page">
-      <div class="head-card">
-        <div class="head-main">
-          ${crumbsHtml(repoKey(s), ...(bundle ? [`<a href="${bundleHref(bundle.id)}">${esc(bundle.agentReview.name)}</a> bundle`] : []))}
-          <div class="title-row"><h1>${esc(s.name)}</h1><div class="title-actions">${thumbsHtml(saveKey("skill", s.id), s.name)}${saveButton(saveKey("skill", s.id), s.name)}</div></div>
-          ${
-            s.agentReview.tldr?.glance.length
-              ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(s.agentReview.tldr.glance)}</section>`
-              : `<p class="lede">${textHtml(s.agentReview.description)}</p>`
-          }
-          ${inBundle(s)}
-          ${cautions.map((t) => `<p class="note">${esc(tagInfo.get(t) ?? "")}</p>`).join("")}
-          ${s.agentReview.note ? `<p class="note">${textHtml(s.agentReview.note)}</p>` : ""}
-        </div>
-        <div class="get">
-          ${get}
-          <p class="links">${links.join("")}</p>
-        </div>
-      </div>
+      ${titleRowHtml(
+        repo,
+        crumbsHtml(
+          repo,
+          ...(bundle
+            ? [`<a href="${bundleHref(bundle.id)}">${esc(bundle.agentReview.name)}</a> bundle`]
+            : []),
+        ),
+        esc(s.name),
+        links,
+        `${thumbsHtml(saveKey("skill", s.id), s.name)}${saveButton(saveKey("skill", s.id), s.name)}`,
+      )}
+      ${
+        s.agentReview.tldr?.glance.length
+          ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(s.agentReview.tldr.glance)}</section>`
+          : `<p class="lede">${textHtml(s.agentReview.description)}</p>`
+      }
+      ${inBundle(s)}
+      ${cautions.map((t) => `<p class="note">${esc(tagInfo.get(t) ?? "")}</p>`).join("")}
+      ${s.agentReview.note ? `<p class="note">${textHtml(s.agentReview.note)}</p>` : ""}
+      <div class="get">${get}</div>
       ${s.agentReview.tldr ? tldrHtml(s.agentReview.tldr, "the skill", s.skillMd?.skew ?? 0) : ""}
       ${tiles(s)}
       ${

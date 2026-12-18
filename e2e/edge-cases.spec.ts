@@ -201,12 +201,12 @@ test("a skill without a copy of its SKILL.md says so", async ({ page }) => {
 test("a skill skills.sh doesn't list yet has no link there, and only its repo's stars", async ({
   page,
 }) => {
-  const skillsSh = (p: Page) => p.locator(".get .links a", { hasText: "skills.sh" });
+  const skillsSh = (p: Page) => p.locator(".title-links a", { hasText: "skills.sh" });
   await open(page, skillUrl("no-tldr"));
   await expect(skillsSh(page)).toHaveCount(1);
   await open(page, skillUrl("unlisted"));
   await expect(skillsSh(page)).toHaveCount(0);
-  await expect(page.locator(".get .links a", { hasText: "Source on GitHub" })).toHaveCount(1);
+  await expect(page.locator(".title-links a", { hasText: "GitHub" })).toHaveCount(1);
   await expect(page.locator(".stat-tiles .stat-label")).toHaveText([/Repo Stars/]);
   // And a word on why that's its only number: it showed the one tile and nothing else.
   await expect(page.locator(".unlisted")).toHaveText(
@@ -332,11 +332,11 @@ test("a republished skill is marked in its row, and its page says what that mean
   await expect(page.locator(".tag-detail")).toContainText(flag?.description ?? "");
   // And up the page, before its command and its numbers, whose ranking it says to distrust: as
   // its preview does. Among its tags alone, it came after them.
-  const caution = page.locator(".head-main > .note", { hasText: flag?.description ?? "" });
+  const caution = page.locator(".skill-page > .note", { hasText: flag?.description ?? "" });
   await expect(caution).toHaveCount(1);
   const top = async (selector: string) =>
     ((await page.locator(selector).first().boundingBox()) as { y: number }).y;
-  expect(await top(".head-main > .note")).toBeLessThan(await top(".get"));
+  expect(await top(".skill-page > .note")).toBeLessThan(await top(".get"));
   // Its tag leads to the list of such skills.
   await page.locator('.tag-detail [data-tag="flag:republished"]').click();
   await expect(page).toHaveURL("/?tag=flag%3Arepublished");

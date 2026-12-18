@@ -76,7 +76,7 @@ test("a glance's facts keep the line's whole width, however long a label is", as
   expect(facts.some(({ lines }) => lines > 1)).toBe(true);
 });
 
-test("a page's name keeps its words whole: its buttons go under one that needs their line", async ({
+test("a page's name keeps its words whole: its card goes under one that needs its line", async ({
   page,
 }) => {
   // Beside its thumbs and Save, a name had half the line: a word longer than that broke inside,
@@ -103,11 +103,13 @@ test("a page's name keeps its words whole: its buttons go under one that needs t
     return words;
   });
   expect(broken).toEqual([]);
-  // Its buttons are still at the page's right edge, both on the screen.
-  const row = (await title.boundingBox()) as { x: number; width: number };
-  const save = (await title.locator("[data-save]").boundingBox()) as { x: number; width: number };
-  expect(Math.abs(save.x + save.width - (row.x + row.width))).toBeLessThan(1);
-  await expect(title.locator(".thumbs")).toBeInViewport({ ratio: 1 });
+  // Its card, the links and the buttons, is under the name, all of it on the screen.
+  const name = (await title.locator("h1").boundingBox()) as { y: number; height: number };
+  const card = title.locator(".title-card");
+  expect(((await card.boundingBox()) as { y: number }).y).toBeGreaterThanOrEqual(
+    name.y + name.height - 1,
+  );
+  await expect(card).toBeInViewport({ ratio: 1 });
 });
 
 test("a page's long name takes the line, its buttons under it, rather than stack beside them", async ({
@@ -461,14 +463,9 @@ test("what a finger taps is about 44px tall, or reaches as far", async ({ page }
   await open(page, skillUrl);
   for (const selector of [".spark-table summary", ".frontmatter summary"])
     expect(await tall(selector), selector).toBeGreaterThanOrEqual(40);
-  // Beside the page's name, they don't make its line taller than the name.
-  const [name, buttons] = await page
-    .locator(".title-row")
-    .evaluate((row) => [
-      (row.querySelector("h1") as Element).getBoundingClientRect().height,
-      row.getBoundingClientRect().height,
-    ]);
-  expect(buttons).toBe(name);
+  // The page's own, in the card under its name.
+  for (const selector of [".title-card .thumbs button", ".title-card .save"])
+    expect(await tall(selector), selector).toBeGreaterThanOrEqual(42);
 });
 
 test("a bundle's row keeps each of its skills' names whole on its line", async ({ page }) => {
