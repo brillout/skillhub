@@ -140,6 +140,17 @@ export default function Page(pageContext: PageContextServer): string {
             title: "Its page on skills.sh, which counts its downloads",
           },
         ]),
+    // Down to its copy, the page's longest part, under its tags: a skill without one yet has none.
+    ...(copy && state
+      ? [
+          {
+            href: "#skill-md",
+            icon: "skill-md" as const,
+            text: "SKILL.md",
+            title: "Its SKILL.md, further down this page",
+          },
+        ]
+      : []),
   ];
   const bundle = bundleOf.get(s.id)?.bundle;
   // A skill that only works inside its bundle is installed with it: its page says "Install <the

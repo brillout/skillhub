@@ -237,10 +237,15 @@ const GITHUB_MARK = `<svg class="link-icon" viewBox="0 0 16 16" aria-hidden="tru
 /** skills.sh's mark, as its favicon draws it: a disc, a triangle cut out of it. */
 const SKILLS_SH_MARK = `<svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 4 3.9 6.75H4.1Z" /></svg>`;
 
+/** A graduation cap, for a SKILL.md: what the agent learns the skill from. */
+const SKILL_MD_MARK = `<svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 3 1.25 6 8 9l6.75-3Z M4.25 7.4v3.1c0 1 1.7 2 3.75 2s3.75-1 3.75-2V7.4 M14.75 6v3.5" /></svg>`;
+
+const MARKS = { github: GITHUB_MARK, "skills.sh": SKILLS_SH_MARK, "skill-md": SKILL_MD_MARK };
+
 /** A link of the card beside a page's name: an icon, a word, and what it leads to in its tooltip. */
 export interface TitleLink {
   href: string;
-  icon: "github" | "skills.sh";
+  icon: keyof typeof MARKS;
   text: string;
   title: string;
 }
@@ -260,10 +265,9 @@ export function titleRowHtml(
   const owner = ownerName(repo);
   const avatar = `<img class="owner-avatar" src="https://avatars.githubusercontent.com/${encodeURIComponent(repo.split("/")[0])}?s=40" alt="" width="18" height="18" referrerpolicy="no-referrer" />`;
   const items = [
-    `<a href="${ownerHref(repo)}" title="All skills from ${esc(owner)}">${avatar}${esc(owner)}</a>`,
+    `<a href="${ownerHref(repo)}" title="All skills from ${esc(owner)}">${avatar}<span>${esc(owner)}</span></a>`,
     ...links.map(
-      (l) =>
-        `<a href="${esc(l.href)}" title="${esc(l.title)}">${l.icon === "github" ? GITHUB_MARK : SKILLS_SH_MARK}${esc(l.text)}</a>`,
+      (l) => `<a href="${esc(l.href)}" title="${esc(l.title)}">${MARKS[l.icon]}${esc(l.text)}</a>`,
     ),
   ];
   return `

@@ -194,6 +194,8 @@ test("a skill without a copy of its SKILL.md says so", async ({ page }) => {
   const section = page.locator(".skill-md");
   await expect(section).toContainText("No copy of its SKILL.md yet.");
   await expect(section.locator(".markdown, .frontmatter")).toHaveCount(0);
+  // Nor does its card lead down to it, which would be to that sentence alone.
+  await expect(page.locator(".title-links a", { hasText: "SKILL.md" })).toHaveCount(0);
   // The rest of the page is all there.
   await expect(page.locator(".stat-tiles .stat")).toHaveCount(NUMBERS.length);
 });

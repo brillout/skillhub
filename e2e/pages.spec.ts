@@ -59,6 +59,17 @@ test("a skill's page: its name, numbers, install command and SKILL.md", async ({
   expect(onCard).not.toBe("");
   expect(described?.startsWith(onCard)).toBe(true);
   await expect(page.locator(".crumbs a")).toHaveText(["Skills", ownerName, repoName]);
+  // The card beside its name is two columns, the links two by two over the buttons: the thumbs start
+  // where the owner does, and Save where GitHub does. Its buttons, a line under four links, left
+  // half of the card empty.
+  const lefts = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  const [first, second] = await lefts(".title-links a");
+  expect(first).toBeLessThan(second);
+  expect(await lefts(".title-links a")).toEqual([first, second, first, second]);
+  expect(await lefts(".title-actions > *")).toEqual([first, second]);
 
   // The install command is copied as shown.
   const command = `npx skills add https://github.com/${ownerName}/${repoName} --skill ${skill.name}`;
@@ -85,6 +96,10 @@ test("a skill's page: its name, numbers, install command and SKILL.md", async ({
   await expect(page.locator(".spark-tip")).toContainText(`${n(weekly[1])} downloads`);
 
   await expect(page.locator(".skill-md .markdown")).not.toBeEmpty();
+  // The card beside its name leads down to it, under the numbers and the tags.
+  await page.locator(".title-links a", { hasText: "SKILL.md" }).click();
+  await expect(page).toHaveURL(/#skill-md$/);
+  await expect(page.locator("#skill-md")).toBeInViewport();
 
   // A tag leads to the list, filtered by it.
   const tag = page.locator(".tag-detail a.tag").first();
