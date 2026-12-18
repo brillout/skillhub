@@ -97,15 +97,17 @@ export default function Page(pageContext: PageContextServer): string {
   const repo = repoKey(b);
   return `
     <div class="page skill-page bundle-page">
-      ${crumbsHtml(repo)}
-      <div class="title-row"><h1>${esc(b.agentReview.name)} <span class="kind">Bundle of ${plural(b.agentReview.skills.length, "skill")}</span></h1><div class="title-actions">${thumbsHtml(saveKey("bundle", b.id), b.agentReview.name)}${saveButton(saveKey("bundle", b.id), b.agentReview.name)}</div></div>
-      ${
-        b.agentReview.tldr?.glance.length
-          ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(b.agentReview.tldr.glance)}</section>`
-          : `<p class="lede">${textHtml(b.agentReview.description)}</p>`
-      }
-      ${b.agentReview.tldr ? tldrHtml(b.agentReview.tldr, "the repo", b.skew) : ""}
-      <div class="get" id="install">
+      <div class="head-card">
+        <div class="head-main">
+          ${crumbsHtml(repo)}
+          <div class="title-row"><h1>${esc(b.agentReview.name)} <span class="kind">Bundle of ${plural(b.agentReview.skills.length, "skill")}</span></h1><div class="title-actions">${thumbsHtml(saveKey("bundle", b.id), b.agentReview.name)}${saveButton(saveKey("bundle", b.id), b.agentReview.name)}</div></div>
+          ${
+            b.agentReview.tldr?.glance.length
+              ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(b.agentReview.tldr.glance)}</section>`
+              : `<p class="lede">${textHtml(b.agentReview.description)}</p>`
+          }
+        </div>
+        <div class="get" id="install">
           ${b.agentReview.install
             .map(
               ({ label, command }, i) =>
@@ -113,7 +115,9 @@ export default function Page(pageContext: PageContextServer): string {
             )
             .join("")}
           <p class="links"><a href="https://github.com/${esc(repo)}">Source on GitHub</a><a href="${repoHref(repo)}">All skills from ${esc(repoName(repo))}</a></p>
+        </div>
       </div>
+      ${b.agentReview.tldr ? tldrHtml(b.agentReview.tldr, "the repo", b.skew) : ""}
       ${tiles(b)}
       <section aria-labelledby="skills">
         <h2 id="skills">Its skills, in the order they're used</h2>

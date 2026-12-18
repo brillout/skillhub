@@ -332,11 +332,11 @@ test("a republished skill is marked in its row, and its page says what that mean
   await expect(page.locator(".tag-detail")).toContainText(flag?.description ?? "");
   // And up the page, before its command and its numbers, whose ranking it says to distrust: as
   // its preview does. Among its tags alone, it came after them.
-  const caution = page.locator(".skill-page > .note", { hasText: flag?.description ?? "" });
+  const caution = page.locator(".head-main > .note", { hasText: flag?.description ?? "" });
   await expect(caution).toHaveCount(1);
   const top = async (selector: string) =>
     ((await page.locator(selector).first().boundingBox()) as { y: number }).y;
-  expect(await top(".skill-page > .note")).toBeLessThan(await top(".get"));
+  expect(await top(".head-main > .note")).toBeLessThan(await top(".get"));
   // Its tag leads to the list of such skills.
   await page.locator('.tag-detail [data-tag="flag:republished"]').click();
   await expect(page).toHaveURL("/?tag=flag%3Arepublished");

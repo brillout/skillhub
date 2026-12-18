@@ -144,23 +144,29 @@ export default function Page(pageContext: PageContextServer): string {
   // distrust its ranking: up here, before its command and its numbers, as its preview has it and as
   // its row says down its left edge. In the tags' table alone, it came after them all.
   const cautions = s.agentReview.tags.filter((t) => CAUTION.includes(t) && tagInfo.has(t));
+  // The page's head, one sheet: what it is, then how to get it, on a laptop's first screen. See
+  // .head-card in style.css.
   return `
     <div class="page skill-page">
-      ${crumbsHtml(repoKey(s), ...(bundle ? [`<a href="${bundleHref(bundle.id)}">${esc(bundle.agentReview.name)}</a> bundle`] : []))}
-      <div class="title-row"><h1>${esc(s.name)}</h1><div class="title-actions">${thumbsHtml(saveKey("skill", s.id), s.name)}${saveButton(saveKey("skill", s.id), s.name)}</div></div>
-      ${
-        s.agentReview.tldr?.glance.length
-          ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(s.agentReview.tldr.glance)}</section>`
-          : `<p class="lede">${textHtml(s.agentReview.description)}</p>`
-      }
-      ${inBundle(s)}
-      ${cautions.map((t) => `<p class="note">${esc(tagInfo.get(t) ?? "")}</p>`).join("")}
-      ${s.agentReview.note ? `<p class="note">${textHtml(s.agentReview.note)}</p>` : ""}
-      ${s.agentReview.tldr ? tldrHtml(s.agentReview.tldr, "the skill", s.skillMd?.skew ?? 0) : ""}
-      <div class="get">
-        ${get}
-        <p class="links">${links.join("")}</p>
+      <div class="head-card">
+        <div class="head-main">
+          ${crumbsHtml(repoKey(s), ...(bundle ? [`<a href="${bundleHref(bundle.id)}">${esc(bundle.agentReview.name)}</a> bundle`] : []))}
+          <div class="title-row"><h1>${esc(s.name)}</h1><div class="title-actions">${thumbsHtml(saveKey("skill", s.id), s.name)}${saveButton(saveKey("skill", s.id), s.name)}</div></div>
+          ${
+            s.agentReview.tldr?.glance.length
+              ? `<section class="at-a-glance" aria-label="At a glance">${glanceHtml(s.agentReview.tldr.glance)}</section>`
+              : `<p class="lede">${textHtml(s.agentReview.description)}</p>`
+          }
+          ${inBundle(s)}
+          ${cautions.map((t) => `<p class="note">${esc(tagInfo.get(t) ?? "")}</p>`).join("")}
+          ${s.agentReview.note ? `<p class="note">${textHtml(s.agentReview.note)}</p>` : ""}
+        </div>
+        <div class="get">
+          ${get}
+          <p class="links">${links.join("")}</p>
+        </div>
       </div>
+      ${s.agentReview.tldr ? tldrHtml(s.agentReview.tldr, "the skill", s.skillMd?.skew ?? 0) : ""}
       ${tiles(s)}
       ${
         // Why its only number is its repo's stars: its page showed that one tile and no word.

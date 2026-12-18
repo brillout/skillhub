@@ -241,7 +241,8 @@ test("a skill that only works inside its bundle is installed with it", async ({ 
   await expect(page.locator(".note").first()).toContainText("Only works inside its bundle");
   // The way to it says that its last stop is a bundle: named after its repo, it read as the repo twice.
   await expect(page.locator(".crumbs")).toContainText(`/ ${whole.agentReview.name} bundle`);
-  // Its note ends where the cards under it do: its box was 77px short of theirs.
+  // Its note ends where the command under it does, Copy included: its box was 77px short of the
+  // cards under it.
   const right = async (selector: string) => {
     const box = (await page.locator(selector).first().boundingBox()) as {
       x: number;
@@ -249,7 +250,7 @@ test("a skill that only works inside its bundle is installed with it", async ({ 
     };
     return box.x + box.width;
   };
-  expect(Math.abs((await right(".note")) - (await right(".get")))).toBeLessThan(0.5);
+  expect(Math.abs((await right(".note")) - (await right(".install")))).toBeLessThan(0.5);
   // Its page says to install the bundle instead: its one command installed the skill alone.
   await expect(page.locator(".install")).toHaveCount(1);
   await expect(page.locator(".install code")).toHaveText(command);

@@ -39,25 +39,41 @@ for (const [name, url] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(WIDTH);
   });
 
-test("a glance's facts keep most of the line, however long a label is", async ({ page }) => {
+test("a glance's facts keep the line's whole width, however long a label is", async ({ page }) => {
   await open(page, longLabelUrl);
-  const [glance, text] = await page
-    .locator(".at-a-glance .glance")
-    .evaluate((dl) => [
-      dl.getBoundingClientRect().width,
-      (dl.querySelector("dd") as Element).getBoundingClientRect().width,
-    ]);
-  expect(text).toBeGreaterThan(glance / 2);
-  // Each under its label, the line's whole width its own: beside a label of two fifths, it had
-  // three words a line at 320px, and a file's name broke inside.
-  const off = await page.locator(".at-a-glance .glance > div").evaluateAll((facts) =>
+  // Each label leads its fact's first line, and the fact's next lines start where the label does,
+  // the line's whole width its own: beside a label of two fifths, it had three words a line at
+  // 320px, and a file's name broke inside. On a line of its own, each label took one more line, and
+  // five facts filled a phone's first screen, the install command under it. A first word too long
+  // to follow the label, such as a file's name, starts the next line instead, the label whole on
+  // its own: it took the label's last word along, "You" over "get: Project_…".
+  const facts = await page.locator(".at-a-glance .glance > div").evaluateAll((facts) =>
     facts.map((fact) => {
-      const label = (fact.querySelector("dt") as Element).getBoundingClientRect();
-      const text = (fact.querySelector("dd") as Element).getBoundingClientRect();
-      return { left: Math.abs(text.left - label.left), under: text.top >= label.bottom - 0.5 };
+      const label = [...(fact.querySelector("dt") as Element).getClientRects()];
+      const lines = [...(fact.querySelector("dd") as Element).getClientRects()];
+      const last = label[label.length - 1];
+      const beside = (line: DOMRect) =>
+        Math.abs(line.bottom - last.bottom) < 1 && line.left >= last.right;
+      return {
+        beside: beside(lines[0]),
+        // Each line of it starts where the label does, but a first one beside the label.
+        whole: lines.every(
+          (line, i) => Math.abs(line.left - label[0].left) < 0.5 || (i === 0 && beside(line)),
+        ),
+        lines: lines.length,
+        // On lines of its own only when it's longer than a line, as "Unlike <another skill's name>".
+        labelWhole:
+          new Set(label.map((box) => Math.round(box.top))).size === 1 ||
+          label[0].width > fact.clientWidth / 2,
+      };
     }),
   );
-  expect(off.every(({ left, under }) => left < 0.5 && under)).toBe(true);
+  expect(facts.every(({ whole }) => whole)).toBe(true);
+  // The labels lead their facts' lines, and none is broken off its last word. And some fact takes
+  // more than a line: else the test proves nothing of the next lines.
+  expect(facts.filter(({ beside }) => beside).length).toBeGreaterThan(facts.length / 2);
+  expect(facts.every(({ labelWhole }) => labelWhole)).toBe(true);
+  expect(facts.some(({ lines }) => lines > 1)).toBe(true);
 });
 
 test("a page's name keeps its words whole: its buttons go under one that needs their line", async ({
