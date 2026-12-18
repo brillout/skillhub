@@ -85,6 +85,10 @@ test("a skill's page: its name, numbers, install command and SKILL.md", async ({
   await expect(page.locator(".spark-tip")).toContainText(`${n(weekly[1])} downloads`);
 
   await expect(page.locator(".skill-md .markdown")).not.toBeEmpty();
+  // The card beside its name leads down to it, under the numbers and the tags.
+  await page.locator(".title-links a", { hasText: "SKILL.md" }).click();
+  await expect(page).toHaveURL(/#skill-md$/);
+  await expect(page.locator("#skill-md")).toBeInViewport();
 
   // A tag leads to the list, filtered by it.
   const tag = page.locator(".tag-detail a.tag").first();
