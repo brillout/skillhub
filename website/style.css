@@ -5081,8 +5081,7 @@ html[data-logged-in]:not([data-account]) .account::before {
 }
 
 /* Closer to Save than to the row's name, as All details is to them. */
-.row-head .thumbs,
-.title-row .thumbs {
+.row-head .thumbs {
   margin-right: -8px;
 }
 
@@ -5233,6 +5232,11 @@ html[data-logged-in]:not([data-account]) .account::before {
  * than the page: a name with a word too long for what the card leaves takes the line, and the card
  * goes under it. Squeezed into what the buttons left, it broke inside the word, "implementatio" over
  * "n": on 16 skills' pages at 390px, 90 at 360px, and two in five at 320px.
+ *
+ * The card is a grid of two columns: the links two by two, and under them the thumbs in the first
+ * column and Save in the second, on a band of --paper-2 across the card's foot. In one line, four
+ * links were twice as wide as the three buttons under them, which left half the card empty, and
+ * on a phone SKILL.md wrapped onto a line of its own.
  */
 .title-row {
   display: flex;
@@ -5253,24 +5257,31 @@ html[data-logged-in]:not([data-account]) .account::before {
   overflow-wrap: break-word;
 }
 
+/* The first column can give up width, the owner's name ending in "…" (the crumbs above have it
+   whole): giuseppe-trisciuoglio, the longest, didn't fit beside SKILL.md on a 320px phone. */
 .title-card {
-  display: flex;
+  display: grid;
   flex: none;
-  flex-direction: column;
-  gap: 12px;
+  grid-template-columns: minmax(0, auto) auto;
+  column-gap: 28px;
   max-width: 100%;
-  padding: 12px 16px;
   border-radius: 8px;
   background: var(--paper);
   box-shadow: var(--shadow-border);
 }
 
+.title-links,
+.title-actions {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
 /* Where it comes from: quieter than the page's links, as the crumbs are, an icon leading each. */
 .title-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
+  row-gap: 10px;
   margin: 0;
+  padding: 12px 16px;
   font-size: 14px;
   font-weight: 500;
 }
@@ -5279,6 +5290,7 @@ html[data-logged-in]:not([data-account]) .account::before {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
@@ -5287,6 +5299,11 @@ html[data-logged-in]:not([data-account]) .account::before {
 .title-links a:hover {
   color: var(--garnet-text);
   text-decoration: underline;
+}
+
+.title-links a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .link-icon {
@@ -5305,8 +5322,11 @@ html[data-logged-in]:not([data-account]) .account::before {
 }
 
 .title-actions {
-  display: flex;
-  gap: 16px;
+  justify-items: start;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  background: var(--paper-2);
+  box-shadow: inset 0 1px var(--rule);
 }
 
 /* Up to a small tablet's width, the card goes under the name, which has the line to itself: beside

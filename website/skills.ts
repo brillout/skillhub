@@ -265,7 +265,7 @@ export function titleRowHtml(
   const owner = ownerName(repo);
   const avatar = `<img class="owner-avatar" src="https://avatars.githubusercontent.com/${encodeURIComponent(repo.split("/")[0])}?s=40" alt="" width="18" height="18" referrerpolicy="no-referrer" />`;
   const items = [
-    `<a href="${ownerHref(repo)}" title="All skills from ${esc(owner)}">${avatar}${esc(owner)}</a>`,
+    `<a href="${ownerHref(repo)}" title="All skills from ${esc(owner)}">${avatar}<span>${esc(owner)}</span></a>`,
     ...links.map(
       (l) => `<a href="${esc(l.href)}" title="${esc(l.title)}">${MARKS[l.icon]}${esc(l.text)}</a>`,
     ),
