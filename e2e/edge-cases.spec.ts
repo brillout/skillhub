@@ -201,12 +201,12 @@ test("a skill without a copy of its SKILL.md says so", async ({ page }) => {
 test("a skill skills.sh doesn't list yet has no link there, and only its repo's stars", async ({
   page,
 }) => {
-  const skillsSh = (p: Page) => p.locator(".get .links a", { hasText: "skills.sh" });
+  const skillsSh = (p: Page) => p.locator(".title-links a", { hasText: "skills.sh" });
   await open(page, skillUrl("no-tldr"));
   await expect(skillsSh(page)).toHaveCount(1);
   await open(page, skillUrl("unlisted"));
   await expect(skillsSh(page)).toHaveCount(0);
-  await expect(page.locator(".get .links a", { hasText: "Source on GitHub" })).toHaveCount(1);
+  await expect(page.locator(".title-links a", { hasText: "GitHub" })).toHaveCount(1);
   await expect(page.locator(".stat-tiles .stat-label")).toHaveText([/Repo Stars/]);
   // And a word on why that's its only number: it showed the one tile and nothing else.
   await expect(page.locator(".unlisted")).toHaveText(

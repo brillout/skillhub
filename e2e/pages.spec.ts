@@ -682,7 +682,9 @@ test("an owner is spelled one way, on the way to their page as on it", async ({ 
     await page.locator(".skill-list > li h3 a").first().click();
     await ready(page);
     await expect(page.locator(".crumbs a").nth(1)).toHaveText(spelled);
-    await expect(page.locator(".links")).toContainText(`All skills from ${repoName}`);
+    const toOwner = page.locator(".title-links a").first();
+    await expect(toOwner).toHaveText(spelled);
+    await expect(toOwner).toHaveAttribute("title", `All skills from ${spelled}`);
     await expect(page.locator(".stat-tiles")).toContainText(`Repo Stars ${repoName}`);
   }
 });
