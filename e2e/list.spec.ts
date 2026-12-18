@@ -811,8 +811,10 @@ test("a number filter's slider stays open while a finger drags its handle", asyn
     await pill.click();
     await expect(pop).toBeVisible();
     // A finger on a handle moves it without giving it the focus, which stays on the pill it tapped.
+    // To the last stop but one, which some bundle is under whatever the day's numbers: stop 12, 300
+    // stars, was under none once the least starred bundle's repo had grown past it.
     await pop.locator('input[data-end="0"]').evaluate((handle: HTMLInputElement) => {
-      handle.value = "12";
+      handle.value = String(Number(handle.max) - 1);
       handle.dispatchEvent(new Event("input", { bubbles: true }));
     });
     await settled(page);
