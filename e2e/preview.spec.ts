@@ -505,6 +505,14 @@ for (const [what, url] of [
     const md = preview(page).locator("[data-skill-md]");
     await expect(md.locator(".markdown")).toBeVisible();
     await expect(preview(page).getByRole("heading", { name: "TL;DR" })).toHaveCount(0);
+    // A window shorter than the preview, for it to have lines to read down to, whatever its skill:
+    // find-skills' came to fit a 900px window whole, with nothing to scroll.
+    const box = (await md.boundingBox()) as { y: number; height: number };
+    const { width, height } = page.viewportSize() as { width: number; height: number };
+    await page.setViewportSize({
+      width,
+      height: Math.min(height, Math.round(box.y + box.height / 2)),
+    });
     await md.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const before = (await md.boundingBox())?.y ?? Number.NaN;
     const read = await readTo(page);
