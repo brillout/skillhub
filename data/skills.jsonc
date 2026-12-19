@@ -99693,7 +99693,7 @@
           "security",
           "multi-agent"
         ],
-        "note": "Installs Ghost Security's poltergeist scanner in ~/.ghost/bin by piping a script from GitHub into bash. One of its subagents starts more subagents, so your agent must allow that.",
+        "note": "Installs Ghost Security's poltergeist scanner in ~/.ghost/bin by piping a script from GitHub into bash. One of its subagents starts more subagents, so your agent must allow that. It looks for its own files only below the folder you run it in, and with a plugin or global install the agent has to find them itself.",
         "model": "Claude Opus 5.5",
         "effort": "medium"
       }
@@ -99755,7 +99755,7 @@
           "security",
           "multi-agent"
         ],
-        "note": "Installs Ghost Security's wraith scanner in ~/.ghost/bin by piping a script from GitHub into bash. One of its subagents starts more subagents, so your agent must allow that.",
+        "note": "Installs Ghost Security's wraith scanner in ~/.ghost/bin by piping a script from GitHub into bash. One of its subagents starts more subagents, so your agent must allow that. It looks for its own files only below the folder you run it in, and with a plugin or global install the agent has to find them itself.",
         "model": "Claude Opus 5.5",
         "effort": "medium"
       }
@@ -99863,13 +99863,13 @@
               "text": "That one searches a whole codebase for vulnerabilities; this one checks a finding you give it"
             }
           ],
-          "text": "Security scanners often report problems that aren't there. This skill takes one finding, as a file or pasted text, and works out whether it holds. The agent notes what kind of vulnerability is claimed, where in the code, and which address of the app is affected. It then reads that code and everything it depends on, and checks the specific claim: is the permission check or the input cleaning really missing, or does a shared layer, a helper or the database library already handle it? It also checks that the code can be reached at all. If the app is running somewhere the agent can use, the agent can go further: sign in as a normal user or ask you to, capture a legitimate request, change it to attempt the exploit, and see whether the server refuses it. A finding confirmed this way is marked as such. When the evidence isn't enough, the verdict is inconclusive and says what is missing. A short reference lists what to look for in access-control, injection and sign-in flaws. The skill recommends a fix but doesn't apply it.",
+          "text": "Security scanners often report problems that aren't there. This skill takes one finding, as a file or pasted text, and works out whether it holds. The agent notes what kind of vulnerability is claimed, where in the code, and which address of the app is affected. It then reads that code and everything it depends on, and checks the specific claim: is the permission check or the input cleaning really missing, or does a shared layer, a helper or the database library already handle it? It also checks that the code can be reached at all. If the app is running somewhere the agent can reach, the agent also tries the exploit, and no step asks you first: it signs in as a normal user or has you do it, captures a legitimate request, alters it, and sees whether the server refuses it. A finding confirmed this way is marked as such. When the evidence isn't enough, the verdict is inconclusive and says what is missing. A short reference lists what to look for in access-control, injection and sign-in flaws. The skill recommends a fix but doesn't apply it.",
           "permalink": "https://github.com/ghostsecurity/skills/tree/25fdf068760723b85b40e0224a3b8533e4aab31f/plugins/ghost/skills/validate"
         },
         "tags": [
           "category:security",
           "type:workflow",
-          "effect:local",
+          "effect:remote",
           "needs:none",
           "by:community",
           "security",
@@ -99919,7 +99919,7 @@
               "text": "Saved results from ghost-scan-deps, ghost-scan-secrets or ghost-scan-code for the current commit; without any, it stops"
             }
           ],
-          "text": "The last step of Ghost Security's set of scanning skills. It runs no scan of its own. The agent looks in the folder where the scans of the current commit are saved and reads each finding in full. From the dependency scan it keeps only vulnerabilities confirmed as exploitable; from the secrets and code scans it keeps everything that wasn't rejected, so a code finding that nobody has verified yet can still appear. If ghost-repo-context has described the repository, the summary also says how important the project is and which sensitive data is at stake. High and medium findings are copied in with their code, assessment and steps to fix them, so a reader never has to open another file. A closing table shows, for each scan, whether it ran, how many candidates it looked at, how many findings were confirmed and how many were filtered out as false alarms. The report uses a neutral tone and contains no links to the separate scan files.",
+          "text": "The last step of Ghost Security's set of scanning skills. It runs no scan of its own. The agent looks in the folder where the scans of the current commit are saved and reads each finding in full. From the dependency scan it keeps only vulnerabilities confirmed as exploitable; from the secrets and code scans it keeps everything that wasn't rejected, so a code finding that nobody has verified yet can still appear. If ghost-repo-context has described the repository, the summary also says how important the project is and which sensitive data is at stake. High and medium findings are copied in with their code, assessment and steps to fix them, so a reader never has to open another file. A closing table shows, for each scan, whether it ran, how many candidates it looked at, how many findings were confirmed and how many were filtered out as false alarms; code findings nobody has verified count as confirmed there. The report uses a neutral tone and contains no links to the separate scan files.",
           "permalink": "https://github.com/ghostsecurity/skills/tree/25fdf068760723b85b40e0224a3b8533e4aab31f/plugins/ghost/skills/report"
         },
         "tags": [
@@ -99930,7 +99930,7 @@
           "by:community",
           "security"
         ],
-        "note": "Once a commit has a report, the skill returns that file instead of rebuilding it, even if you have run another scan since.",
+        "note": "Once a commit has a report, the skill returns that file instead of rebuilding it, even if you have run another scan since. It looks for its own files only below the folder you run it in, and with a plugin or global install the agent has to find them itself.",
         "model": "Claude Opus 5.5",
         "effort": "medium"
       }
@@ -99990,7 +99990,7 @@
           "security",
           "architecture"
         ],
-        "note": "Once repo.md exists, the skill returns it unchanged, even after the code has changed; delete the file to get a new one.",
+        "note": "Once repo.md exists, the skill returns it unchanged, even after the code has changed; delete the file to get a new one. It looks for its own files only below the folder you run it in, and with a plugin or global install the agent has to find them itself.",
         "model": "Claude Opus 5.5",
         "effort": "medium"
       }
