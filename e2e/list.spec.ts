@@ -1144,8 +1144,9 @@ test("a tag narrows the list to as many skills as it says", async ({ page }) => 
   await expect(count).toHaveText(`${n(says)} skills`);
   await expect(scope.locator('[data-remove="tag"]')).toHaveCount(1);
 
-  // A row's own tag joins the filters.
-  await rows.first().locator("button.tag").first().click();
+  // A row's own tag joins the filters. Pick the first row that has one: a bundle row, which can
+  // sort first, lists its skills instead of tag buttons.
+  await rows.locator("button.tag").first().click();
   await settled(page);
   await expect(scope.locator('[data-remove="tag"]')).toHaveCount(2);
 
