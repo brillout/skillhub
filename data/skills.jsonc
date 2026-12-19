@@ -4252,6 +4252,16 @@
         "model": "Claude Opus 5.5",
         "effort": "medium"
       }
+    },
+    {
+      "id": "nexu-io/open-design",
+      "stars": 112744,
+      "agentReview": {
+        "kind": "skills",
+        "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
     }
   ],
   "bundles": [
@@ -133568,6 +133578,670 @@
           "code-review",
           "learning",
           "self-improvement"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/design-brief",
+      "name": "design-brief",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/design-brief",
+        "installs": 4000,
+        "weeklyInstalls": [73, 75, 75, 81, 70, 83, 68, 77],
+        "firstSeen": "2026-05-01"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Turns a design request, structured or plain English, into a DESIGN.md spec of palette, fonts, layout and mood, plus an HTML preview.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a design spec before building a page, but your idea is still vague like 'make it clean'"
+            },
+            {
+              "label": "It does",
+              "text": "Maps your words to fixed choices for palette, fonts, layout, mood and density, filling gaps with documented defaults"
+            },
+            {
+              "label": "You get",
+              "text": "A DESIGN.md file with exact hex colors, font stacks and spacing, plus a brief-preview.html showing swatches and sample components"
+            },
+            {
+              "label": "Asks first",
+              "text": "Before overwriting an existing DESIGN.md, and when you use a value it doesn't recognize"
+            }
+          ],
+          "text": "This is OpenDesign's front door for pinning down a look before any page is built. You describe what you want, either in plain English ('dark mode, Inter font, no flashy animations') or in the skill's own bracketed shorthand, and it resolves eight dimensions: color palette, accent color, body font, display font, layout model, mood, density and a list of things to exclude. Natural language is mapped to a fixed vocabulary through a lookup table, so 'clean' becomes a specific mood and 'dark theme' a specific palette. Any dimension you leave out is filled from documented default rules, and each symbolic choice is expanded to concrete tokens: exact hex codes, font stacks and pixel spacing. The result is a DESIGN.md spec written in a nine-section outline, plus a brief-preview.html that renders the palette swatches, type specimens, a spacing ruler and a few live components. At the end it lists which dimensions came from defaults and why, so no silent assumptions slip through. If a DESIGN.md already exists it asks before overwriting, and if you give a value it doesn't know it asks rather than guessing. Other OpenDesign template skills can then read this DESIGN.md.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/design-brief"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "design-system",
+          "design"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/pptx-html-fidelity-audit",
+      "name": "pptx-html-fidelity-audit",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/pptx-html-fidelity-audit",
+        "installs": 3700,
+        "weeklyInstalls": [62, 69, 65, 73, 66, 75, 61, 74],
+        "firstSeen": "2026-05-02"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Compares a PowerPoint exported from an HTML deck against the source, lists where it drifted, and re-exports it with strict layout rules.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "A PowerPoint you exported from an HTML slide deck looks wrong: text in the footer, cropped slides, italics gone flat"
+            },
+            {
+              "label": "It does",
+              "text": "Dumps every shape's position and font, maps it to the HTML, tables the drift by severity, then re-exports under fixed layout rails"
+            },
+            {
+              "label": "You get",
+              "text": "A fixed .pptx that passes a geometry checker with zero rail violations, plus an audit table of what was wrong"
+            },
+            {
+              "label": "Needs",
+              "text": "Python with the python-pptx library, and both the HTML deck and the .pptx made from it"
+            }
+          ],
+          "text": "Slide decks authored in HTML are often converted to PowerPoint with python-pptx, and the conversion quietly breaks: a naive export pins each block at hand-picked coordinates that only suited the first slide, so later slides overflow the footer, run off the 16:9 canvas, lose italic emphasis, or stop centering their hero text. This skill is a five-step repair. First a bundled script dumps every shape on every slide as JSON: text, position, size and per-run font details, so you audit the real file, not the export script's intent. You then walk the source HTML, map each section to its slide, and build a table that rates every problem from critical (cropped or invisible) down to minor, naming the two or three systemic causes behind them. The re-export introduces a 'cursor' that advances down each slide and refuses to cross a defined footer line, a budget that vertically centers hero slides, tight text boxes, and explicit italic handling that skips scripts like CJK that have no real italic. A second bundled script then checks the new file's geometry, failing on any shape past the rails, which is the gate for calling the fix done.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/pptx-html-fidelity-audit"
+        },
+        "tags": [
+          "category:documents",
+          "category:debugging",
+          "type:workflow",
+          "effect:local",
+          "needs:cli",
+          "by:community",
+          "stack:python-pptx",
+          "slides",
+          "verification",
+          "debugging"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/8-bit-orbit-video-template",
+      "name": "8-bit-orbit-video-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/8-bit-orbit-video-template",
+        "installs": 3500,
+        "weeklyInstalls": [69, 75, 89, 91, 75, 91, 82, 83],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a three-scene retro pixel-art motion video as one self-contained HTML file, starting from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a short retro, 8-bit video deck, three scenes of pixel-art motion, as a single HTML page"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled Hyperframes template, then swaps in your titles, labels and palette while keeping the pixel look and timing"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML file with inline CSS and JavaScript, each scene holding under three seconds, no infinite loops"
+            }
+          ],
+          "text": "One of OpenDesign's Hyperframes video templates, built around a bundled, ready-to-run showcase in an 8-bit retro style. Hyperframes is an HTML-to-video format, so the deliverable is a single HTML file with inline CSS and JavaScript that plays as a short motion piece. The agent copies the bundled template to index.html and keeps its three-scene structure and transition rhythm intact unless you ask to change the pacing, then personalizes the titles, subtitles, labels and color palette while preserving the pixel aesthetic. A few rules keep the output deterministic and renderable: every scene holds for under three seconds, there is no unseeded randomness and no infinite animation loops, and all the code stays in one file. Before emitting the final artifact the agent checks it against a bundled checklist. You end up with a self-contained, animated HTML page you can preview in a browser or render to video.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/8-bit-orbit-video-template"
+        },
+        "tags": [
+          "category:media",
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "stack:hyperframes",
+          "video",
+          "animation",
+          "design"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/after-hours-editorial-template",
+      "name": "after-hours-editorial-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/after-hours-editorial-template",
+        "installs": 3300,
+        "weeklyInstalls": [57, 67, 60, 69, 56, 66, 52, 65],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a dark, luxury editorial three-page motion piece as one self-contained HTML file from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a premium dark, fashion-magazine style motion sequence, three short pages with cinematic transitions"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled HyperFrames template, maps any active design spec onto a dark baseline, and swaps in your copy"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML file with staged text reveals, chapter wipes and film grain, each page under three seconds"
+            }
+          ],
+          "text": "One of OpenDesign's HyperFrames motion templates, aimed at a high-end, haute-couture look: dark backgrounds, serif typography, and the pacing of a magazine chapter spread. HyperFrames is an HTML-to-video format, so the output is a single HTML file with inline CSS and JavaScript that plays as a short cinematic sequence of three pages. The agent first reads the active DESIGN.md, if one exists, and maps its colors, typography and layout rhythm into CSS variables while keeping the dark editorial baseline, then copies the bundled template to index.html. It holds each page to three seconds or less and preserves the premium motion language: staged text reveals, chapter wipe transitions, ambient grain and vignette depth, and a restrained cursor-light effect for local preview. Everything stays in one file, sandbox-hostile browser APIs like localStorage are avoided, and the agent validates against a bundled checklist before emitting the artifact. The result is a self-contained, animated editorial page you can preview in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/after-hours-editorial-template"
+        },
+        "tags": [
+          "category:media",
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "stack:hyperframes",
+          "video",
+          "animation",
+          "design"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/login-flow",
+      "name": "login-flow",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/login-flow",
+        "installs": 3300,
+        "weeklyInstalls": [57, 70, 64, 69, 59, 65, 55, 65],
+        "firstSeen": "2026-05-10"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a mobile-first login and sign-in screen as a single standalone HTML prototype, with phone/SMS, password and social options.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a mobile app sign-in screen: phone and SMS code, password, or social single sign-on"
+            },
+            {
+              "label": "It does",
+              "text": "After checking which auth method you want, builds the screen with default, loading and error states, then self-checks it"
+            },
+            {
+              "label": "You get",
+              "text": "One standalone HTML file, 375px wide, with labeled inputs, a password show/hide toggle, SSO buttons and 44px touch targets"
+            }
+          ],
+          "text": "A small prototype skill that generates a mobile-first login and authentication screen as one standalone HTML file. The agent first reads the skill's bundled checklist, then clarifies which authentication method you want, phone with SMS verification, a password, or social single sign-on, and gates the build on the checklist's must-have items before producing anything. The screen is built with proper states for each field: default, loading and error. The layout follows a set of mobile constraints: a 375px-wide viewport, no horizontal scroll, safe-area insets for notched phones, and the right input keyboards for phone and password fields. Specific details are baked in, labels sit above inputs rather than relying on placeholder text, the password field has a show/hide toggle, social buttons carry SVG icons, errors appear below their field, the primary button shows a loading spinner, and touch targets are at least 44 pixels. The output is a single HTML login screen you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/login-flow"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "design",
+          "prototyping",
+          "mobile",
+          "auth"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/field-notes-editorial-template",
+      "name": "field-notes-editorial-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/field-notes-editorial-template",
+        "installs": 3200,
+        "weeklyInstalls": [58, 64, 63, 69, 57, 67, 51, 63],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a magazine-style business report as one self-contained HTML page, with insight cards, metrics and a retention chart, from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a premium, magazine-style business report or board one-pager with insight cards and a chart"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled template, maps any active design spec onto a paper-like baseline, and fills in your metrics and copy"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML page with pastel insight cards, count-up metrics, a retention line chart, and a view switcher"
+            }
+          ],
+          "text": "One of OpenDesign's editorial templates, this one producing a 'Field Notes' style report: a soft paper background, serif display headlines over clean sans-serif body copy, rounded pastel insight cards, and a chart panel. The output is a single self-contained HTML file. The agent reads the active DESIGN.md, if present, and maps its palette and typography into the page's root CSS variables, then copies the bundled template to index.html and keeps the editorial frame intact. It fills in your content across three views the reader can switch between, metrics, insights and retention, with a count-up animation on the key numbers and a line-reveal animation on the chart. Where data is unknown it uses honest placeholders like a dash rather than inventing figures, and it validates against a bundled checklist before emitting the artifact. You end up with a polished, single-page data report you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/field-notes-editorial-template"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "design",
+          "charts",
+          "design-system"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/html-ppt-retro-quarterly-review",
+      "name": "html-ppt-retro-quarterly-review",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/html-ppt-retro-quarterly-review",
+        "installs": 3200,
+        "weeklyInstalls": [59, 64, 60, 68, 55, 66, 52, 64],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a bold blue-and-orange quarterly review presentation of three slides as one self-contained HTML file from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a high-impact quarterly review or roadmap deck, three slides in a bold blue and orange retro style"
+            },
+            {
+              "label": "It does",
+              "text": "Starts from a bundled template, maps any requested token changes to CSS variables, and replaces the copy and data"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML deck: a cover, a three-priorities grid, and a roadmap timeline with a KPI strip"
+            },
+            {
+              "label": "Controls",
+              "text": "Keyboard 1/2/3 jumps between slides, R restarts, with premium wipe transitions and staggered reveals"
+            }
+          ],
+          "text": "One of OpenDesign's presentation templates, in a print-inspired quarterly review language: heavyweight slab headlines, cream paper sections, and a bold blue and orange palette. It builds a three-slide deck as a single self-contained HTML file with inline CSS and JavaScript and no framework runtime. The agent starts from the bundled template rather than rebuilding from scratch, reads the active DESIGN.md and maps any requested token changes into CSS variables while keeping the retro blue, orange and cream grammar, and preserves the three-slide structure: a cover title lockup, a triptych grid of three priorities, and a roadmap timeline with a KPI strip. If you adapt the copy or figures it keeps them realistic and internally consistent. Navigation and motion are kept intact, keyboard 1, 2 and 3 jump to a slide, R restarts, a page indicator tracks position, and there are premium wipe transitions and staggered reveals. There is also a faster video-mode pacing where each slide holds under three seconds. The agent validates against a bundled checklist before emitting the artifact, which you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/html-ppt-retro-quarterly-review"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "slides",
+          "design",
+          "design-system",
+          "animation"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/digits-fintech-swiss-template",
+      "name": "digits-fintech-swiss-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/digits-fintech-swiss-template",
+        "installs": 3200,
+        "weeklyInstalls": [57, 65, 60, 69, 56, 64, 52, 63],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a Swiss-grid fintech strategy deck of three slides as one self-contained HTML file from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a data-driven finance or strategy deck, three slides in a strict Swiss grid with neon-lime accents"
+            },
+            {
+              "label": "It does",
+              "text": "Starts from a bundled template, keeps the three-slide grid and card hierarchy, and replaces the copy and metric values"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML deck in black, warm paper and neon lime, with bold numeric cards and subtle motion"
+            },
+            {
+              "label": "Controls",
+              "text": "Previous and next buttons, arrow keys, and dot navigation between slides"
+            }
+          ],
+          "text": "One of OpenDesign's presentation templates, built for data-storytelling in a Swiss grid language: a strict modular layout in black, warm paper and a neon-lime accent, with bold numeric cards. It produces a three-slide deck as a single self-contained HTML file with inline CSS and JavaScript and no sandbox-hostile browser APIs. The agent starts from the bundled template and keeps the three-slide structure intact, replacing the copy and metric values while preserving the card hierarchy and reading order. Motion is kept subtle, a slide fade plus a small hover lift. The deck is navigable by previous and next buttons, the left and right arrow keys, and dot navigation. You end up with a polished, interactive strategy deck you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/digits-fintech-swiss-template"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "slides",
+          "design",
+          "design-system"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/swiss-creative-mode-template",
+      "name": "swiss-creative-mode-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/swiss-creative-mode-template",
+        "installs": 3200,
+        "weeklyInstalls": [59, 65, 62, 70, 55, 64, 50, 63],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a Swiss, brutalist-style presentation page as one self-contained HTML file from a bundled template, with theme and palette switching.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a premium Swiss or brutalist-style deck or creative launch page with strong editorial typography"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled template, maps any active design spec to CSS variables, and keeps its structure and interactions"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML page: a hero, a four-step process row, and a stack diagram, with high-contrast geometric cards"
+            },
+            {
+              "label": "Controls",
+              "text": "Slide navigation with dots, a paper/dark theme toggle, an accent-palette cycle, and a hotspot toggle for annotations"
+            }
+          ],
+          "text": "One of OpenDesign's presentation templates, in a Swiss and editorial style with strong visual rhythm: bold typography, high-contrast geometric cards, and a hero with a geometric frame. It produces a single-file HTML artifact with inline CSS and JavaScript and no external runtime. The agent reads the active DESIGN.md and maps its palette, type and layout into root CSS variables, then copies the bundled template to index.html and keeps its structure intact: a hero scene, a four-step process card row, and a stack or architecture diagram scene. It also keeps the interactions working: previous and next slide navigation with dot nav, a toggle between a paper and a dark theme, a palette-cycle button that changes the accent colors across the page, and a hotspot toggle that reveals annotations and details. The agent validates against a bundled checklist before emitting the artifact, which you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/swiss-creative-mode-template"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "slides",
+          "design",
+          "design-system"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/editorial-burgundy-principles-template",
+      "name": "editorial-burgundy-principles-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/editorial-burgundy-principles-template",
+        "installs": 3200,
+        "weeklyInstalls": [57, 64, 61, 69, 57, 65, 51, 64],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a burgundy, editorial-style manifesto or culture deck of three slides as one self-contained HTML file from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a premium editorial deck for a culture, strategy or manifesto story, in a burgundy and blush palette"
+            },
+            {
+              "label": "It does",
+              "text": "Starts from a bundled template, keeps the three-slide sequence and card hierarchy, and replaces the copy"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML deck: a numeric headline, a tags and title lockup, and an eight-principles card grid"
+            },
+            {
+              "label": "Controls",
+              "text": "Previous and next buttons, dot navigation, and the left and right arrow keys"
+            }
+          ],
+          "text": "One of OpenDesign's editorial deck templates, in a burgundy, blush and muted-gold palette, meant for culture narratives, strategy storytelling and internal manifestos. It produces a three-slide deck as a single self-contained HTML file that stays sandbox-safe. The agent starts from the bundled template and keeps the three-slide sequence: a numeric headline, a studio-tags and title lockup, and an eight-principles card grid. It replaces the copy while preserving the card and tag hierarchy, and keeps the interactions working, previous and next buttons, dot navigation, and the left and right arrow keys. You end up with a polished, interactive manifesto deck you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/editorial-burgundy-principles-template"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "slides",
+          "design",
+          "design-system"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/faq-page",
+      "name": "faq-page",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/faq-page",
+        "installs": 3200,
+        "weeklyInstalls": [60, 66, 63, 69, 56, 62, 53, 68],
+        "firstSeen": "2026-05-12"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds an FAQ or help-center page as a single HTML file, with collapsible answers, live search and category filters.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want an FAQ, help center or support page where visitors can expand answers, search and filter by category"
+            },
+            {
+              "label": "It does",
+              "text": "Picks the domain from your brief, writes realistic questions across a few categories, and builds the page with working filters"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML page: an accordion of 12 to 18 questions, a live search box, category pills, and a contact footer"
+            }
+          ],
+          "text": "A prototype skill that builds a single-file FAQ or help-center page. The agent reads the active DESIGN.md for its interactive-element tokens, picks a domain from your brief, such as a SaaS product, e-commerce store or service, and writes 12 to 18 realistic question-and-answer pairs across three or four categories. It has rules for edge cases: fewer than eight questions and it asks for more or generates them, one to five and it drops the categories and search for a simple list, and very long answers are broken into paragraphs or bullets. The page is laid out in order, a header, a prominent search box, category filter pills with 'All' selected, the collapsible accordion, and a 'Still have questions?' footer with a contact link. The search filters questions in real time and is case-insensitive, the category pills show and hide by a data attribute, and the accordion uses semantic HTML or proper ARIA with smooth expand and collapse. Before emitting the artifact the agent self-checks that questions are specific, answers are concise, and keyboard navigation works. You get one standalone HTML page you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/faq-page"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "design",
+          "prototyping",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/release-notes-one-pager",
+      "name": "release-notes-one-pager",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/release-notes-one-pager",
+        "installs": 3200,
+        "weeklyInstalls": [57, 63, 61, 68, 56, 66, 52, 65],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a single-page HTML release notes document with Added, Fixed, Breaking changes, Known issues and an upgrade note, from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a one-page release notes or changelog as a styled HTML document"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled template, maps your design spec to its variables, and fills the standard release-note sections in order"
+            },
+            {
+              "label": "You get",
+              "text": "One HTML page with hero, Added, Fixed, Breaking changes, Known issues, an upgrade note and a closing call to action"
+            },
+            {
+              "label": "Honesty",
+              "text": "Won't invent details you didn't give, writing explicit None placeholders and a dash instead, and drops any call-to-action with no real link"
+            }
+          ],
+          "text": "A template skill that produces a single-page release notes document in HTML. The agent first reads the bundled template and layout skeletons and the active DESIGN.md, mapping the design into six root CSS variables, then copies the template to a project index.html rather than writing CSS from scratch. It updates the title, nav and call-to-action labels and wires the nav links to real section ids, then composes the sections in a fixed order: a hero with the version, date and one-sentence summary, then Added, Fixed, Breaking changes, Known issues, an upgrade note, and a closing call-to-action strip. A set of honesty rules keeps it from inventing anything: if you do not supply details it writes explicit placeholders like 'No fixes provided', 'None' or 'None reported', and uses a dash for a missing version or date. Every call-to-action must point to a real, safe destination or be omitted, never a placeholder link. The agent runs a bundled checklist and must pass its must-have items before emitting the artifact, which you can open in a browser.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/release-notes-one-pager"
+        },
+        "tags": [
+          "category:design",
+          "category:writing",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "docs-writing",
+          "documents",
+          "design"
+        ],
+        "model": "Claude Opus 5.5",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "nexu-io/open-design/skills/swiss-user-research-video-template",
+      "name": "swiss-user-research-video-template",
+      "skills.sh": {
+        "url": "https://skills.sh/nexu-io/open-design/swiss-user-research-video-template",
+        "installs": 3200,
+        "weeklyInstalls": [57, 64, 64, 70, 55, 65, 50, 64],
+        "firstSeen": "2026-05-09"
+      },
+      "skillMd": {
+        "version": "7f5c0c0d96313388847a0a3aa66a87b7fb6b020d",
+        "updated": "2026-12-19",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Builds a Swiss-style user research synthesis deck of three slides as one self-contained HTML file from a bundled template.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want a minimal, Swiss-style user research synthesis deck on warm paper, with a participant breakdown chart"
+            },
+            {
+              "label": "It does",
+              "text": "Copies a bundled template, maps any active design spec to CSS variables, and keeps the three-slide structure and data"
+            },
+            {
+              "label": "You get",
+              "text": "One self-contained HTML deck: a framing slide, a participant donut breakdown, and a behavioral pattern with evidence"
+            },
+            {
+              "label": "Controls",
+              "text": "Click or arrow-key slide navigation, pagination dots, and a donut legend that highlights on hover"
+            }
+          ],
+          "text": "One of OpenDesign's Swiss-editorial templates, aimed at narrative user research synthesis: warm paper, strict spacing, thin rules and restrained micro-interactions that keep attention on the story. It produces a three-slide deck as a single self-contained HTML file with inline CSS and JavaScript and no external framework. The agent reads the active DESIGN.md and maps its tokens, paper and ink colors, muted tones, rule and segment colors, into the template's CSS variables without changing the layout, then starts from the bundled template and keeps the three-slide structure: a title and framing slide, a participant breakdown donut, and a behavioral-pattern slide with an evidence panel. It keeps the data realistic and internally consistent between the copy, the donut labels and the percentages, and preserves the interactions, click and arrow-key navigation, pagination dots with an active state, a donut legend that highlights on hover, and subtle line-draw and panel-lift transitions. It validates against a bundled checklist before emitting the artifact.",
+          "permalink": "https://github.com/nexu-io/open-design/tree/7f5c0c0d96313388847a0a3aa66a87b7fb6b020d/skills/swiss-user-research-video-template"
+        },
+        "tags": [
+          "category:design",
+          "type:command",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "slides",
+          "design",
+          "charts"
         ],
         "model": "Claude Opus 5.5",
         "effort": "medium"
