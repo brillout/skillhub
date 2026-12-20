@@ -471,8 +471,8 @@ export const rangePositions = (p: Prop, [lo, hi]: Range): [number, number] => [
 /** The bound a handle at a stop stands for: at its end of the track, none. */
 export const boundAt = (p: Prop, end: 0 | 1, stop: number): number | null =>
   stop === (end ? lastStop(p) : 0) ? null : PROPS[p].bounds[stop];
-/** The range between two neighboring stops, a step: what a bar of the histogram counts, and a click on it keeps. */
-export const stepRange = (p: Prop, i: number): Range => [boundAt(p, 0, i), boundAt(p, 1, i + 1)];
+/** The range between two neighboring stops, a step: what a bar of the histogram counts. */
+const stepRange = (p: Prop, i: number): Range => [boundAt(p, 0, i), boundAt(p, 1, i + 1)];
 
 /** A count in words: as the rows say it, 1.5K, where that's all of it; otherwise 1,234. */
 const countWords = (n: number) => (parseCount(compact(n)) === n ? compact(n) : number(n));
@@ -2092,8 +2092,8 @@ export function resultsHtml(st: State, limit = Infinity): string {
 /**
  * A slider's histogram's bars (see histograms), each as tall as its count against the tallest; one
  * with a count is at least a few pixels tall, so that it doesn't pass for none. The bars outside the
- * range fade. The client re-renders them with the list, as their counts follow the filters. One with
- * a count takes a click, as data-bar, its step (see list-client.ts): one of none would leave no list.
+ * range fade. The client re-renders them with the list, as their counts follow the filters. A bar
+ * takes a click as data-stop, the stop it starts at, where the click starts the range: see rangeFrom.
  */
 export function histogramHtml(st: State, p: Prop): string {
   const bars = histograms(st)[p];
@@ -2110,16 +2110,48 @@ export function histogramHtml(st: State, p: Prop): string {
         part === "part"
           ? `; --from: ${(from * 100).toFixed(1)}%; --to: ${(to * 100).toFixed(1)}%`
           : "";
-      return `<span${part ? ` class="${part}"` : ""}${n ? ` data-bar="${i}"` : ""} style="--h: ${n ? Math.max(0.08, n / max).toFixed(3) : 0}${fill}" title="${esc(`${rangeLabel(p, stepRange(p, i))}: ${plural(n, unitOf(st))}`)}"></span>`;
+      return `<span${part ? ` class="${part}"` : ""}${clickable(st, p, i) ? ` data-stop="${i}"` : ""} style="--h: ${n ? Math.max(0.08, n / max).toFixed(3) : 0}${fill}" title="${esc(`${rangeLabel(p, stepRange(p, i))}: ${plural(n, unitOf(st))}`)}"></span>`;
     })
     .join("");
 }
 
 /**
+ * The range a click on a histogram leads to, on a bar or on a value under it: it starts at the
+ * click's stop, the bar's start or the value's own, and ends where it did, such as 1K and up from a
+ * click on 1K. Only its start, its left handle: the lowest count, or the oldest age. It ends at the
+ * track's end when the new start is past the old end. A click where it starts already takes that back.
+ */
+export function rangeFrom(st: State, p: Prop, stop: number): Range {
+  const range = st.ranges[p];
+  const lo = boundAt(p, 0, stop);
+  if (lo === range[0]) return [null, range[1]];
+  return [lo, stop < rangePositions(p, range)[1] ? range[1] : null];
+}
+
+/** The steps a range takes in, whole or in part: the bars from `from` up to, not with, `to`. */
+export function stepsOf(p: Prop, range: Range): { from: number; to: number } {
+  const [lo, hi] = rangePositions(p, range);
+  return { from: Math.floor(lo), to: Math.ceil(hi) };
+}
+
+/** Whether a click on a histogram at a stop changes the range, to one that leaves something: see rangeFrom. */
+function clickable(st: State, p: Prop, stop: number): boolean {
+  const to = rangeFrom(st, p, stop);
+  const now = st.ranges[p];
+  if (to[0] === now[0] && to[1] === now[1]) return false;
+  const { from, to: end } = stepsOf(p, to);
+  return histograms(st)
+    [p].slice(from, end)
+    .some((n) => n > 0);
+}
+
+/**
  * Under a histogram, some of its stops' values, each under its stop: for counts, 0 and the powers
  * of 10 at least 3 steps apart, such as 0, 100, 1K, 10K; for dates, some of the ages: AGE_MARKS.
+ * A value takes a click as its bar does, the one that starts at its stop: see rangeFrom. The
+ * client re-renders them with the histogram, as what a click would leave follows the filters.
  */
-function axisHtml(p: Prop): string {
+export function axisHtml(st: State, p: Prop): string {
   const { stops, date } = PROPS[p];
   const last = lastStop(p);
   const labels: [number, string][] = [];
@@ -2133,7 +2165,12 @@ function axisHtml(p: Prop): string {
       if (decade && (!labels.length || i - labels[labels.length - 1][0] >= 3))
         labels.push([i, compact(v as number)]);
     });
-  return labels.map(([i, text]) => `<span style="--at: ${i / last}">${text}</span>`).join("");
+  return labels
+    .map(
+      ([i, text]) =>
+        `<span${clickable(st, p, i) ? ` data-stop="${i}"` : ""} style="--at: ${i / last}">${text}</span>`,
+    )
+    .join("");
 }
 
 /**
@@ -2192,7 +2229,7 @@ export function rangesHtml(st: State): string {
       ? `<span class="range-name">${icon}<span aria-hidden="true">${tag}</span><span class="sr-only">${label}</span></span>`
       : `<span class="range-name">${icon}<span class="range-word">${label}</span></span>`;
     const name = `<span class="range-name">${icon}${label}</span>`;
-    return `<div class="range${isNarrowed(range) ? " narrowed" : ""}" data-range-section="${p}"><button type="button" class="range-pill" data-action="range" data-value="${p}" title="${label}" aria-expanded="false" aria-controls="range-pop-${p}">${short}<span class="range-value">${value}${CHEVRON}</span></button><div class="range-pop" id="range-pop-${p}" role="group" aria-label="${label}" hidden><div class="range-pop-head">${name}${value}</div><div class="histogram${last > 28 ? " dense" : ""}" data-histogram="${p}" aria-hidden="true">${histogramHtml(st, p)}</div><div class="histogram-axis" aria-hidden="true">${axisHtml(p)}</div><div class="slider" data-slider="${p}" style="--lo: ${lo / last}; --hi: ${hi / last}"><span class="slider-stops" aria-hidden="true">${stops}</span>${handle(0, lo)}${handle(1, hi)}</div>${fields}</div></div>`;
+    return `<div class="range${isNarrowed(range) ? " narrowed" : ""}" data-range-section="${p}"><button type="button" class="range-pill" data-action="range" data-value="${p}" title="${label}" aria-expanded="false" aria-controls="range-pop-${p}">${short}<span class="range-value">${value}${CHEVRON}</span></button><div class="range-pop" id="range-pop-${p}" role="group" aria-label="${label}" hidden><div class="range-pop-head">${name}${value}</div><div class="histogram${last > 28 ? " dense" : ""}" data-histogram="${p}" aria-hidden="true">${histogramHtml(st, p)}</div><div class="histogram-axis" data-axis="${p}" aria-hidden="true">${axisHtml(st, p)}</div><div class="slider" data-slider="${p}" style="--lo: ${lo / last}; --hi: ${hi / last}"><span class="slider-stops" aria-hidden="true">${stops}</span>${handle(0, lo)}${handle(1, hi)}</div>${fields}</div></div>`;
   }).join("");
 }
 

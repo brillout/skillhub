@@ -1926,8 +1926,9 @@ input[type="search"]::-webkit-search-cancel-button:hover {
  * handle, as the track does. At rest they're grey; while the range narrows the list, the bars in it
  * are garnet, as the track is. The bars outside the range fade. A bar of none is a hairline.
  *
- * A click on a bar keeps its step (see list-client.ts): it takes the pointer over the histogram's
- * whole height and up to the next one, so that a bar a few pixels tall is no harder to hit.
+ * A click on a bar, or on a value under it, starts the range there (see rangeFrom in list.ts): a bar
+ * takes the pointer over the histogram's whole height and up to the next one, so that one a few
+ * pixels tall is no harder to hit.
  */
 .histogram {
   --gap: 2px;
@@ -1970,20 +1971,21 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   );
 }
 
-.histogram [data-bar] {
+.range-pop [data-stop] {
   cursor: pointer;
 }
 
-/* Not on a touch screen, where the bar last tapped would stay so. */
-@media (hover: hover) {
-  .histogram [data-bar]:hover {
-    background: var(--row-picked);
-  }
+/*
+ * Under the mouse, a bar and its value light up alike, as one, and the bars a click there would keep
+ * darken: see showPointed in list-client.ts.
+ */
+.range-pop .pointed {
+  background: var(--row-picked);
+}
 
-  .histogram [data-bar]:hover::before,
-  .narrowed .histogram [data-bar]:hover::before {
-    background: var(--ink-3);
-  }
+.histogram span.kept::before,
+.narrowed .histogram span.kept::before {
+  background: var(--ink-3);
 }
 
 /* Some 50 steps on a count's slider: a narrower gap leaves its bars some width. */
@@ -2000,12 +2002,20 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* Some room around each, for its highlight under the mouse, and for the mouse. */
 .histogram-axis span {
   position: absolute;
   left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
   translate: -50%;
+  padding: 0 4px;
+  border-radius: 4px;
   line-height: 16px;
   white-space: nowrap;
+  user-select: none;
+}
+
+.histogram-axis span.pointed {
+  color: var(--ink);
 }
 
 /*

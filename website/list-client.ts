@@ -36,7 +36,9 @@ import {
   presetsHtml,
   sortHtml,
   showHtml,
-  stepRange,
+  axisHtml,
+  rangeFrom,
+  stepsOf,
   titleOf,
   toggleTag,
   type Preset,
@@ -503,10 +505,16 @@ function sayRangeError(p: Prop, message: string) {
   if (error && error.textContent !== message) error.textContent = message;
 }
 
-/** The histograms' counts follow the other filters, and their bars the slider's own range. */
+/**
+ * The histograms' counts follow the other filters, and their bars the slider's own range; so does
+ * which of their bars and values a click leads somewhere from.
+ */
 function renderHistograms() {
   for (const el of settings.querySelectorAll<HTMLElement>("[data-histogram]"))
     el.innerHTML = histogramHtml(state, el.dataset.histogram as Prop);
+  for (const el of settings.querySelectorAll<HTMLElement>("[data-axis]"))
+    el.innerHTML = axisHtml(state, el.dataset.axis as Prop);
+  showPointed();
 }
 
 /** Rows rendered right away; the rest follow STEP at a time, so a change shows without waiting for the whole list. */
@@ -952,21 +960,60 @@ app.addEventListener("click", (event) => {
   slider.querySelector<HTMLElement>(`input[data-end="${end}"]`)?.focus();
 });
 
+/** A histogram's bar or value under it that takes a click (see rangeFrom), and its filter. */
+function stopAt(target: EventTarget | null): { p: Prop; stop: number } | null {
+  const el = (target as Element | null)?.closest?.<HTMLElement>(".range-pop [data-stop]");
+  const p = el?.closest<HTMLElement>("[data-range-section]")?.dataset.rangeSection as Prop;
+  return el && p ? { p, stop: Number(el.dataset.stop) } : null;
+}
+
 /**
- * A click on a histogram's bar narrows the list to what the bar counts, such as 10K to 20K stars,
- * as its tooltip says; on the bar that's the whole range already, it takes that back. For the
- * pointer alone: the histogram is hidden from assistive tech, whose way, as the keyboard's, is the
- * handles and the fields.
+ * A click on a histogram's bar, or on a value under it, such as 1K, starts the range there: see
+ * rangeFrom. For the pointer alone: the histogram is hidden from assistive tech, whose way, as the
+ * keyboard's, is the handles and the fields.
  */
 app.addEventListener("click", (event) => {
-  const bar = (event.target as Element).closest<HTMLElement>("[data-bar]");
-  const p = bar?.closest<HTMLElement>("[data-histogram]")?.dataset.histogram as Prop | undefined;
-  if (!bar || !p) return;
-  const step = stepRange(p, Number(bar.dataset.bar));
-  const range = sameRange(step, state.ranges[p]) ? fullRange() : step;
-  go({ ranges: { ...state.ranges, [p]: range } });
+  const at = stopAt(event.target);
+  if (!at) return;
+  go({ ranges: { ...state.ranges, [at.p]: rangeFrom(state, at.p, at.stop) } });
+  // What the click led to shows, rather than what a second one would: see showPointed.
+  if (pointed) pointed.clicked = true;
   // As after a click on the track: the arrow keys go on from there.
-  settings.querySelector<HTMLElement>(`input[data-range="${p}"][data-end="0"]`)?.focus();
+  settings.querySelector<HTMLElement>(`input[data-range="${at.p}"][data-end="0"]`)?.focus();
+});
+
+/**
+ * Under the mouse, a bar and the value under it that start at the same stop light up together,
+ * whichever of the two it's on, and the bars a click there would keep darken. Once clicked, they
+ * stop showing that: a second click takes it back, and they'd show the whole track, over the bars
+ * the click just put in garnet.
+ */
+let pointed: { p: Prop; stop: number; clicked?: boolean } | null = null;
+function showPointed() {
+  for (const el of settings.querySelectorAll(".pointed, .kept"))
+    el.classList.remove("pointed", "kept");
+  const pop = pointed && settings.querySelector(`#range-pop-${pointed.p}`);
+  // A render can leave it with nothing to lead to, and no data-stop.
+  const lit = pointed && pop ? pop.querySelectorAll(`[data-stop="${pointed.stop}"]`) : [];
+  if (!pointed || !lit.length) return;
+  for (const el of lit) el.classList.add("pointed");
+  if (pointed.clicked) return;
+  const bars = pop?.querySelectorAll("[data-histogram] > span") ?? [];
+  const { from, to } = stepsOf(pointed.p, rangeFrom(state, pointed.p, pointed.stop));
+  for (let i = from; i < to; i++) bars[i]?.classList.add("kept");
+}
+// Not a finger's: a tap would leave them lit, as nothing tells the page it's gone.
+// On the whole page: the pointer can leave the popover for the header, outside #app.
+document.addEventListener("pointerover", (event) => {
+  const at = event.pointerType === "touch" ? null : stopAt(event.target);
+  if (at?.p === pointed?.p && at?.stop === pointed?.stop) return;
+  pointed = at;
+  showPointed();
+});
+document.addEventListener("pointerout", (event) => {
+  if (event.relatedTarget || !pointed) return;
+  pointed = null;
+  showPointed();
 });
 
 app.addEventListener("click", (event) => {
