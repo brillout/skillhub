@@ -1925,34 +1925,43 @@ input[type="search"]::-webkit-search-cancel-button:hover {
  * A bar per step of the slider under it, each spanning its step: the bars sit inset by half a
  * handle, as the track does. At rest they're grey; while the range narrows the list, the bars in it
  * are garnet, as the track is. The bars outside the range fade. A bar of none is a hairline.
+ *
+ * A click on a bar keeps its step (see list-client.ts): it takes the pointer over the histogram's
+ * whole height and up to the next one, so that a bar a few pixels tall is no harder to hit.
  */
 .histogram {
+  --gap: 2px;
   display: flex;
-  align-items: flex-end;
-  gap: 2px;
   height: 40px;
   padding: 0 calc(var(--thumb) / 2);
   border-bottom: 1px solid var(--rule);
 }
 
 .histogram span {
+  position: relative;
   flex: 1;
+}
+
+.histogram span::before {
+  content: "";
+  position: absolute;
+  inset: auto calc(var(--gap) / 2) 0;
   height: calc(var(--h) * 100%);
   border-radius: 2px 2px 0 0;
   background: var(--rule-strong);
 }
 
-.narrowed .histogram span {
+.narrowed .histogram span::before {
   background: var(--garnet);
 }
 
-.histogram span.out,
-.narrowed .histogram span.out {
+.histogram span.out::before,
+.narrowed .histogram span.out::before {
   background: var(--rule);
 }
 
 /* A step that a typed bound ends in, between two stops: in garnet up to the bound, from --from to --to. */
-.narrowed .histogram span.part {
+.narrowed .histogram span.part::before {
   background: linear-gradient(
     90deg,
     var(--rule) var(--from),
@@ -1961,9 +1970,25 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   );
 }
 
+.histogram [data-bar] {
+  cursor: pointer;
+}
+
+/* Not on a touch screen, where the bar last tapped would stay so. */
+@media (hover: hover) {
+  .histogram [data-bar]:hover {
+    background: var(--row-picked);
+  }
+
+  .histogram [data-bar]:hover::before,
+  .narrowed .histogram [data-bar]:hover::before {
+    background: var(--ink-3);
+  }
+}
+
 /* Some 50 steps on a count's slider: a narrower gap leaves its bars some width. */
 .histogram.dense {
-  gap: 1px;
+  --gap: 1px;
 }
 
 .histogram-axis {
