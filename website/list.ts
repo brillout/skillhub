@@ -471,8 +471,8 @@ export const rangePositions = (p: Prop, [lo, hi]: Range): [number, number] => [
 /** The bound a handle at a stop stands for: at its end of the track, none. */
 export const boundAt = (p: Prop, end: 0 | 1, stop: number): number | null =>
   stop === (end ? lastStop(p) : 0) ? null : PROPS[p].bounds[stop];
-/** The range between two neighboring stops, a step: what a bar of the histogram counts. */
-const stepRange = (p: Prop, i: number): Range => [boundAt(p, 0, i), boundAt(p, 1, i + 1)];
+/** The range between two neighboring stops, a step: what a bar of the histogram counts, and a click on it keeps. */
+export const stepRange = (p: Prop, i: number): Range => [boundAt(p, 0, i), boundAt(p, 1, i + 1)];
 
 /** A count in words: as the rows say it, 1.5K, where that's all of it; otherwise 1,234. */
 const countWords = (n: number) => (parseCount(compact(n)) === n ? compact(n) : number(n));
@@ -2092,7 +2092,8 @@ export function resultsHtml(st: State, limit = Infinity): string {
 /**
  * A slider's histogram's bars (see histograms), each as tall as its count against the tallest; one
  * with a count is at least a few pixels tall, so that it doesn't pass for none. The bars outside the
- * range fade. The client re-renders them with the list, as their counts follow the filters.
+ * range fade. The client re-renders them with the list, as their counts follow the filters. One with
+ * a count takes a click, as data-bar, its step (see list-client.ts): one of none would leave no list.
  */
 export function histogramHtml(st: State, p: Prop): string {
   const bars = histograms(st)[p];
@@ -2109,7 +2110,7 @@ export function histogramHtml(st: State, p: Prop): string {
         part === "part"
           ? `; --from: ${(from * 100).toFixed(1)}%; --to: ${(to * 100).toFixed(1)}%`
           : "";
-      return `<span${part ? ` class="${part}"` : ""} style="--h: ${n ? Math.max(0.08, n / max).toFixed(3) : 0}${fill}" title="${esc(`${rangeLabel(p, stepRange(p, i))}: ${plural(n, unitOf(st))}`)}"></span>`;
+      return `<span${part ? ` class="${part}"` : ""}${n ? ` data-bar="${i}"` : ""} style="--h: ${n ? Math.max(0.08, n / max).toFixed(3) : 0}${fill}" title="${esc(`${rangeLabel(p, stepRange(p, i))}: ${plural(n, unitOf(st))}`)}"></span>`;
     })
     .join("");
 }

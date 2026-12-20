@@ -36,6 +36,7 @@ import {
   presetsHtml,
   sortHtml,
   showHtml,
+  stepRange,
   titleOf,
   toggleTag,
   type Preset,
@@ -949,6 +950,23 @@ app.addEventListener("click", (event) => {
   toStop(p, end, stop);
   // The arrow keys go on from there.
   slider.querySelector<HTMLElement>(`input[data-end="${end}"]`)?.focus();
+});
+
+/**
+ * A click on a histogram's bar narrows the list to what the bar counts, such as 10K to 20K stars,
+ * as its tooltip says; on the bar that's the whole range already, it takes that back. For the
+ * pointer alone: the histogram is hidden from assistive tech, whose way, as the keyboard's, is the
+ * handles and the fields.
+ */
+app.addEventListener("click", (event) => {
+  const bar = (event.target as Element).closest<HTMLElement>("[data-bar]");
+  const p = bar?.closest<HTMLElement>("[data-histogram]")?.dataset.histogram as Prop | undefined;
+  if (!bar || !p) return;
+  const step = stepRange(p, Number(bar.dataset.bar));
+  const range = sameRange(step, state.ranges[p]) ? fullRange() : step;
+  go({ ranges: { ...state.ranges, [p]: range } });
+  // As after a click on the track: the arrow keys go on from there.
+  settings.querySelector<HTMLElement>(`input[data-range="${p}"][data-end="0"]`)?.focus();
 });
 
 app.addEventListener("click", (event) => {

@@ -869,6 +869,54 @@ test("a click on a number filter's track moves the nearer handle there", async (
   await expect(pop.locator('input[data-end="1"]')).toHaveValue(String(high));
 });
 
+test("a click on a bar of a number filter's histogram keeps what it counts, and another takes it back", async ({
+  page,
+}) => {
+  await open(page, "/?show=bundles");
+  const { count } = list(page);
+  const all = await count.innerText();
+  await page.locator('.range-pill[data-value="stars"]').click();
+  const pop = page.locator("#range-pop-stars");
+  const handles = pop.locator(".slider input");
+  const bars = pop.locator("[data-bar]");
+  // The shortest there is: it takes a click over the histogram's whole height, at its top too.
+  const step = await bars.evaluateAll(
+    (bars) =>
+      (bars as HTMLElement[])
+        .map((bar) => ({ step: bar.dataset.bar, h: Number(bar.style.getPropertyValue("--h")) }))
+        .sort((a, b) => a.h - b.h)[0].step,
+  );
+  const bar = pop.locator(`[data-bar="${step}"]`);
+  // "10K – 20K: 12 bundles"
+  const [range, counted] = ((await bar.getAttribute("title")) as string).split(": ");
+  const click = () => bar.click({ position: { x: 2, y: 2 } });
+
+  await click();
+  await settled(page);
+  await expect(page.locator('[data-range-label="stars"]').first()).toHaveText(range);
+  await expect(count).toContainText(counted);
+  await expect(handles.first()).toHaveValue(String(step));
+  await expect(handles.last()).toHaveValue(String(Number(step) + 1));
+  await expect(handles.first()).toBeFocused();
+  await expect(pop).toBeVisible();
+
+  // The others still count what they'd leave: a click on one goes there.
+  const other = bars.and(pop.locator(`:not([data-bar="${step}"])`)).first();
+  const [otherRange, otherCounted] = ((await other.getAttribute("title")) as string).split(": ");
+  await other.click({ position: { x: 2, y: 2 } });
+  await settled(page);
+  await expect(page.locator('[data-range-label="stars"]').first()).toHaveText(otherRange);
+  await expect(count).toContainText(otherCounted);
+
+  await click();
+  await settled(page);
+  await click();
+  await settled(page);
+  await expect(page).toHaveURL("/?show=bundles");
+  await expect(count).toHaveText(all);
+  await expect(pop).toBeVisible();
+});
+
 test("a number filter's handles stop at every whole month, week and day of an age, and every tens of a count", async ({
   page,
 }) => {
