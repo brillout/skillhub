@@ -71,6 +71,14 @@ python3 skills/pead-screener/scripts/screen_pead.py \
 
 **Scheduled US-equity routine pitfall:** Prefer Mode B for pre-market / US-equity cron briefs after running `earnings-trade-analyzer`. Mode A can pull the global FMP earnings calendar, spend the API budget on non-US symbols, and return weak/non-actionable foreign listings before reaching the intended US watchlist. If Mode A is used anyway and the script reports budget trimming or non-US symbols, mark PEAD output as degraded and treat it as manual-review only rather than a clean candidate source.
 
+Mode B requires a readable UTF-8 JSON object with `schema_version: "1.0"`
+and at least one valid record in `results`. Read, parse or validation failures
+print a concise `ERROR` to stderr, exit 1 and create no report. Correct the
+named input file using the reported parse position or record/field warning;
+diagnostics do not dump its contents. Invalid records are skipped when valid
+ones remain. An empty `results` list is invalid input; valid records all below
+`--min-grade` instead keep the existing exit 0 / `no_input_candidates` behavior.
+
 If the local budget runs out before the CLI can evaluate even one eligible
 candidate using historical prices, it exits 1 without writing reports and prints
 `ZERO_RESULT_REASON=history_budget_exhausted` to stderr. This includes
@@ -87,6 +95,20 @@ undetermined. A `complete` budget status can still include missing prices.
 Timing counts cover only retained candidates in Mode A and stay null in Mode B.
 
 ### Step 2: Review Results
+
+Read the JSON `evaluation_coverage` block alongside the Markdown and console
+counts. The denominator includes all candidates eligible for price history
+before budget trimming or `--top`. Mode A counts unique symbols passing the
+market cap filter. Mode B counts validated earnings records passing the grade
+filter, including separate events for one symbol. Check the upstream report
+separately for gaps in its own coverage. Mode B needs at least one bar on or
+after a before-open announcement date. After-close or unknown timing requires
+a later session. The announcement date itself may precede the history window.
+
+A completed analysis or a measured rejection by `--min-gap` counts as evaluated.
+Missing or unusable histories and budget omissions appear in
+`not_evaluated_reasons`. When the verdict is `partial` or `not_evaluable`,
+report an empty list as **undetermined** even if `budget_status` is `complete`.
 
 1. Read the generated JSON and Markdown reports
 2. Load `references/pead_strategy.md` for PEAD theory and pattern context

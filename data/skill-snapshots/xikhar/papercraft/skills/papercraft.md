@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: xikhar
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # Papercraft
@@ -26,9 +26,10 @@ starting points that held up, not decoration. The brief always wins over these d
 
 This skill teaches a method: what makes the style read, how to construct and print any piece, how to light, frame,
 move, animate and check it. The prompt and the user's references decide the world (section 2): its palette, ground,
-buildings, creatures and weather. Design the pieces for this brief. See [the gallery](references/gallery.md)
-for five game worlds, sixteen studies and six filmed transitions. Use them to judge craft. Keep their subjects
-and layouts out of new projects. Import the kit in `assets/lib/` for materials, movement, light and sound.
+buildings, creatures and weather. Design the pieces for this brief. The five worlds from the shipped game in
+[the gallery](references/gallery.md) set the quality bar. Study how the paper is made and how it stands up.
+Leave the game's subjects, layouts and colours there. The sixteen concept studies explore other briefs and
+the film excerpts show particular moves. Import the kit in `assets/lib/` for materials, movement, light and sound.
 
 ## 1. The material model (what makes it read as paper)
 
@@ -149,7 +150,7 @@ by its kind:
 - **A mixed board:** sort it first (this image gives the colours, that one the buildings, a third the craft), and
   settle conflicts between references, or with the prompt, before you build (`process.md` section 2).
 - Never copy third-party characters, logos, text or whole compositions, and never ship third-party images (keep
-  references in a folder that does not ship). The gallery stays the quality bar, never a reference for content.
+  references in a folder that does not ship). Use the game captures for craft alone.
 
 **Optional media at any step.** Build in code by default. A request for a film or 3D scene alone needs no
 generator. When the user asks for generation or says to use it as needed, read
@@ -159,6 +160,12 @@ generator. When the user asks for generation or says to use it as needed, read
 - Decide what the output is for. A direction frame guides a shot, a cutout becomes a print, a motion study tests
   a fold, a 3D study resolves a silhouette. For image prompts, input roles and sheets see
   [the image guide](references/image-gen.md). Use the same matte stock, layered ink, cut edges and light throughout.
+- For generated direction frames, attach 2-3 stills from different game worlds as style inputs whenever inputs
+  and permissions allow. Carry the chosen frame forward with one game still. For limited inputs see
+  [image roles](references/image-gen.md#4-image-inputs-and-their-roles). Check the first result against the game
+  before making a set. Reject sculpted or felt-like forms, sticker rims, gloss and missing creases.
+- Show competing directions together. The user's pick decides unless they delegated the choice. Record the
+  inputs, what you accepted or rejected and why. When refining a selected design, keep it for comparison.
 - Respect the user's scope, upload permissions and budget. Keep private inputs local unless sharing is authorised.
   Never silently switch providers. If an optional study is unavailable, continue building and say what you used.
 - Inspect the result before using it. Only embed approved artwork. Preserve requested editable geometry and motion.
@@ -212,14 +219,14 @@ review use ffmpeg and ffprobe. Reviewing an existing clip needs Pillow and no br
 - **A 3D world you scroll or travel through** ("a site that scrolls through five worlds", a showcase, a product
   reveal): the same 3D path with the camera on a controller (`motion.md` section 11: `H.setCameraController`, `roam`,
   `glideSchedule`). Never flatten a brief for a 3D world into HTML cards.
-- **Film, trailer, Reel or any video:** see [a matching transition](references/gallery.md#10-paper-in-motion),
-  then `motion.md` section 11 (the film wiring: `autoOpen: false`, `H.cue`, `H.fold`,
+- **Film, trailer, Reel or any video:** start with the game worlds and the [template fold](references/gallery.md#the-template-fold).
+  Read `motion.md` section 11 (the film wiring: `autoOpen: false`, `H.cue`, `H.fold`,
   the camera controller, `checkContinuity`, light over time with `H.mixMood`; and how a film differs from the game: a
   moving camera, a bigger subject, more going on), `formats.md` (sizes, safe areas, export) and `sound.md`, on the 3D
   path. `capture.py <project> shot:time=12.5` is a still at a film time. `python scripts/capture.py <project>
   clip:timeline=10,60 --size reel --audio --verify-frames 4` renders it on the fixed clock, mixes the paper sounds
   with the score and checks the MP4. The 2D path films only a walking hero's world, with no scripted camera and no
-  `--audio`.
+  `--audio`. For a particular transition see the [advanced film examples](references/gallery.md#10-paper-in-motion).
 - **2D scene, illustration, side-scroller:** start from `assets/templates/popup-2d/` (`harness-2d.js` as is + your
   own `scene.js`; it needs a hero); the same reading with `web-2d.md` sections 2-3 instead of `three-js.md`.
 - **Web page or app UI, HUD, menus** (cards, buttons, navigation, modals, forms): `paper-ui.md`, `web-2d.md` sections
@@ -252,7 +259,7 @@ becomes code, never assemble a new subject from those parts; replace the scene, 
 ## 5. Workflow
 
 1. **Brief, references, spec.** Read the prompt and every reference the user gave, each by its kind (section 2),
-   look at a relevant gallery example and one far from it, then fill the paper spec. If you have one target
+   look at the game world closest to it and one far from it, then fill the paper spec. If you have one target
    image (user-supplied or generated), measure it with `scripts/measure.py`; otherwise the spec is the target.
 2. **Prove the material on one test card** before building content: one printed card standing on a printed ground,
    under the final light and lens (3D: `?test`, once your scene branches on `H.flags.TEST`: `three-js.md` section 1).
@@ -265,7 +272,8 @@ becomes code, never assemble a new subject from those parts; replace the scene, 
    on, under or into first (law 9) and wire its walk surface (`WalkField`) before dressing around it.
 4. **Motion.** Hinges and springs from `motion.md`. Rise in flat-stack order: the card lying on top when folded rises
    first (3D cards fold back, so the nearest first; 2D cards fold forward, so the farthest first), staggered; closing
-   is the exact reverse.
+   is the exact reverse. In a travelling world, watch the far edge as new ground comes into view. The next
+   pieces start flat on the print, rise on their base creases and settle before the hero reaches them.
 5. **Sound** (optional) from `sound.md`; keep it quieter and sparser than feels necessary.
 6. **Capture deterministically.** Seed every random choice and drive motion from a fixed-step clock, never wall time.
    Both harnesses expose `restart()` (everything flat, t = 0), `step(seconds)` and `resume()`; every review frame is
@@ -329,6 +337,8 @@ otherwise):
       never inside a rail or floating; water and walls stop him.
 - [ ] One sharp band across the subject (law 6), top and bottom blurred; nothing important blurred, the hero (if
       any) always inside it.
+- [ ] Follow a piece from flat through mid-rise to standing. Its base stays on the crease and its shadow moves
+      with it. Check distant arrivals too. No instant appearance, scaling or fading in place of a fold.
 - [ ] Motion: hinge rotation only; one overshoot, settled by ~1 s; nothing pops in; a scripted camera or actor passes
       `checkContinuity()` (no teleports). Sound (if any): never constant; with music, the music leads (paper peak
       16-20 dB below it) and the paper is warm (>= ~80 % of its energy under 1.5 kHz: `capture.py --audio` prints it).
@@ -338,9 +348,10 @@ otherwise):
 - [ ] With a target or reference frame: each review frame beside it and `measure.py frame --target target` run; the
       subject's size in the frame, the brightness, the saturation and the sharp band within reach of the target's.
       Passing gates do not show this (`process.md` section 6).
-- [ ] For film, inspect a still per shot and the action between them in each format. Check the hero and their
-      point of contact through the move (`checkSightlines`, `motion.md` section 11). Give each hold a purpose.
-      Review the actual export at speed and on a 2 fps sheet (`scripts/review_video.py`, `formats.md` section 7).
+- [ ] For film, one camera move per shot unless the brief asks for a locked frame. Hold for 2-3 s at most.
+      Inspect a still per shot in each format. Check the subject and point of contact through the move
+      (`checkSightlines`, `motion.md` section 11). Watch the export at speed and check that no two neighbours
+      look alike on a 2 fps sheet (`scripts/review_video.py`, `formats.md` section 7).
       For loops inspect the last few frames into the first few and listen across the join.
 
 ## 9. Gotchas
