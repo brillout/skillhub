@@ -956,6 +956,35 @@ test("a click on a number filter's histogram, on a bar or on a value under it, s
   await click();
   await settled(page);
   await expect(page).toHaveURL(`/?stars=..${end}&show=bundles`);
+
+  // Between the values under the bars, the row takes the pointer as the bar over it does: down to
+  // its bottom edge, which the slider's track reaches up into. Away from the handles, which keep it.
+  const under = await pop.evaluate((pop, last) => {
+    const values = [...pop.querySelectorAll(".histogram-axis span")].map((v) =>
+      v.getBoundingClientRect(),
+    );
+    const row = (pop.querySelector(".histogram-axis") as HTMLElement).getBoundingClientRect();
+    for (const b of pop.querySelectorAll<HTMLElement>(".histogram > [data-stop]")) {
+      const stop = Number(b.dataset.stop);
+      const { left, width } = b.getBoundingClientRect();
+      const x = left + width / 2;
+      if (stop > 2 && stop < last - 4 && values.every((v) => x < v.left - 2 || x > v.right + 2))
+        return { stop, x, top: row.top + 2, bottom: row.bottom - 2 };
+    }
+    return null;
+  }, last);
+  expect(under).not.toBeNull();
+  const { stop: below, x, top, bottom } = under as NonNullable<typeof under>;
+  await page.mouse.move(x, top);
+  await expect(bar(below)).toHaveClass(/pointed/);
+  await page.mouse.move(0, 0);
+  await expect(bar(below)).not.toHaveClass(/pointed/);
+  await page.mouse.move(x, bottom);
+  await expect(bar(below)).toHaveClass(/pointed/);
+  await page.mouse.click(x, bottom);
+  await settled(page);
+  await expect(low).toHaveValue(String(below));
+  await expect(high).toHaveValue(String(last - 2));
 });
 
 test("a number filter's handles stop at every whole month, week and day of an age, and every tens of a count", async ({

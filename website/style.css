@@ -1878,6 +1878,9 @@ input[type="search"]::-webkit-search-cancel-button:hover {
 /* --shift: how far left of its pill it opens, to stay inside the window: see fit in list-client.ts. */
 .range-pop {
   --thumb: 16px;
+  /* The row of values under the histogram, and the gap over it. */
+  --axis-height: 16px;
+  --axis-gap: 4px;
   position: absolute;
   z-index: 2;
   top: calc(100% + 6px);
@@ -1928,7 +1931,7 @@ input[type="search"]::-webkit-search-cancel-button:hover {
  *
  * A click on a bar, or on a value under it, starts the range there (see rangeFrom in list.ts): a bar
  * takes the pointer over the histogram's whole height and up to the next one, so that one a few
- * pixels tall is no harder to hit.
+ * pixels tall is no harder to hit, and on down through the row of values, between them.
  */
 .histogram {
   --gap: 2px;
@@ -1976,6 +1979,22 @@ input[type="search"]::-webkit-search-cancel-button:hover {
 }
 
 /*
+ * A bar's way down through the row of values under it, where the values sit over it. Over the
+ * slider's track too, whose box reaches up into the row's bottom for its handles' sake, but under
+ * the handles themselves, which come later in the page at the same z-index.
+ */
+.histogram [data-stop]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  left: 0;
+  /* The histogram's bottom border, the gap and the row. */
+  height: calc(1px + var(--axis-gap) + var(--axis-height));
+}
+
+/*
  * Under the mouse, a bar and its value light up alike, as one, and the bars a click there would keep
  * darken: see showPointed in list-client.ts.
  */
@@ -1993,10 +2012,13 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   --gap: 1px;
 }
 
+/* Over the bars' way down through it (see above): between its values, the pointer goes through to them. */
 .histogram-axis {
   position: relative;
-  height: 16px;
-  margin: 4px 0 6px;
+  z-index: 1;
+  height: var(--axis-height);
+  margin: var(--axis-gap) 0 6px;
+  pointer-events: none;
   color: var(--ink-3);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -2012,6 +2034,10 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   line-height: 16px;
   white-space: nowrap;
   user-select: none;
+}
+
+.histogram-axis [data-stop] {
+  pointer-events: auto;
 }
 
 .histogram-axis span.pointed {
