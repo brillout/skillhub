@@ -1,6 +1,6 @@
 ---
 name: review-skills
-description: Review the skills SkillHub knows of. Approve or disqualify the qualified skills in crawl.jsonc, add a skill to skills.jsonc, tag or retag one, record a bundle of skills, and write or refresh the TLDRs of skills and bundles, the summaries the site shows people browsing skills. Use when asked to work through the qualified skills (the queue), to add, approve, disqualify (skip), tag, retag or review skills, to record a bundle, or to write, update or review TLDRs, such as catching up on the skills whose SKILL.md has drifted most from its TLDR.
+description: Review the skills SkillHub knows of. Approve or disqualify the qualified skills in crawl.jsonc, add a skill to skills.jsonc, tag or retag one, record a bundle of skills, and write or refresh the TLDRs of skills and bundles, the summaries the site shows people browsing skills. Use when asked to work through the qualified skills (the queue), all of them by default, to add, approve, disqualify (skip), tag, retag or review skills, to record a bundle, or to write, update or review TLDRs, such as catching up on the skills whose SKILL.md has drifted most from its TLDR.
 ---
 
 # Review skills
@@ -22,9 +22,26 @@ Both files are JSONC and may hold comments, which the scripts keep. Edit them in
 
 ## Work through the qualified skills
 
-- The user decides each time how many skills, or which ones. If they didn't say, ask, and recommend a number.
-- Take a repo's qualified skills together: skills.sh counts an install of a repo once per skill in it, so its skills arrive together, and they may form a bundle.
-- Read each skill's SKILL.md on GitHub, then disqualify it or approve it.
+By default, review all of them. When the user says how many skills, or which ones, review those instead.
+
+1. Start from an up-to-date checkout of `main`, and count the qualified skills of each repo:
+
+   ```bash
+   node --input-type=module -e '
+   import { readCrawl } from "./scripts/data.ts";
+   const { qualified } = readCrawl();
+   const repos = Object.groupBy(qualified, (s) => s.repo);
+   console.log(`${qualified.length} qualified skills, ${Object.keys(repos).length} repos`);
+   for (const [repo, skills] of Object.entries(repos)) console.log(skills.length, repo);
+   '
+   ```
+
+2. Split them into batches of about 30 skills. Keep a repo's qualified skills in one batch, even when they're more than 30: skills.sh counts an install of a repo once per skill in it, so its skills arrive together, and they may form a bundle.
+3. When you're about to review all of them by default, ask the user to confirm before you review the first one. Say how many skills, repos and batches there are, and recommend reviewing them all. They can also pick fewer. If none are qualified, say so instead of asking.
+4. Review one batch after the other, without asking again between batches. For each batch:
+   1. Read each skill's SKILL.md on GitHub, then disqualify it or approve it, as below. An approved skill is done once it has its tags, its bundle if it belongs to one, and its TLDR.
+   2. Run `pnpm run check`, then commit and push the whole batch to `main` as one commit, rather than one per skill, such as "Review 32 qualified skills: approve 18, disqualify 10, gone 4". A run that stops early then keeps every finished batch.
+5. At the end, tell the user how many skills you approved, disqualified and found gone from their repo, and which verdicts were close calls.
 
 **Disqualify** a skill the site shouldn't show: move it from `qualified` to `disqualified`, as its skills.sh page (`url`) and its `reason`, `{"agentReview": {"note": "…", "model": "…", "effort": "…"}}`: one sentence saying why, such as "Tool docs: an agent's manual for aws.", with your model and effort as for an approved skill. Write nothing else about it. When its SKILL.md is gone from its repo, the reason is `{"goneFromRepo": "<today, YYYY-MM-DD>"}` instead. Disqualify:
 
