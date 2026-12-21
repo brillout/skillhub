@@ -133,16 +133,16 @@ Use these only to choose the entry reference; the routing table owns details.
 - **Local CLI license / renewal / authorization failure**: `references/runtime/licensing.md`;
   choose the helper action by user intent. For file verification only, stop after `verify`.
 - **Create**: `references/create/create-runner.md`, `references/create/design-quality.md` and `references/create/presentation-expression.md`; the design floor and proactive icons/motion apply even to a one-sentence Express brief. Formal/high-risk work also follows the Studio/design-lock references.
-  The runner prepares canonical candidate evidence first; after actual PNG review, use its
-  `--finalize --visual-review` phase to publish the same hash-bound candidate without rendering again.
+  Check canonical evidence and `native-semantic-readback` for directed links and chart scales.
+  After actual PNG review, use `--finalize --visual-review` to publish the same hash-bound candidate without rendering again.
 - **Edit or micro-edit**: inspect/select, normalize the Edit Contract, dry-run, apply in the run,
   collect scoped evidence, run the contract gate, then review changed slides. Guarded `set-run` and
   all `replace-paragraph-text` edits require top-level ops, zero-based input slide indexes and numeric
   shape IDs. Read `references/edit/inspect-and-edit.md` for paragraph guards and `textLayout`: ordinary edits
   respect autofit; geometry-preserving edits require the disclosed policy and final fit checks.
-  For a unique literal across equivalent runs, try the disclosed `replace-paragraph-text-range`
-  and verify the required style signature. Use `set-image` for in-place picture replacement.
-  For stacking changes, use the disclosed `reorder-shape` and verify the top-level order.
+  For a unique literal across equivalent runs, try the disclosed `replace-paragraph-text-range` and verify the required style signature.
+  Use `set-image` for in-place picture replacement. For stacking, use the disclosed `reorder-shape` and verify the top-level order.
+  Declare arrow, binding, unit and scale edits in [nativeChanges](references/edit/edit-contract.md) and require `native-semantic-preservation`.
   For a picture that belongs to the slide background, see `references/content/styles-and-themes.md`.
 - **Connectors / groups / OLE / embedded models**: read `references/edit/native-shape-editing.md` before geometry
   edits or duplication. Use native connection sites, retain owner-specific resources and reject
@@ -180,8 +180,8 @@ Use these only to choose the entry reference; the routing table owns details.
   described in `references/edit/template-following.md`; equal previews do not prove editing isolation.
 - **Export / diff / preview / check**: use `references/review/export-and-check.md`. Run semantic diff once on a stable
   candidate; only reliable changes are machine facts. Preview is for inspection, while the canonical
-  visual evidence consumed through the applicable workflow gate remains the delivery authority. Discover each action's DPI bounds/default;
-  after upgrades or calendar changes, use fresh rendering evidence as described in `references/review/fidelity-diagnosis.md`.
+  visual evidence consumed through the applicable workflow gate remains the delivery authority. For compact `visual-audit` results, pass the full on-disk `manifest.json` to the gate.
+  Check action-specific DPI limits and defaults. Refresh renders after upgrades or calendar changes per `references/review/fidelity-diagnosis.md`.
   For clickable PDF navigation, use `references/review/export-and-check.md#verify-links-and-navigation`.
   For input quota or authorization failures, follow `references/runtime/troubleshooting.md#conversion-input-quotas-and-authorization-failures`;
   use the local CLI contract, keeping SDK product limits and proposed APIs separate.
@@ -328,8 +328,8 @@ These rules apply to all new decks, including Express and Studio:
 - If the final path pre-existed the task, ask for a fresh destination; do not replace it with `--overwrite`.
 - For creation tasks, `vision-check` `summary.bySeverity.high` and `summary.bySeverity.medium` must both be 0, and the full-package semantic evidence must be internally consistent with `semanticSummary.passed=true`, `semanticSummary.issueCount=0`, at least 82 source rules / 81 normalized rules, and `semanticIssues=[]`. Dry-run and apply must each disclose `semanticIssues=[]`; a missing semantic field is not proof of safety.
   Image and PDF reconstruction follows the same semantic gate. A high or medium layout finding requires an authorized candidate render with an explicit review of the finding against the supplied source, including any limitation the user accepts.
-- Review PNGs/contact sheets for wraps, overlap, contrast, occlusion, chrome and composition; machine
-  checks cannot replace this review.
+- Check rendered contrast and `textFit` in Create, Edit and Translation. Review every PNG for wraps, overlap, fonts, occlusion, chrome and composition.
+  Resolve alerts before recording `--check textFit=pass` per `references/review/export-and-check.md`.
 - Peer concepts deserve semantic icons or content-specific visuals. Missing slots require maintained
   components, not blanket omission. Reserve numbering for sequence, rank or references; respect the kit contract.
 - **New tables in every DeckKit default to no row/header/cell icons.** Use icons only when explicitly
@@ -338,15 +338,18 @@ These rules apply to all new decks, including Express and Studio:
   preservation scope.
 - Plan real composition changes: statements, relationships/processes, native data, open comparisons or
   authentic product visuals. Judge overview geometry/density; changing markers alone does not create variety.
-- For every visual that would need a newly generated image, use a finished native PowerPoint
-  composition as the sole current authoring route until image generation is integrated. Shapes,
-  paths, connectors, groups, text, registered icons and appropriate data objects may be combined;
-  do not deliver empty image holders. Follow [native visuals](references/create/native-visuals.md).
+- For approved Create picture tasks in Editorial Photo, Cartesian image.editorial or Midnight Pulse cover.photo,
+  read [Nova Images](references/create/nova-images.md). Prefer local imports or an authorized host.
+  For Editorial Photo, [start from a brief](references/create/nova-images.md#direct-a-new-photo-essay) or [plan the sequence](references/create/nova-images.md#plan-a-photo-essay). [Check subjects before selection](references/create/nova-images.md#scene-review-and-art-direction).
+  Let [selected photos guide colours](references/create/nova-images.md#choose-one-palette-from-the-selected-pictures) when appropriate. For recurring subjects and precise edits, [prefer approved references](references/create/nova-images.md#prefer-references-for-continuity) generated in this run.
+  Enable Studio before planning to [compare recurring traits](references/create/nova-images.md#cross-page-continuity), locations and [requested changes](references/create/nova-images.md#plan-a-semantic-revision). Repair failed placements before finalizing.
+  APIs are experimental and require explicit configuration. Never send private material or treat generated scenes as factual evidence.
+  Otherwise use [native visuals](references/create/native-visuals.md). Report missing required images. Never deliver empty holders.
   Supplied/authorized images and protected source pictures retain their normal input/preservation rules.
 
 ## Common Edit Hard Rules
 
-These rules apply to modifying existing PPTX files:
+For an authorized in-place picture swap, follow [Nova Images](references/create/nova-images.md#replace-a-picture-in-an-existing-pptx) and these Edit rules.
 
 - For new illustrations in an existing image region, follow [native visuals](references/create/native-visuals.md)
   and its source-preserving Edit Contract route; retain the deck's actual visual identity.
