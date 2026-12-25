@@ -306,6 +306,12 @@ These rules apply to all new decks, including Express and Studio:
 - Review actual renders. Bind `design_review.json` to candidate/manifest hashes, with slide-specific
   observations and the weakest page; pass `--design-review` to the Create visual review. Repair craft
   failures before publication. Record validation does not certify beauty; never invent observations.
+- Give every new deck, including Express, the full design process in
+  [design quality](references/create/design-quality.md#design-the-story-before-selecting-layouts).
+  Understand audience and evidence, storyboard the visual argument, then map it to the kit.
+  Preserve a named kit's default identity unless the brief warrants a change. Compare actual
+  renders against the strongest relevant sample, revise weak pages, and document the result.
+  New standard Create builds require a `comparison` in the bound design review before publishing.
 - Prepare `outline.json`, then `deck_lock.json`, before `content.json -> DeckKit -> patch -> xdoc -> PPTX -> validation`.
 - Match source responsibilities to registered slots before drafting; never invent metrics, dates,
   owners or allocations merely to fill a layout. Follow `references/create/deckkit-mode.md` for gaps.
@@ -408,29 +414,14 @@ Machine gates cannot see every pixel-level defect. In particular, check:
 
 ## Required Validation
 
-When creating or visually significant modifying a deck, close in this order:
-
-```text
-check-lock -> dry-run semanticIssues=0 -> apply semanticIssues=0 -> vision-check visual high/medium=0 + semanticSummary.passed=true for create -> structure-check when needed -> high-risk evidence finalizer when required -> PNG/contact-sheet design review -> design_review.json + visual_review.json -> clean-open gate when available/high-risk -> narrative quality review when required -> optional xdoc check
-```
-
-Generic Edit/Micro Edit must additionally close its own contract:
-
-```text
-optional session-rules resolve -> edit-contract -> dry-run target coverage -> apply -> one final semantic diff -> declared scoped/style/structure evidence including vision-diff when visible -> edit-contract gate (including applicable session rules) -> PNG review when visible -> publish
-```
-
-Refurbish Existing Deck must also append:
-
-```text
-refurbish-skin report gate -> source/candidate layout snapshots -> one final pptx semantic diff when source/candidate are stable -> one review-policy evaluation -> non-governing Finding Analysis shadow -> fidelity gate -> one full refurbish-compare render plus lower-layout-DPI Agent review assembly from the same page cache -> refurbish-compare delivery gate -> optional contact-diff aliases from that same compare evidence -> optional legacy supplemental audit
-```
-
-Animation, structural, or compatibility high-risk tasks must also append:
-
-```text
-OPC zip check -> XML well-formed check -> targeted OOXML semantic audit -> target-Office compatibility gate -> PowerPoint clean-open smoke gate when available
-```
+- For new decks and visually significant changes, run these steps in order.
+  `check-lock -> dry-run semanticIssues=0 -> apply semanticIssues=0 -> vision-check visual high/medium=0 + semanticSummary.passed=true for create -> structure-check when needed -> high-risk evidence finalizer when required -> PNG/contact-sheet design review -> design_review.json + visual_review.json -> clean-open gate when available/high-risk -> narrative quality review when required -> optional xdoc check`
+- Generic Edit/Micro Edit also requires the edit contract.
+  `optional session-rules resolve -> edit-contract -> dry-run target coverage -> apply -> one final semantic diff -> declared scoped/style/structure evidence including vision-diff when visible -> edit-contract gate (including applicable session rules) -> PNG review when visible -> publish`
+- For Refurbish Existing Deck, also run the following steps.
+  `refurbish-skin report gate -> source/candidate layout snapshots -> one final pptx semantic diff when source/candidate are stable -> one review-policy evaluation -> non-governing Finding Analysis shadow -> fidelity gate -> one full refurbish-compare render plus lower-layout-DPI Agent review assembly from the same page cache -> refurbish-compare delivery gate -> optional contact-diff aliases from that same compare evidence -> optional legacy supplemental audit`
+- For high-risk animation, structural, or compatibility tasks, also run these checks.
+  `OPC zip check -> XML well-formed check -> targeted OOXML semantic audit -> target-Office compatibility gate -> PowerPoint clean-open smoke gate when available`
 
 Morph authoring requires the exact adjacent-pair `morph-check`. The Node playback probe is optional;
 without it the baseline continues but PowerPoint playback stays unverified. An explicit native-proof
