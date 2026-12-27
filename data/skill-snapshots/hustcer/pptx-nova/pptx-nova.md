@@ -297,22 +297,20 @@ During xdoc PPTX creation or editing in Feedback Mode, investigate newly observe
 
 These rules apply to all new decks, including Express and Studio:
 
-- Read `references/create/design-quality.md` before selection: infer audience/mode, choose a
-  content-led idea and inspect actual eligible-kit examples. Readiness and fit do not prove taste;
-  preserve the user's pinned visual identity.
+- Before selection follow [design quality](references/create/design-quality.md#design-the-story-before-selecting-layouts).
+  Infer audience and mode, storyboard the visual argument and inspect eligible kit examples.
+  Keep the named kit's identity unless the brief warrants a change.
 - Read `references/create/presentation-expression.md` for every new deck, including Express.
   Plan semantic icons, native transitions/builds and meaningful Morph through registered slots
   and `--choreography`. Silence is not a motion opt-out; record static/accessibility/playback exceptions.
 - Review actual renders. Bind `design_review.json` to candidate/manifest hashes, with slide-specific
   observations and the weakest page; pass `--design-review` to the Create visual review. Repair craft
   failures before publication. Record validation does not certify beauty; never invent observations.
-- Give every new deck, including Express, the full design process in
-  [design quality](references/create/design-quality.md#design-the-story-before-selecting-layouts).
-  Understand audience and evidence, storyboard the visual argument, then map it to the kit.
-  Preserve a named kit's default identity unless the brief warrants a change. Compare actual
-  renders against the strongest relevant sample, revise weak pages, and document the result.
+- Compare renders with the strongest relevant sample and revise weak pages.
   New standard Create builds require a `comparison` in the bound design review before publishing.
 - Prepare `outline.json`, then `deck_lock.json`, before `content.json -> DeckKit -> patch -> xdoc -> PPTX -> validation`.
+- For decisions, [plan the opening answer and closing proof](references/create/decision-proof.md).
+  Use one build by default. Repair observed defects only.
 - Match source responsibilities to registered slots before drafting; never invent metrics, dates,
   owners or allocations merely to fill a layout. Follow `references/create/deckkit-mode.md` for gaps.
 - For formal/persuasive decks, read `references/create/narrative-quality.md`; lock `deckProfile` and
