@@ -133,8 +133,17 @@ Use these only to choose the entry reference; the routing table owns details.
 - **Local CLI license / renewal / authorization failure**: `references/runtime/licensing.md`;
   choose the helper action by user intent. For file verification only, stop after `verify`.
 - **Create**: `references/create/create-runner.md`, `references/create/design-quality.md` and `references/create/presentation-expression.md`; the design floor and proactive icons/motion apply even to a one-sentence Express brief. Formal/high-risk work also follows the Studio/design-lock references.
-  Check canonical evidence and `native-semantic-readback` for directed links and chart scales.
-  After actual PNG review, use `--finalize --visual-review` to publish the same hash-bound candidate without rendering again.
+  [Express](references/create/create-express.md#express-commands) checks handoffs, returns and exceptions before kit selection.
+  If the main visual misses one, run `express.mjs scout` once with real labels.
+  Compare the returned host types before calling `guide` for the chosen kit.
+  Run `cli/create/express.mjs prepare --pages auto`. Check processRuns, rowChecks and copyChecks.
+  Recheck revisionQueue.lastLinePages when present. For contrast gaps, inspect pdfHint and
+  possibleFields before changing copy. Retry affected pages together.
+  Run Create only on `prepared`. Review all canonical PNGs, set slidesReviewed to the
+  exact count and answer every worksheet prompt, including requirements, before `finish`.
+  Check canonical evidence and `native-semantic-readback` for links and chart scales.
+  After PNG review publish the bound candidate with `--finalize --visual-review`.
+  Manual extensions require `visual-evidence-gate.mjs` with `deliveryAuthorized=true`.
 - **Edit or micro-edit**: inspect/select, normalize the Edit Contract, dry-run, apply in the run,
   collect scoped evidence, run the contract gate, then review changed slides. Guarded `set-run` and
   all `replace-paragraph-text` edits require top-level ops, zero-based input slide indexes and numeric
@@ -288,17 +297,35 @@ If the user only wants HTML/URL/PDF converted to Markdown/text without a deck, f
 
 ## Feedback Mode
 
-If the user prompt contains explicit feedback intent such as `need feedback`, English feedback phrases, or equivalent Chinese phrases meaning "give feedback", "needs feedback", or "any usage feedback", read `references/review/feedback-mode.md`. Once Feedback Mode is triggered, first write `skill-feedback.md` in the current run directory. Create, Refurbish, and Translation feedback must include the workflow's exact seven-dimension 0-10 process scorecard and a correctly weighted overall score, printed in the final response as required by Completion Summary. Before the final response, run the feedback gate with `--workflow create|refurbish|translation|other`: if the original prompt is available, use
-`node <skill-root>/scripts/cli/review/feedback-gate.mjs --run-dir <run-dir> --prompt-file <prompt.txt> --workflow <workflow> --strict --overwrite --json > <run-dir>/feedback-gate.json`; if the prompt was not saved but the user feedback request is known, use `--require-feedback`. If the gate fails, add real feedback or correct the scorecard before sending the final response.
+For explicit feedback requests (e.g. `need feedback` or Chinese equivalents), read `references/review/feedback-mode.md` and first write `skill-feedback.md` in the run directory. For Create, Refurbish and Translation, include the exact seven-dimension 0-10 process scorecard and weighted overall score in both feedback and final response. Before replying run
+`node <skill-root>/scripts/cli/review/feedback-gate.mjs --run-dir <run-dir> --prompt-file <prompt.txt> --workflow <workflow> --strict --overwrite --json > <run-dir>/feedback-gate.json`.
+Choose create, refurbish, translation or other. For known requests without a saved prompt, replace `--prompt-file <prompt.txt>` with `--require-feedback`. Fix failures with real feedback or corrected scores.
 
-During xdoc PPTX creation or editing in Feedback Mode, investigate newly observed, unexpected rendering problems as possible product bugs. Compare with an existing PowerPoint-native screenshot when available; otherwise, if the optional prerequisites are available, try `<skill-root>/scripts/cli/office/powerpoint-snapshot.nu` on the affected slides and compare. Record the evidence and every confirmed new problem in `skill-feedback.md`, and report all of them in the final task summary even when there are more than three feedback items. If native verification is unavailable or inconclusive, label the observation unverified rather than claiming a confirmed product bug. Follow `references/review/feedback-mode.md` for the evidence and reporting details.
+Investigate unexpected xdoc rendering during creation or editing. Compare affected slides with PowerPoint-native screenshots or, if needed and available, capture them with `<skill-root>/scripts/cli/office/powerpoint-snapshot.nu`. Mark inconclusive or missing native checks unverified. Record evidence and every confirmed new bug in `skill-feedback.md`. Report all confirmed bugs in the final summary, even beyond three items.
 
 ## Common Creation Hard Rules
 
 These rules apply to all new decks, including Express and Studio:
 
 - Before selection follow [design quality](references/create/design-quality.md#design-the-story-before-selecting-layouts).
-  Infer audience and mode, storyboard the visual argument and inspect eligible kit examples.
+  When the user rejects the overall look and requests a redesign, [test a new visual direction](references/create/design-quality.md#when-the-overall-look-has-failed)
+  on the opening, hardest explanation and a contrasting page before expanding the deck.
+  Both alternatives can fail. A process score cannot establish visual acceptance.
+  For an authorized whole-deck redesign after visual rejection, a professional visual benchmark,
+  or unfamiliar illustration-led work without a proven sample, use the [three-page pilot](references/create/visual-pilot.md).
+  Inspect two same-subject works. Carry a recognizable subject through the change of view,
+  position labels beside evidence and set type by reading role. Compare both actual sequences
+  before expansion. Use `cli/create/pilot.mjs` and retain the selected decision in the full build.
+  Standard Express and Studio must check the visual plan against the brief using
+  `cli/design/context.mjs --outline`, test combined fit and inspect samples.
+  Choose by `proofObject.readerTask`. Review runs of 3+ similar pages together.
+  At a key transition, [compare compositions](references/create/design-quality.md#choose-a-key-page-by-what-the-reader-misses)
+  by asking what the reader can now locate, trace or compare in the rendered page.
+  Check shared route ends for conflicting arrows. For circles and bends in Editorial Photo,
+  use [radialPoints](references/create/native-visuals.md#keep-circles-round-in-editorial-photo)
+  to account for frame proportions and the shared label strip.
+  Copy `planning.planSha256` to `deck_lock.visualPlanSha256`.
+  Bind requirements by page ID.
   Keep the named kit's identity unless the brief warrants a change.
 - Read `references/create/presentation-expression.md` for every new deck, including Express.
   Plan semantic icons, native transitions/builds and meaningful Morph through registered slots
@@ -307,6 +334,7 @@ These rules apply to all new decks, including Express and Studio:
   observations and the weakest page; pass `--design-review` to the Create visual review. Repair craft
   failures before publication. Record validation does not certify beauty; never invent observations.
 - Compare renders with the strongest relevant sample and revise weak pages.
+  Recheck every prompt.
   New standard Create builds require a `comparison` in the bound design review before publishing.
 - Prepare `outline.json`, then `deck_lock.json`, before `content.json -> DeckKit -> patch -> xdoc -> PPTX -> validation`.
 - For decisions, [plan the opening answer and closing proof](references/create/decision-proof.md).
@@ -334,14 +362,14 @@ These rules apply to all new decks, including Express and Studio:
   Image and PDF reconstruction follows the same semantic gate. A high or medium layout finding requires an authorized candidate render with an explicit review of the finding against the supplied source, including any limitation the user accepts.
 - Check rendered contrast and `textFit` in Create, Edit and Translation. Review every PNG for wraps, overlap, fonts, occlusion, chrome and composition.
   Resolve alerts before recording `--check textFit=pass` per `references/review/export-and-check.md`.
-- Peer concepts deserve semantic icons or content-specific visuals. Missing slots require maintained
-  components, not blanket omission. Reserve numbering for sequence, rank or references; respect the kit contract.
-- **New tables in every DeckKit default to no row/header/cell icons.** Use icons only when explicitly
-  requested by the user/task; a slot or example is not opt-in. Omit icon fields and reclaim insets;
-  repair kits that force icons. Existing-deck edits, translation and refurbishment retain their
-  preservation scope.
-- Plan real composition changes: statements, relationships/processes, native data, open comparisons or
-  authentic product visuals. Judge overview geometry/density; changing markers alone does not create variety.
+- Give peers semantic icons or specific visuals. Add maintained components for missing slots.
+  Follow kit rules. Number only sequences, ranks or references.
+- **New DeckKit tables omit row/header/cell icons** unless explicitly requested. Slots and examples
+  grant no permission. Reclaim insets and repair forced icons. Preserve existing-deck Edit,
+  Translation and Refurbish scope.
+- Vary layout and density. Recheck full split sequences after repairs. Prefer tourist-free
+  scenery unless people serve the brief or show scale.
+- For flows, matrices, layers and other relations, fit [native diagrams](references/create/native-diagrams.md).
 - For approved Create picture tasks in Editorial Photo, Cartesian image.editorial or Midnight Pulse cover.photo,
   read [Nova Images](references/create/nova-images.md). Prefer local imports or an authorized host.
   For Editorial Photo, [start from a brief](references/create/nova-images.md#direct-a-new-photo-essay) or [plan the sequence](references/create/nova-images.md#plan-a-photo-essay). [Check subjects before selection](references/create/nova-images.md#scene-review-and-art-direction).
@@ -397,18 +425,11 @@ For client-facing, investor-facing, or formal-report decks, all visible text suc
 - When running `xdoc` in Free mode, generated PPTX files and converted PNG/PDF previews may carry a Free-mode runtime watermark (typically in the top-right corner). Never ignore or conceal a runtime watermark from the user: explicitly disclose its presence and Free-mode cause in the delivery summary, and treat it as a blocker whenever unwatermarked output or `--require-unwatermarked` is required. During layout triage, attribute it to runtime authorization mode rather than misdiagnosing it as a DeckKit composition or template defect.
 - Bundled `.nu` PowerPoint helpers are optional, capability-gated evidence integrations, never baseline dependencies. Missing prerequisites remain explicitly unverified and do not block the baseline unless PowerPoint-native proof was explicitly required; never claim missing evidence. Read the routed animation/chart reference for exact use.
 
-PNG/contact-sheet review should be done with a problem-finding mindset, not as a confirmation ritual.
-Machine gates cannot see every pixel-level defect. In particular, check:
+Apply the final slide checklist in `references/review/export-and-check.md` to every rendered page.
 
-- For refurbished decks, ask a more direct question first: if the filename is hidden, is this output clearly a redesigned version? If it only adds lines, page numbers, light backgrounds, or local accents to the original, do not deliver it as "refurbished/polished".
-- Whether wrapped titles collide with decoration, separators, headers, or logos.
-- Whether body text, sources, footnotes, legends, and table cells are truncated, overlapping, or hugging edges.
-- Whether adjacent cards, columns, icon circles, numbered circles, arrows, and connectors are aligned, and whether spacing varies wildly.
-- Whether text, icons, borders, and gridlines have enough contrast on light/dark backgrounds.
-- Whether template pages retain placeholders, old footers, old dates, old page numbers, empty image frames, or invisible-but-editable empty objects.
-- Whether multi-page contact sheets show repetitive layout rhythm, meaningless decorative containers, topic-only titles, or awkward blank space.
-- Whether chart/table pages pass specialized semantic checks: data dimensions, series/categories, legend/labels, table rows/columns, and binding sources must match the content before checking the PNG for occlusion.
-- For deliverable PPTX files, especially formal/enterprise or high-risk chart/table/OOXML changes, run the clean-open smoke gate when macOS + PowerPoint are available. Follow `references/review/export-and-check.md` for the command, prerequisites, delayed Repair-dialog checks, and skipped-evidence disclosure.
+- For custom drawing groups, resolve members by stable object identity before computing bounds. Reject empty selections and non-finite coordinates before writing XML. Validate the grouped input before attaching animations.
+- For grouped drawings, animations, Morph or manually assembled PPTX files, run `scripts/cli/review/structure-check.mjs --pptx <candidate> --output <run-dir>/structure-check.json --json` with Node on the final bytes, including custom workflows. A failed check blocks delivery. Fix the generator and rebuild.
+- For deliverable PPTX files run the clean-open smoke gate when macOS + PowerPoint are available. Follow `references/review/export-and-check.md` for the command, prerequisites, delayed Repair-dialog checks, and skipped-evidence disclosure. A repair prompt blocks delivery. Repeat the gates after any change and verify the delivered file matches the checked SHA-256.
 
 ## Required Validation
 
@@ -425,21 +446,7 @@ Morph authoring requires the exact adjacent-pair `morph-check`. The Node playbac
 without it the baseline continues but PowerPoint playback stays unverified. An explicit native-proof
 requirement blocks that proof gate. Static PNG/PDF or viewer fallback does not prove interpolation.
 
-When the user, template, publishing channel, or deployment policy names a target Office release, run
-`xdoc check <candidate> --checks compat --target-office <release> -o <run-dir>/office-compat.json --overwrite`.
-The candidate is compatible only when `checks.compat.details.agentGate.passed=true`; a top-level
-`warning`, `mc:Ignorable`, an `extLst/ext` extension container, or `AlternateContent` fallback does not prove full-fidelity compatibility.
-Read `minimumOfficeVersion`, `unprotectedIssueCount`, `gracefulDegradationIssueCount`, stable `ruleId`,
-and `sampleParts` to decide whether to remove the feature, add a fallback, or explicitly change the
-target policy. Retain `office-compat.json` as delivery evidence. If no target is specified, do not
-invent an older corporate baseline; the xdoc default is Microsoft 365 and still reports the deck's
-derived `minimumOfficeVersion`.
-
-If any gate finds PowerPoint Repair, incorrect OOXML child element order, missing relationship targets,
-embedded workbook/chart cache mismatch, damaged animation timing tree, or an op that generates
-corrupted content for an input combination, stop delivery. First fix the xdoc/pptx-gen source and add a
-regression test covering the scenario that previously generated a bad file, asserting that, after the
-fix, it either generates a structurally valid file or returns a clear op-level error.
+For named Office targets require `checks.compat.details.agentGate.passed=true` per `references/review/export-and-check.md`. Repair or corruption blocks delivery. Trace the first invalid input or output, fix its producer, add a regression test and rebuild.
 
 When only exporting or checking files, follow `references/review/export-and-check.md`.
 
