@@ -2,8 +2,8 @@
 
 ## For users
 
-Browse skills: https://skillhub.build
+[skillhub.build](https://skillhub.build)
 
 ## For maintainers
 
-Agent skill to review skills: [`review-skills`](.agents/skills/review-skills/SKILL.md)
+Prompt [`/review-skills`](.agents/skills/review-skills/SKILL.md) to have your agent review skills.
