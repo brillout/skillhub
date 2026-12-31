@@ -5172,6 +5172,16 @@
         "model": "Claude Opus 5.6",
         "effort": "xhigh"
       }
+    },
+    {
+      "id": "Jakeschincariol/replica-skill",
+      "stars": 13268,
+      "agentReview": {
+        "kind": "skills",
+        "description": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
     }
   ],
   "bundles": [
@@ -11744,7 +11754,7 @@
     },
     {
       "id": "open-mercato/skills",
-      "skew": 505,
+      "skew": 0,
       "agentReview": {
         "name": "Open Mercato Skills",
         "description": "Takes an idea, task or issue to a reviewed, tested and merged pull request, with skills for planning, building, code review, browser testing and keeping issues tidy.",
@@ -11764,7 +11774,7 @@
             },
             {
               "label": "Entry points",
-              "text": "om-auto-create-pr for a task, om-auto-fix-issue for an issue, om-auto-implement-spec for a written specification, om-pr-autopilot for an open pull request"
+              "text": "om-discover for a product, om-auto-create-pr for a task, om-auto-fix-issue for an issue, om-auto-implement-spec for a specification, om-pr-autopilot for an open pull request"
             },
             {
               "label": "Runs",
@@ -11776,17 +11786,32 @@
             },
             {
               "label": "Not listed here",
-              "text": "The repo's 42 other skills, such as product discovery, security reports and versions that stop before the pull request"
+              "text": "The repo's 39 other skills, such as security reports and versions that stop before the pull request"
             }
           ],
-          "text": "These skills come from Open Mercato, an open-source business software project whose README says they produced about 800,000 lines of its code. They hand work to each other through labels, comments and a shared config file. An idea starts with om-brainstorm, and om-spec-writing or om-auto-write-spec turns it into a specification. om-auto-implement-spec builds that, while om-auto-create-pr builds a task you describe; the two -loop skills handle long jobs, one commit per step, and the two continue skills pick up interrupted runs. For a bug, om-auto-fix-issue runs om-verify-in-repo, om-root-cause, om-fix and om-open-pr in turn. Every path then meets the same gates: om-auto-review-pr reviews and fixes, using om-code-review, and om-auto-qa-pr tests visible changes in a browser, in an environment om-prepare-test-env starts. om-auto-fix-pr and om-pr-autopilot bring one pull request to ready, om-merge-buddy shows what can merge, and om-approve-merge-pr merges. Around that, other skills write and tidy issues, draft the changelog, review screens and look back at what slowed past runs. Since most stop when a sibling is missing, install the whole set. Six work alone, including om-brainstorm, om-spec-writing and om-integration-tests.",
-          "permalink": "https://github.com/open-mercato/skills/tree/7af17b8458445ad1338dee9a7e58f742eb81582b"
+          "text": "These skills come from Open Mercato, an open-source business software project whose README says they produced about 800,000 lines of its code. They hand work to each other through labels, comments and a shared config file. om-discover writes the product's brief, and om-synthetic-users tries it on users played by AI. An idea starts with om-brainstorm, and om-spec-writing or om-auto-write-spec turns it into a specification. om-auto-implement-spec builds that, while om-auto-create-pr builds a task you describe; the -loop skills handle long jobs, and the continue skills pick up interrupted runs. For a bug, om-auto-fix-issue finds the cause, fixes it and opens the pull request. Every path then meets the same gates: om-auto-review-pr reviews and fixes, and om-auto-qa-pr tests visible changes in a browser. om-pr-autopilot brings one pull request to ready, om-merge-buddy shows what can merge, and om-approve-merge-pr merges when you run it. Around that, other skills tidy issues, draft the changelog, review screens and look back at past runs. Since most stop when a sibling is missing, install the whole set. Eight work without the others, including om-discover, om-brainstorm, om-spec-writing and om-integration-tests.",
+          "permalink": "https://github.com/open-mercato/skills/tree/c19344f39e29cc9c38a833beb1d3ef2e867b8dba"
         },
         "skills": [
           {
             "id": "open-mercato/skills/skills/om-setup-agent-pipeline",
             "standalone": false,
             "note": "Its config, tracker file and labels are only used by the other skills in its repo."
+          },
+          {
+            "id": "open-mercato/skills/skills/om-setup-discovery-pipeline",
+            "standalone": false,
+            "note": "Extends the files that om-setup-agent-pipeline creates, and the rules take effect through the bundle's other skills."
+          },
+          {
+            "id": "open-mercato/skills/skills/om-discover",
+            "standalone": true,
+            "listedOutsideBundle": true
+          },
+          {
+            "id": "open-mercato/skills/skills/om-synthetic-users",
+            "standalone": true,
+            "listedOutsideBundle": true
           },
           {
             "id": "open-mercato/skills/skills/om-brainstorm",
@@ -11961,12 +11986,12 @@
         ],
         "install": [
           {
-            "label": "Claude Code, Cursor, Codex and other agents, with the skills CLI; also adds the repo's 42 other skills. Then run /om-setup-agent-pipeline once in each repository",
+            "label": "Claude Code, Cursor, Codex and other agents, with the skills CLI; also adds the repo's 39 other skills. Then run /om-setup-agent-pipeline once in each repository",
             "command": "npx skills add open-mercato/skills --skill '*'"
           }
         ],
-        "model": "Claude Opus 5.5",
-        "effort": "medium"
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
       }
     },
     {
@@ -13467,20 +13492,95 @@
       "skew": 0,
       "agentReview": {
         "name": "Designer Skills",
-        "description": "A cohesive, cross-referencing design toolkit: research, design systems, UI, interaction, visual critique, and delivery skills that each hand off to the right sibling.",
+        "description": "A designer's toolkit for the whole project: research, strategy, design systems, interface and interaction design, testing, critique and handoff.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You design websites or apps and want the agent to work the way a trained designer would"
+            },
+            {
+              "label": "It does",
+              "text": "Offers one short skill for each design task, from a persona or a form to a review of the finished screen"
+            },
+            {
+              "label": "You get",
+              "text": "Mostly written work: briefs, maps, specs, rules and critiques, not pictures or code"
+            },
+            {
+              "label": "How they connect",
+              "text": "Each skill says what it's not for and names the sibling to use instead"
+            },
+            {
+              "label": "Not listed here",
+              "text": "More than 60 other skills of the same repo, on surveys, content strategy, running a design team and more"
+            },
+            {
+              "label": "Installs as",
+              "text": "Nine plugins by area, so you can take only the ones you need"
+            }
+          ],
+          "text": "The skills cover a design project from the first question to the finished product. Research comes first: competitors, personas, empathy maps, what people want to get done, and journeys through one product or a whole service. Next are the brief, principles that settle arguments, the structure of the content and the paths through it. prototype-strategy says how rough the first version may be. The largest group is about the interface itself: color, type, spacing, grids, icons, charts, forms, gestures, feedback, loading and errors. Others build the design system around it, with named values, themes, naming rules and documentation. Then come usability tests, critiques of a rendered screen, and an audit for accessibility. handoff-spec and design-qa-checklist take the design to developers and check what they built. Most skills are a page of rules or a set of steps that the agent applies to your material; they need no tools and work alone. The plugins also add slash commands that chain several skills, which the site doesn't list.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43"
+        },
         "skills": [
+          {
+            "id": "Owl-Listener/designer-skills/ux-strategy/skills/competitive-analysis",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-research/skills/user-persona",
+            "standalone": true,
+            "listedOutsideBundle": true
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-research/skills/empathy-map",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-research/skills/jobs-to-be-done",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
           {
             "id": "Owl-Listener/designer-skills/design-research/skills/journey-map",
             "standalone": true,
             "listedOutsideBundle": false
           },
           {
-            "id": "Owl-Listener/designer-skills/design-research/skills/usability-test-plan",
+            "id": "Owl-Listener/designer-skills/ux-strategy/skills/experience-map",
             "standalone": true,
             "listedOutsideBundle": false
           },
           {
+            "id": "Owl-Listener/designer-skills/ux-strategy/skills/design-brief",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/ux-strategy/skills/design-principles",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/ux-strategy/skills/information-architecture",
+            "standalone": true,
+            "listedOutsideBundle": true
+          },
+          {
             "id": "Owl-Listener/designer-skills/prototyping-testing/skills/user-flow-diagram",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/prototyping-testing/skills/prototype-strategy",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/prototyping-testing/skills/wireframe-spec",
             "standalone": true,
             "listedOutsideBundle": false
           },
@@ -13515,6 +13615,11 @@
             "listedOutsideBundle": true
           },
           {
+            "id": "Owl-Listener/designer-skills/ui-design/skills/visual-hierarchy",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
             "id": "Owl-Listener/designer-skills/design-systems/skills/icon-system",
             "standalone": true,
             "listedOutsideBundle": false
@@ -13535,12 +13640,37 @@
             "listedOutsideBundle": true
           },
           {
-            "id": "Owl-Listener/designer-skills/prototyping-testing/skills/wireframe-spec",
+            "id": "Owl-Listener/designer-skills/design-systems/skills/theming-system",
             "standalone": true,
             "listedOutsideBundle": false
           },
           {
-            "id": "Owl-Listener/designer-skills/ui-design/skills/visual-hierarchy",
+            "id": "Owl-Listener/designer-skills/design-systems/skills/naming-convention",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-systems/skills/component-spec",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-systems/skills/documentation-template",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/interaction-design/skills/form-design",
+            "standalone": true,
+            "listedOutsideBundle": true
+          },
+          {
+            "id": "Owl-Listener/designer-skills/interaction-design/skills/feedback-patterns",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Owl-Listener/designer-skills/interaction-design/skills/gesture-patterns",
             "standalone": true,
             "listedOutsideBundle": false
           },
@@ -13575,6 +13705,11 @@
             "listedOutsideBundle": true
           },
           {
+            "id": "Owl-Listener/designer-skills/design-research/skills/usability-test-plan",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
             "id": "Owl-Listener/designer-skills/visual-critique/skills/critique-visual-hierarchy",
             "standalone": true,
             "listedOutsideBundle": false
@@ -13603,6 +13738,11 @@
             "id": "Owl-Listener/designer-skills/design-systems/skills/accessibility-audit",
             "standalone": true,
             "listedOutsideBundle": true
+          },
+          {
+            "id": "Owl-Listener/designer-skills/design-ops/skills/handoff-spec",
+            "standalone": true,
+            "listedOutsideBundle": false
           },
           {
             "id": "Owl-Listener/designer-skills/design-ops/skills/design-qa-checklist",
@@ -13635,8 +13775,8 @@
             "command": "/plugin"
           }
         ],
-        "model": "Claude Opus 5.5",
-        "effort": "medium"
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
       }
     },
     {
@@ -14810,6 +14950,69 @@
           {
             "label": "Claude Code plugin, after /plugin marketplace add slavingia/skills",
             "command": "/plugin install minimalist-entrepreneur"
+          }
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Jakeschincariol/replica-skill",
+      "skew": 0,
+      "agentReview": {
+        "name": "Replica",
+        "description": "Skills for building your own version of an existing app: map what it does, measure how close you are, and fix what its users complain about.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You like what an app does and want to build a version of your own, perhaps to sell"
+            },
+            {
+              "label": "It does",
+              "text": "Maps the original, scores your version against it, and finds in reviews what to do better; the pack's other skills do the building"
+            },
+            {
+              "label": "You get",
+              "text": "Files in a replica folder: a map, a feature list, comparison reports, and a plan of fixes"
+            },
+            {
+              "label": "Rule",
+              "text": "It copies what an app does, never its code, logo, texts or pictures"
+            },
+            {
+              "label": "Not listed here",
+              "text": "The pack's eight other skills, which plan, design, build, test, name, launch and host the app; the install adds all eleven"
+            },
+            {
+              "label": "Needs",
+              "text": "Python for the scripts; no API key, and an account on the original app is optional"
+            }
+          ],
+          "text": "Three of the eleven skills in Jake Schincariol's Replica pack are listed here. replica-recon comes first: from public pages, store listings and your own account it writes down every screen, path and feature of the app you admire. That list is what the rest of the pack builds from. Once your version exists, replica-diff compares the two: which features are missing, weighted by importance, and whether the layout puts things in the same places. replica-entrepreneur asks why anyone should switch. It gathers real reviews of the original, ranks the complaints, and suggests fixes and a way to present your app. You can use it alone on any competitor. The author sets firm limits: nothing is scraped, no login is bypassed, and invented reviews are forbidden. Whether a copy is allowed by law or by an app's terms still depends on the case, and the skill tells you to check. Free and MIT licensed.",
+          "permalink": "https://github.com/Jakeschincariol/replica-skill/tree/77c9436fb3d18c3d58169efb8caf4fe906b0dc51"
+        },
+        "skills": [
+          {
+            "id": "Jakeschincariol/replica-skill/replica-recon",
+            "standalone": true,
+            "listedOutsideBundle": false
+          },
+          {
+            "id": "Jakeschincariol/replica-skill/replica-diff",
+            "standalone": false,
+            "note": "Scores the feature list that replica-recon writes and the other skills of the pack keep up to date."
+          },
+          {
+            "id": "Jakeschincariol/replica-skill/replica-entrepreneur",
+            "standalone": true,
+            "listedOutsideBundle": true
+          }
+        ],
+        "install": [
+          {
+            "label": "Claude Code plugin, after /plugin marketplace add Jakeschincariol/replica-skill",
+            "command": "/plugin install replica-skill@replica-skill"
           }
         ],
         "model": "Claude Opus 5.6",
@@ -156483,6 +156686,1656 @@
           "refactoring",
           "testing",
           "databases"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/interaction-design/skills/form-design",
+      "name": "form-design",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/form-design",
+        "installs": 3100,
+        "weeklyInstalls": [136, 131, 140, 151, 155, 136, 131, 97],
+        "firstSeen": "2026-05-06"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Rules for designing forms that people finish: field order, labels, input types, error messages and steps.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're designing a signup, checkout, booking or any other form, or people give up on one"
+            },
+            {
+              "label": "It does",
+              "text": "Decides on layout, labels, field types and when to show errors, following tested conventions"
+            },
+            {
+              "label": "You get",
+              "text": "A form design in which every field has a reason and a clear label"
+            },
+            {
+              "label": "Covers",
+              "text": "Long forms in several steps, with progress shown and nothing lost when going back"
+            },
+            {
+              "label": "Unlike error-handling-ux",
+              "text": "That one sets how a whole product deals with errors; this one stays with the form"
+            }
+          ],
+          "text": "The advice is concrete enough to check a form against. Fields sit in one column, with labels above them that never disappear, and each field is as wide as the answer it expects. Up to five choices appear as radio buttons, more as a list, and a date never as free text. An error shows up when someone leaves the field, right below it, and says how to fix it. Where most fields are required, the optional ones are marked instead. The section on accessibility covers what screen readers and keyboards need. The most useful tip is the simplest: remove every optional field you can. It also suggests measuring which field makes people leave, and adding a review step before payments or legal forms.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/interaction-design/skills/form-design"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "accessibility",
+          "conversion"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-systems/skills/component-spec",
+      "name": "component-spec",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/component-spec",
+        "installs": 3100,
+        "weeklyInstalls": [106, 104, 101, 125, 108, 97, 85, 65],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Writes the specification of one interface component, such as a button or menu, for designers and developers.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're adding a component to a design system and need to define exactly how it works"
+            },
+            {
+              "label": "It does",
+              "text": "Goes through its parts, variants, settings, states, behavior and accessibility in eight sections"
+            },
+            {
+              "label": "You get",
+              "text": "A written spec that a designer and a developer can both work from"
+            },
+            {
+              "label": "Unlike handoff-spec",
+              "text": "That one hands over a finished screen; this one defines a reusable part"
+            },
+            {
+              "label": "Unlike documentation-template",
+              "text": "That one gives the empty structure for all such pages; this one fills in a single component"
+            }
+          ],
+          "text": "A short checklist that keeps a component from being half defined. The spec starts with what the component is for and when not to use it, then shows which parts are required. It lists sizes and styles, and every setting with its type and default value. States include the ones that are often forgotten: focus, loading, disabled and error. Behavior covers animation, small screens and odd cases. A section on accessibility names the roles for screen readers and what each key does. It ends with examples of right and wrong use. The skill describes how the component behaves, not only how it looks; it doesn't write the component's code.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-systems/skills/component-spec"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design-system",
+          "design",
+          "docs-writing",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/ux-strategy/skills/design-principles",
+      "name": "design-principles",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/design-principles",
+        "installs": 3100,
+        "weeklyInstalls": [98, 108, 105, 131, 110, 94, 81, 60],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Helps a team write a few ranked principles that settle recurring design arguments.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Your team keeps having the same debate about design decisions"
+            },
+            {
+              "label": "It does",
+              "text": "Collects what you know and value, drafts principles, and tests them against past decisions"
+            },
+            {
+              "label": "You get",
+              "text": "A short ranked list, each with a reason, an example, a counterexample and its price"
+            },
+            {
+              "label": "A good principle",
+              "text": "One that somebody could reasonably disagree with; \"make it simple\" settles nothing"
+            },
+            {
+              "label": "Unlike design-brief",
+              "text": "That one frames a single project; these rules apply to all of them"
+            }
+          ],
+          "text": "Most design principles are too agreeable to be of use. This skill asks for ones that take a side, such as preferring speed over completeness, and that rank what wins when two of them clash. Each gets a title of three to six words, a statement, the reasoning, an example of it in use, an example of breaking it, and what you give up by following it. The process goes from gathering research and strategy to a workshop, a debate, an order of priority, and a trial on decisions you've already made. It's written for a team: the agent can draft and challenge, but the principles only hold if people agree to them. It suggests using them in design reviews and revisiting them as the product changes.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/ux-strategy/skills/design-principles"
+        },
+        "tags": [
+          "category:design",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "planning"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-systems/skills/theming-system",
+      "name": "theming-system",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/theming-system",
+        "installs": 3100,
+        "weeklyInstalls": [105, 106, 105, 128, 107, 96, 88, 69],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Plans how one set of interface components can serve several looks, such as dark mode or different brands.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "One product needs light and dark modes, several brands, or a version for each customer"
+            },
+            {
+              "label": "It does",
+              "text": "Splits colors and sizes into three layers, so that a theme only replaces the middle one"
+            },
+            {
+              "label": "You get",
+              "text": "A structure for your themes, and rules on what may change and what stays fixed"
+            },
+            {
+              "label": "Unlike dark-mode-design",
+              "text": "That one adapts the colors of a dark mode; this one builds the system that holds many themes"
+            },
+            {
+              "label": "Covers",
+              "text": "High contrast, seasonal looks, and compact or spacious layouts too"
+            }
+          ],
+          "text": "The idea is to never put a raw color into a component. The first layer lists the raw values, the second gives them a purpose, such as \"background\" or \"warning\", and the third applies them to parts of the interface. A theme then swaps the second layer, and every component follows. These named values are called design tokens. For dark themes the skill warns against simply inverting: use lighter surfaces instead of shadows, calmer colors, and separate versions of images. It names the ways to build it, with CSS variables, one token file per theme, Figma's modes, or a switch while the app runs. Every component should be tested in every theme, and the user's system setting respected.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-systems/skills/theming-system"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design-system",
+          "design",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/ux-strategy/skills/competitive-analysis",
+      "name": "competitive-analysis",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/competitive-analysis",
+        "installs": 3000,
+        "weeklyInstalls": [106, 103, 106, 135, 112, 92, 89, 64],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Compares how rival products solve the same tasks, and shows where yours could do better.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're starting or redesigning a product and want to know what others do"
+            },
+            {
+              "label": "It does",
+              "text": "Picks direct and indirect rivals plus a role model from another field, then rates each on key tasks"
+            },
+            {
+              "label": "You get",
+              "text": "A comparison table, a profile of each product, and a map of gaps nobody fills"
+            },
+            {
+              "label": "Looks at",
+              "text": "Navigation, interaction, visuals, content, speed, accessibility and mobile use"
+            },
+            {
+              "label": "Focus",
+              "text": "How well each feature works, not only whether it exists"
+            }
+          ],
+          "text": "A feature list doesn't show why one product feels better than another. Here each important task is compared step by step: whether it's possible, how many steps it takes, how good the experience is on a scale of one to five, and what's unusual about it. The agent looks at whole journeys instead of single screens. From that it separates what every product in the field offers, and yours therefore needs, from the places where people struggle everywhere. It ends with opportunities and annotated examples. The skill doesn't say where the facts come from: let the agent browse the web or give it screenshots, or its ratings are guesses. The author advises repeating it, since competitors change.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/ux-strategy/skills/competitive-analysis"
+        },
+        "tags": [
+          "category:design",
+          "category:business",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "research",
+          "design"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/interaction-design/skills/feedback-patterns",
+      "name": "feedback-patterns",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/feedback-patterns",
+        "installs": 3000,
+        "weeklyInstalls": [111, 103, 105, 129, 110, 98, 87, 67],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Guides how an app tells people that something worked, changed or needs their attention.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Users can't tell whether a click, save or upload had any effect"
+            },
+            {
+              "label": "It does",
+              "text": "Chooses the kind of message, where it appears, how long it stays and how noticeable it is"
+            },
+            {
+              "label": "You get",
+              "text": "A consistent plan for confirmations, progress, badges, banners and notifications"
+            },
+            {
+              "label": "Main rule",
+              "text": "Show it as close to the action as possible, and no louder than it deserves"
+            },
+            {
+              "label": "Not covered",
+              "text": "Loading screens and recovery from errors, which loading-states and error-handling-ux handle"
+            }
+          ],
+          "text": "Every action deserves an answer, but not every answer deserves an interruption. The skill sorts responses into four groups: immediate ones, such as a button that changes when pressed; confirmations; ongoing status; and notifications. Each can be shown through color, words, sound or vibration. It ranks the places for them from the element itself to a notice outside the current screen, and prefers the nearest. Short confirmations disappear after three to five seconds, while errors stay until they're dealt with. Offering to undo is better than asking \"Are you sure?\". It also reminds the agent not to rely on color alone, and to test whether the timing feels right.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/interaction-design/skills/feedback-patterns"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/ux-strategy/skills/design-brief",
+      "name": "design-brief",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/design-brief",
+        "installs": 3000,
+        "weeklyInstalls": [104, 100, 100, 126, 109, 91, 78, 61],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Writes the document that starts a design project: the problem, the audience, the limits and what success means.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "A design project is about to start and people have different ideas of what it's for"
+            },
+            {
+              "label": "It does",
+              "text": "Arranges what you know in seven sections, from the problem to the deadline"
+            },
+            {
+              "label": "You get",
+              "text": "A short brief that people with a say can approve before work begins"
+            },
+            {
+              "label": "Describes",
+              "text": "The problem and its evidence, not a solution somebody already has in mind"
+            },
+            {
+              "label": "Unlike prd-development",
+              "text": "That one, by another author, specifies a product for engineers; this one sets up design work"
+            }
+          ],
+          "text": "A brief prevents the argument that comes three weeks later. It opens with the project and its business reason, then states the problem: who has it, what proves it, and what happens if nobody acts. The audience follows, with main and secondary users. Goals include at least one that can be measured. The part on scope says what's left out and which limits apply, whether technical, legal, or from the brand or the calendar. It then lists earlier attempts and research, and finishes with what will be delivered, when, and who reviews it. The skill recommends a sign-off before design starts, and going back to the brief throughout the project.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/ux-strategy/skills/design-brief"
+        },
+        "tags": [
+          "category:design",
+          "category:planning",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "planning",
+          "requirements",
+          "design"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/ux-strategy/skills/information-architecture",
+      "name": "information-architecture",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/information-architecture",
+        "installs": 3000,
+        "weeklyInstalls": [116, 118, 121, 149, 134, 112, 108, 79],
+        "firstSeen": "2026-05-06"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Organizes a website or app so that people find things: structure, menus, names and content types.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "People get lost in your product, or you have to arrange a lot of content or features"
+            },
+            {
+              "label": "It does",
+              "text": "Lists what exists, groups and names it in the users' words, and decides what goes under which menu"
+            },
+            {
+              "label": "You get",
+              "text": "A site map, a navigation model, a set of labels and a model of your content"
+            },
+            {
+              "label": "You test with users",
+              "text": "Card sorting, where people group topics, and tree testing, where they look for things in a bare outline"
+            },
+            {
+              "label": "Unlike navigation-patterns",
+              "text": "That skill chooses menus and tabs; this one decides what goes in them"
+            }
+          ],
+          "text": "Information architecture is the skeleton under a product's screens. The agent starts with an inventory and marks what's hidden, doubled or leads nowhere. It then drafts groupings and judges them by five questions, such as whether a label predicts what's behind it and whether people always know how to get back. It keeps the main content within three levels, but warns that one long flat list is hard to use too. The common mistakes are worth reading on their own, such as copying the company's org chart, designing from the home page outward, or hoping that search will make up for a muddle. The agent can draft all of this, but tests with real users are your part, and the skill puts them before anything is built.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/ux-strategy/skills/information-architecture"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "research"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-research/skills/user-persona",
+      "name": "user-persona",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/user-persona",
+        "installs": 3000,
+        "weeklyInstalls": [106, 102, 103, 126, 111, 94, 83, 61],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Turns user research into two to four personas, with goals, frustrations and what they mean for the design.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You have interviews, surveys or usage data and want the team to picture the same users"
+            },
+            {
+              "label": "It does",
+              "text": "Looks for patterns in behavior, then describes a typical person for each"
+            },
+            {
+              "label": "You get",
+              "text": "Two to four personas, one marked as the most important, and a list of what's still unknown"
+            },
+            {
+              "label": "Needs",
+              "text": "Real research; it reads files you provide and can look up your product's website"
+            },
+            {
+              "label": "Unlike empathy-map",
+              "text": "That one captures one user's words and feelings; a persona sums up many people"
+            }
+          ],
+          "text": "A persona is an invented person who stands for a group of real users. The value depends on the evidence, so the agent reads your material first and asks about anything unclear. It groups people by what they do and want, not only by age or job. Each persona gets a name, a quote, a background, goals, frustrations, habits, a day in their life, and above all the consequences for the product. One is chosen as primary: the design has to work for that person first. The last section lists gaps in the research, which tells you what to ask next. Longer results are saved as a Markdown file. The method follows Alan Cooper, who introduced personas.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/user-persona"
+        },
+        "tags": [
+          "category:design",
+          "type:workflow",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "research",
+          "design"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/prototyping-testing/skills/prototype-strategy",
+      "name": "prototype-strategy",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/prototype-strategy",
+        "installs": 3000,
+        "weeklyInstalls": [98, 100, 97, 122, 104, 92, 78, 60],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Helps you choose how rough or finished a prototype should be, based on what you want to find out.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're about to build a prototype and wonder how much detail it needs"
+            },
+            {
+              "label": "It does",
+              "text": "Matches your question, audience and time with a level of detail and a method"
+            },
+            {
+              "label": "You get",
+              "text": "A recommendation, from a paper sketch to a coded version, and what to test first"
+            },
+            {
+              "label": "Main rule",
+              "text": "The question comes first; time and audience only narrow the choice"
+            },
+            {
+              "label": "Unlike wireframe-spec",
+              "text": "That one describes a screen's layout; this one decides whether a wireframe is what you need"
+            }
+          ],
+          "text": "Prototypes often look better than they need to, which costs time and makes people comment on colors. The skill compares three levels. Rough sketches suit early ideas and structure, gray clickable screens suit navigation and agreement among colleagues, and polished ones suit visual details and tests of the final experience. It also explains six methods, including one where a person secretly plays the part of the computer, and short videos that show an idea before it exists. Five questions lead to the choice, among them who will see it and which decision depends on it. The first thing to prototype is the assumption that would hurt most if wrong. It gives advice; it doesn't build the prototype.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/prototype-strategy"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "prototyping",
+          "design",
+          "planning"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-research/skills/jobs-to-be-done",
+      "name": "jobs-to-be-done",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/jobs-to-be-done",
+        "installs": 3000,
+        "weeklyInstalls": [106, 100, 97, 127, 111, 90, 81, 60],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Works out what people are really trying to achieve with a product, and where today's options let them down.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Discussions circle around features and nobody asks why people want them"
+            },
+            {
+              "label": "It does",
+              "text": "Describes the job in practical, emotional and social terms, and follows it through eight stages"
+            },
+            {
+              "label": "You get",
+              "text": "A map of the job with the expected results and what they mean for the design"
+            },
+            {
+              "label": "Unlike user-persona",
+              "text": "That one describes who the user is; this one describes what they want to get done"
+            },
+            {
+              "label": "Reads",
+              "text": "Interview notes or product documents, if you provide them"
+            }
+          ],
+          "text": "The theory says people \"hire\" a product for a job, the way someone buys a drill for the hole. A job is written as a sentence: when I'm in this situation, I want this, so that I can do that. The agent looks at three sides of it: the practical task, how the person wants to feel, and how they want to be seen by others. It then follows the job from planning to finishing, notes what success would mean, and looks at what people use today, including workarounds. The gaps are the opportunities. The skill is short and made for designers; other skills with the same name, by deanpeters and wondelai, go further into product strategy. Without real interviews, treat the result as a guess to check.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/jobs-to-be-done"
+        },
+        "tags": [
+          "category:design",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "research",
+          "design",
+          "requirements"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/interaction-design/skills/gesture-patterns",
+      "name": "gesture-patterns",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/gesture-patterns",
+        "installs": 3000,
+        "weeklyInstalls": [99, 100, 98, 124, 111, 91, 81, 64],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Rules for swipes, drags, long presses and other touch gestures that people can discover and don't trigger by mistake.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "An app or touch screen should respond to swiping, dragging, pinching or holding"
+            },
+            {
+              "label": "It does",
+              "text": "Picks a gesture for each action, with the distance or time that starts it and the feedback it gives"
+            },
+            {
+              "label": "You get",
+              "text": "A gesture design with visible hints and a button for everyone who can't use it"
+            },
+            {
+              "label": "Solves",
+              "text": "Conflicts, such as telling a scroll from a swipe or a tap from a long press"
+            },
+            {
+              "label": "Unlike platform-conventions",
+              "text": "That skill covers the gestures built into iOS and Android; this one covers your own"
+            }
+          ],
+          "text": "Gestures are invisible, so the first rule is to pair each with something people can see, and to always offer a button or menu as well. The skill lists eight common gestures and what users expect from them. It gives starting values: a swipe begins after 10 to 15 pixels, a long press after about half a second, and going back to the start cancels. While the finger moves, the screen should respond at once and show when the action will take effect. The phone's own gestures, such as swiping back, take priority. Destructive actions need an undo. It also covers people who use switches or voice control, reduced motion, and use with one hand.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/interaction-design/skills/gesture-patterns"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "mobile",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-ops/skills/handoff-spec",
+      "name": "handoff-spec",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/handoff-spec",
+        "installs": 3000,
+        "weeklyInstalls": [103, 101, 98, 127, 104, 89, 78, 61],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Writes the document a developer needs to build a design correctly: sizes, behavior, content limits and odd cases.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "A design is finished and somebody else is going to build it"
+            },
+            {
+              "label": "It does",
+              "text": "Describes looks, behavior, text, images and exceptions in six sections"
+            },
+            {
+              "label": "You get",
+              "text": "A handoff document that answers a developer's questions before they're asked"
+            },
+            {
+              "label": "Prefers",
+              "text": "Names of shared design values over raw numbers and color codes"
+            },
+            {
+              "label": "Next step",
+              "text": "design-qa-checklist, to compare what was built with the design"
+            }
+          ],
+          "text": "Developers usually get a picture and have to guess the rest. This spec fills that gap. It covers spacing, type and colors, how the layout changes with the screen, and what each control does when hovered, focused, pressed or disabled. It includes animations with their duration, and the order in which the keyboard moves through the page. The content part is often missing elsewhere: how long a text may get, what happens when it's cut, how translations fit, and what an empty or failed screen says. It also lists the files to deliver and the exceptions, such as very little or very much content. The agent works from the design you describe or show; it can't measure a design file it can't open.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-ops/skills/handoff-spec"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "handoff",
+          "design",
+          "docs-writing",
+          "accessibility"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/ux-strategy/skills/experience-map",
+      "name": "experience-map",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/experience-map",
+        "installs": 3000,
+        "weeklyInstalls": [98, 102, 95, 125, 103, 90, 79, 59],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Maps every contact people have with a service, across apps, email, support and real places.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Customers deal with you in several places, and nobody sees the whole picture"
+            },
+            {
+              "label": "It does",
+              "text": "Lays out phases from first contact to leaving, with actions, channels, feelings and problems in each"
+            },
+            {
+              "label": "You get",
+              "text": "A map that shows how the parts connect, where they break, and what to improve"
+            },
+            {
+              "label": "Unlike journey-map",
+              "text": "That one follows one person through one product; this one covers the whole system around it"
+            },
+            {
+              "label": "Best made",
+              "text": "With people from several departments, and checked against research"
+            }
+          ],
+          "text": "A journey through a single app misses the letter, the phone call and the shop. This map has time along the top, from noticing the service to regular use and finally recommending or leaving it. Below run layers: what people do, where they meet you, which device or person is involved, how they feel, what goes wrong and what could be better. The connections matter most, such as whether support can see what someone typed into the website, or where a machine hands over to a person. The skill advises mapping today's situation before the ideal one. It suits new services, reviews of all channels, and getting teams to agree. The skill describes the layers but not a file format, so say whether you want a table, text or a drawing.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/ux-strategy/skills/experience-map"
+        },
+        "tags": [
+          "category:design",
+          "category:business",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design",
+          "research"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-systems/skills/naming-convention",
+      "name": "naming-convention",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/naming-convention",
+        "installs": 3000,
+        "weeklyInstalls": [104, 102, 96, 123, 103, 88, 79, 64],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Sets naming rules for design components, tokens, files and images, so that people can find and guess them.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Your design system has names such as \"blue-button-new2\", or you're starting one"
+            },
+            {
+              "label": "It does",
+              "text": "Proposes a pattern for each kind of thing, with examples"
+            },
+            {
+              "label": "You get",
+              "text": "A page of naming rules that designers and developers share"
+            },
+            {
+              "label": "Main rule",
+              "text": "Name things by purpose, not looks: \"warning\" survives a change of color, \"yellow\" doesn't"
+            },
+            {
+              "label": "Unlike design-token",
+              "text": "That skill decides which values to define; this one decides what they're called"
+            }
+          ],
+          "text": "Good names let you guess what something is called before you look it up. The skill asks for names that are predictable, consistent, easy to scan, clear and able to grow. It gives patterns: components go from category to name, variant and state; tokens, which are named design values, follow a similar order; and files and icons carry their size or variant. For code it follows common habits, such as hyphens in CSS and capital letters for React components. It points out the usual traps: abbreviations only their author understands, mixed separators, and names based on appearance. It recommends one reference page, an automatic check, and a look at names in team reviews. It's short, and proposes rules without renaming your files.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-systems/skills/naming-convention"
+        },
+        "tags": [
+          "category:design",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "design-system",
+          "design",
+          "code-quality"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-systems/skills/documentation-template",
+      "name": "documentation-template",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/documentation-template",
+        "installs": 3000,
+        "weeklyInstalls": [100, 101, 98, 122, 104, 89, 78, 62],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Gives a design system one standard page layout for documenting components, patterns and basics.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Every page of your design system's documentation looks different, or there is none yet"
+            },
+            {
+              "label": "It does",
+              "text": "Provides a list of sections for three kinds of page, with rules for headings, tables and status"
+            },
+            {
+              "label": "You get",
+              "text": "Templates to fill in for each component, pattern or basic rule"
+            },
+            {
+              "label": "Unlike component-spec",
+              "text": "That one writes the content for a single component; this one sets the form for all of them"
+            },
+            {
+              "label": "Advises",
+              "text": "A check for outdated pages every three months"
+            }
+          ],
+          "text": "Documentation gets used when readers know where to look. The template for a component runs from its status and purpose to an example, variants, settings, accessibility, writing advice and a history of changes. The one for a pattern starts with the problem and shows good and bad examples. The third is for foundations such as color or spacing, with rules and exceptions. All share the same order of headings, show code next to pictures, and mark how mature something is. The advice is short and practical: put the important part first, speak to the reader directly, generate pages from code where you can, and try them on someone new to the team. It creates structure; the knowledge has to come from you.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-systems/skills/documentation-template"
+        },
+        "tags": [
+          "category:design",
+          "category:writing",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "docs-writing",
+          "design-system",
+          "design"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Owl-Listener/designer-skills/design-research/skills/empathy-map",
+      "name": "empathy-map",
+      "skills.sh": {
+        "url": "https://skills.sh/owl-listener/designer-skills/empathy-map",
+        "installs": 3000,
+        "weeklyInstalls": [100, 98, 94, 122, 105, 92, 80, 60],
+        "firstSeen": "2026-03-09"
+      },
+      "skillMd": {
+        "version": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Sums up what one kind of user says, thinks, does and feels, on a single page.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You've talked to users and want to share what you learned in a few minutes"
+            },
+            {
+              "label": "It does",
+              "text": "Sorts your notes into four fields, then adds goals and pain points"
+            },
+            {
+              "label": "You get",
+              "text": "A one-page map and the conclusions for the design"
+            },
+            {
+              "label": "Needs",
+              "text": "Notes, transcripts or observations; without them the map is only a guess"
+            },
+            {
+              "label": "Unlike user-persona",
+              "text": "That one builds a lasting profile from many people; this one is a quick picture of one user or group"
+            }
+          ],
+          "text": "The map separates what people tell you from what you infer. Under \"says\" go their real words, under \"does\" what was observed, including workarounds. Comparing the two shows where words and actions differ. \"Thinks\" and \"feels\" hold what the agent infers, such as doubts or impatience. The agent first asks whom the map is for and reads the files you give it. Around the four fields it notes what the person wants to reach and what gets in the way, and then draws conclusions for the design. It's a good exercise directly after interviews. The format comes from Dave Gray, who invented it for workshops.",
+          "permalink": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/empathy-map"
+        },
+        "tags": [
+          "category:design",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "research",
+          "design"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "deanpeters/Product-Manager-Skills/skills/acquisition-channel-advisor",
+      "name": "acquisition-channel-advisor",
+      "skills.sh": {
+        "url": "https://skills.sh/deanpeters/product-manager-skills/acquisition-channel-advisor",
+        "installs": 3000,
+        "weeklyInstalls": [26, 33, 30, 42, 30, 36, 22, 17],
+        "firstSeen": "2026-02-12"
+      },
+      "skillMd": {
+        "version": "222e27f4101d38146583874a92720593679dd809",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Helps you decide whether to spend more on a marketing channel, improve it or stop, from its numbers.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You wonder whether ads, outbound sales, events or partners are worth the money"
+            },
+            {
+              "label": "It does",
+              "text": "Checks what a customer costs and brings in, whether they stay, and how far the channel can grow"
+            },
+            {
+              "label": "You get",
+              "text": "A recommendation to scale up, improve, stop, or continue on a capped budget, with next steps"
+            },
+            {
+              "label": "Takes",
+              "text": "15 to 25 minutes of questions; you can paste the figures you have"
+            },
+            {
+              "label": "Unlike feature-investment-advisor",
+              "text": "That one judges whether to build a feature; this one judges where to find customers"
+            }
+          ],
+          "text": "A channel with cheap signups can still lose money if those people leave. The advisor therefore looks at three things together: the cost of winning a customer against what they pay over time, how well customers from this channel stay and buy more, and whether there's room to grow before costs climb. Clear thresholds guide the verdict. Scale up if a customer brings in over three times their cost in total, repays that cost within a year, and stays. Stop or repair if they bring in less than twice their cost, or take over 18 months to repay it. If your numbers are incomplete, it says what's missing. Three worked examples and ten common mistakes follow, such as averaging all channels together or giving up on a new one too early. It can also compare several channels side by side.",
+          "permalink": "https://github.com/deanpeters/Product-Manager-Skills/tree/222e27f4101d38146583874a92720593679dd809/skills/acquisition-channel-advisor"
+        },
+        "tags": [
+          "category:marketing",
+          "category:business",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "marketing",
+          "finance",
+          "planning"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "deanpeters/Product-Manager-Skills/skills/problem-statement",
+      "name": "problem-statement",
+      "skills.sh": {
+        "url": "https://skills.sh/deanpeters/product-manager-skills/problem-statement",
+        "installs": 3000,
+        "weeklyInstalls": [40, 38, 41, 55, 39, 67, 29, 39],
+        "firstSeen": "2026-02-12"
+      },
+      "skillMd": {
+        "version": "222e27f4101d38146583874a92720593679dd809",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Writes a clear statement of a user's problem: who has it, what stops them, why, and how it feels.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "A team argues about solutions but nobody has written down the problem"
+            },
+            {
+              "label": "It does",
+              "text": "Fills in five lines, from \"I am\" and \"trying to\" to \"which makes me feel\", and condenses them"
+            },
+            {
+              "label": "You get",
+              "text": "A short story from the user's side and one sentence that everyone can check"
+            },
+            {
+              "label": "Rejects",
+              "text": "Solutions in disguise, such as \"we lack a dashboard\", and business worries, such as \"revenue is down\""
+            },
+            {
+              "label": "Unlike problem-framing-canvas",
+              "text": "That one leads a long workshop on a muddled problem; this one writes the statement in 10 to 20 minutes"
+            }
+          ],
+          "text": "The skill separates three things that get mixed up: what the user struggles with, what the company wants, and what somebody would like to build. It asks who the person is, since a problem that everybody has usually belongs to nobody. It then asks what they want to do, what's in the way, and the cause behind that, not only the symptom. Feelings are included because they show how much it matters, but they have to come from research and not be made up. Limits such as place, time or technology go in too. The final sentence can open a requirements document or a pitch. The last step is to test it with users and colleagues. It doesn't propose solutions.",
+          "permalink": "https://github.com/deanpeters/Product-Manager-Skills/tree/222e27f4101d38146583874a92720593679dd809/skills/problem-statement"
+        },
+        "tags": [
+          "category:planning",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "requirements",
+          "planning",
+          "writing"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "deanpeters/Product-Manager-Skills/skills/lean-ux-canvas",
+      "name": "lean-ux-canvas",
+      "skills.sh": {
+        "url": "https://skills.sh/deanpeters/product-manager-skills/lean-ux-canvas",
+        "installs": 3000,
+        "weeklyInstalls": [26, 36, 30, 41, 30, 40, 24, 18],
+        "firstSeen": "2026-02-12"
+      },
+      "skillMd": {
+        "version": "222e27f4101d38146583874a92720593679dd809",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Leads you through Jeff Gothelf's one-page canvas, from a business problem to the smallest useful experiment.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You have an idea and want to find and test its riskiest assumption before building"
+            },
+            {
+              "label": "It does",
+              "text": "Asks eight questions, one per box, and offers suggestions for each"
+            },
+            {
+              "label": "You get",
+              "text": "A filled-in canvas with testable guesses, the riskiest one first, and a way to test it"
+            },
+            {
+              "label": "Takes",
+              "text": "About 30 to 45 minutes, alone or as a team workshop"
+            },
+            {
+              "label": "Unlike problem-framing-canvas",
+              "text": "That one stops at the right question; this one goes on to solutions and experiments"
+            }
+          ],
+          "text": "The Lean UX Canvas puts a project on one page so that its assumptions become visible. You begin with the business problem, how you'd measure an improvement, who the users are and what they'd gain. Only then come solutions, and always more than one. The agent combines these into sentences you can test: we believe this result will happen if these people get that benefit from this feature. The last two boxes matter most: what do we need to learn first, and what's the least work that would teach us? It points out common mix-ups, such as writing what the company earns where the user's benefit belongs. At the end you get the whole canvas as text, and advice to update it after each experiment.",
+          "permalink": "https://github.com/deanpeters/Product-Manager-Skills/tree/222e27f4101d38146583874a92720593679dd809/skills/lean-ux-canvas"
+        },
+        "tags": [
+          "category:planning",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "planning",
+          "requirements",
+          "research",
+          "interview"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "deanpeters/Product-Manager-Skills/skills/problem-framing-canvas",
+      "name": "problem-framing-canvas",
+      "skills.sh": {
+        "url": "https://skills.sh/deanpeters/product-manager-skills/problem-framing-canvas",
+        "installs": 3000,
+        "weeklyInstalls": [30, 44, 34, 44, 34, 42, 26, 24],
+        "firstSeen": "2026-02-12"
+      },
+      "skillMd": {
+        "version": "222e27f4101d38146583874a92720593679dd809",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Leads a group through MITRE's canvas to rethink a messy problem before anyone proposes a solution.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "A request arrives with a solution attached, or people disagree about what's wrong"
+            },
+            {
+              "label": "It does",
+              "text": "Asks eight questions in three rounds: your own bias, who's affected, and a new wording"
+            },
+            {
+              "label": "You get",
+              "text": "A completed canvas, a problem statement and a question that starts with \"How might we\""
+            },
+            {
+              "label": "Looks for",
+              "text": "People who are left out, and those who benefit from things staying as they are"
+            },
+            {
+              "label": "Takes",
+              "text": "About 30 to 45 minutes, best with people who see it differently"
+            }
+          ],
+          "text": "The first round is uncomfortable on purpose: why hasn't this been solved, and how are we part of it? That brings up habits and assumptions that would otherwise shape the answer unnoticed. The second looks outward, at who has the problem, when, and with what result, and also at who has the same situation without the problem. The third combines it all into a new statement and one open question for finding ideas. The question should be neither so narrow that it contains the solution nor so wide that it means nothing. You can bring the solution everyone favors; naming it makes it easier to set aside. The canvas was made by MITRE, a nonprofit research organization. For a plain statement without a workshop, problem-statement is quicker.",
+          "permalink": "https://github.com/deanpeters/Product-Manager-Skills/tree/222e27f4101d38146583874a92720593679dd809/skills/problem-framing-canvas"
+        },
+        "tags": [
+          "category:planning",
+          "type:workflow",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "planning",
+          "requirements",
+          "research",
+          "interview"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "ibelick/skills/skills/improve-ui",
+      "name": "improve-ui",
+      "skills.sh": {
+        "url": "https://skills.sh/ibelick/skills/improve-ui",
+        "installs": 3700,
+        "weeklyInstalls": [0, 0, 0, 0, 849, 1332, 715, 657],
+        "firstSeen": "2026-11-30"
+      },
+      "skillMd": {
+        "version": "301548b627b2415413756e85203f1cd1d47b77b4",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Checks an existing screen against your own design rules and writes repair plans for another agent.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "An app's interface has drifted from its design rules and you want proven problems, not opinions"
+            },
+            {
+              "label": "It does",
+              "text": "Traces one screen through the code and reports at most three findings, each with proof"
+            },
+            {
+              "label": "You get",
+              "text": "A table of findings, and for those you pick, plans in the design-plans folder"
+            },
+            {
+              "label": "Won't do",
+              "text": "Change your app's code; another agent carries out the plans"
+            },
+            {
+              "label": "Unlike baseline-ui",
+              "text": "That one applies the author's fixed rules; this one uses only the rules your project has"
+            }
+          ],
+          "text": "Many design reviews are lists of taste. Here a finding counts only if the screen breaks one of your own rules or contradicts itself, the code in question really reaches the screen, and there's exactly one correct fix. The agent starts from one page or area, follows it to the shared components and styles, and notes the design rules in force. It then tries to disprove each finding and drops those that fail. Problems with function, speed or accessibility are left out unless you ask. If nothing holds up, it says so. You choose what to act on, and each plan contains everything an agent needs that hasn't seen the review. It works from the source code and looks at screenshots only if you supply them or ask.",
+          "permalink": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/improve-ui"
+        },
+        "tags": [
+          "category:design",
+          "category:planning",
+          "type:workflow",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "design",
+          "design-system",
+          "code-review",
+          "planning",
+          "verification"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "ibelick/skills/skills/baseline-ui",
+      "name": "baseline-ui",
+      "skills.sh": {
+        "url": "https://skills.sh/ibelick/skills/baseline-ui",
+        "installs": 3200,
+        "weeklyInstalls": [0, 0, 0, 0, 753, 1215, 566, 545],
+        "firstSeen": "2026-11-30"
+      },
+      "skillMd": {
+        "version": "301548b627b2415413756e85203f1cd1d47b77b4",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "A short set of strict rules that keeps AI-written Tailwind interfaces from looking generated.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "An agent is building or polishing a web interface with Tailwind CSS"
+            },
+            {
+              "label": "It does",
+              "text": "Applies rules on spacing, type, animation, components and color to the work in this conversation"
+            },
+            {
+              "label": "You get",
+              "text": "Cleaner interface code, or for a file you name, a list of broken rules with fixes"
+            },
+            {
+              "label": "Forbids",
+              "text": "Purple gradients, glow effects, unrequested animation and random layering values, among others"
+            },
+            {
+              "label": "Unlike improve-ui",
+              "text": "That one checks a screen against your project's own rules; this one brings its own"
+            }
+          ],
+          "text": "The rules are phrased as must, should and never, so there's little to interpret. Animation is left out unless you ask, may only move or fade things, and responds within a fifth of a second. Dialogs that delete something need a proper confirmation, errors appear next to the action, and pasting into a field is never blocked. Controls that handle the keyboard come from tested libraries, such as Base UI or Radix, and aren't rebuilt by hand. There are details designers notice, such as balanced headings and numbers that line up. An empty screen gets one clear next step, and a view one accent color. Many rules name Tailwind classes, and the animation ones the Motion library for React, so other setups benefit less. Your project's existing values and components come first.",
+          "permalink": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/baseline-ui"
+        },
+        "tags": [
+          "category:design",
+          "category:frameworks",
+          "type:guidelines",
+          "effect:none",
+          "needs:none",
+          "by:community",
+          "stack:tailwind",
+          "stack:react",
+          "stack:motion",
+          "anti-slop",
+          "design",
+          "accessibility",
+          "animation",
+          "performance"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "open-mercato/skills/skills/om-discover",
+      "name": "om-discover",
+      "skills.sh": {
+        "url": "https://skills.sh/open-mercato/skills/om-discover",
+        "installs": 3000,
+        "weeklyInstalls": [179, 201, 134, 116, 122, 109, 67, 77],
+        "firstSeen": "2026-09-04"
+      },
+      "skillMd": {
+        "version": "c19344f39e29cc9c38a833beb1d3ef2e867b8dba",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Interviews you about a product and writes a brief that separates what's proven from what's only assumed.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're defining a new product, taking on a client's idea, or your product's brief is out of date"
+            },
+            {
+              "label": "It does",
+              "text": "Reads what you have, asks two or three questions at a time, and has a second agent doubt the draft"
+            },
+            {
+              "label": "You get",
+              "text": "product-brief.md with the problem, evidence, scope, decisions and what to find out next"
+            },
+            {
+              "label": "Unlike om-brainstorm",
+              "text": "That one talks through a single idea; this one sets the basis for the whole product"
+            },
+            {
+              "label": "No setup",
+              "text": "Works without the other Open Mercato skills"
+            }
+          ],
+          "text": "Later work often rests on claims nobody can trace. In this brief each one carries its source: an interview, data, a document, the product itself, or an assumption. The agent never invents research, quotes or numbers, and a gap stays marked as unknown. It begins by asking which decision the session should help with, because that decides how deep to go. You can start from an existing product, a client's wish or your own idea, and a quick mode has a single round. Before writing, it shows you the main choices and waits for your yes. You may decide to build on an untested guess; the brief then says so. It ends by offering one useful next step. It doesn't create tickets or publish anything, and needs you there to answer.",
+          "permalink": "https://github.com/open-mercato/skills/tree/c19344f39e29cc9c38a833beb1d3ef2e867b8dba/skills/om-discover"
+        },
+        "tags": [
+          "category:planning",
+          "category:business",
+          "type:workflow",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "interview",
+          "requirements",
+          "research",
+          "planning"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "open-mercato/skills/skills/om-synthetic-users",
+      "name": "om-synthetic-users",
+      "skills.sh": {
+        "url": "https://skills.sh/open-mercato/skills/om-synthetic-users",
+        "installs": 3000,
+        "weeklyInstalls": [184, 201, 140, 120, 121, 117, 67, 76],
+        "firstSeen": "2026-09-14"
+      },
+      "skillMd": {
+        "version": "c19344f39e29cc9c38a833beb1d3ef2e867b8dba",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Has AI play users, based on your real material, who react to an idea, a plan or an app before real people do.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You can't reach real users yet, or want to prepare good questions for them"
+            },
+            {
+              "label": "It does",
+              "text": "Builds a panel, asks about past behavior and hard choices, and walks each persona through a flow"
+            },
+            {
+              "label": "You get",
+              "text": "A report of obstacles that came up in every run, and a list of what to confirm with real people"
+            },
+            {
+              "label": "Won't claim",
+              "text": "That anything is proven: all results are labeled synthetic"
+            },
+            {
+              "label": "Needs",
+              "text": "A browser for prototypes and apps; to start your app it uses om-prepare-test-env from the same repo"
+            }
+          ],
+          "text": "AI-made users tend to be polite and enthusiastic, which makes them bad witnesses. This skill works against that. Personas come only from material you have, such as interviews or data, and lines without a source are marked as assumed. At least one of them hardly cares about the topic. Nobody is asked \"would you like this?\"; the questions are about what they did before and what they'd give up. A panel can test what exists, stand in for users you can't meet yet, or look for reasons not to buy. The whole thing runs several times with fresh personas, and only what came up in every run is reported as a finding. If you have real interviews, some are held back to compare the panel with. The result is a set of good questions, not answers.",
+          "permalink": "https://github.com/open-mercato/skills/tree/c19344f39e29cc9c38a833beb1d3ef2e867b8dba/skills/om-synthetic-users"
+        },
+        "tags": [
+          "category:planning",
+          "category:design",
+          "type:workflow",
+          "effect:local",
+          "needs:subagents",
+          "needs:browser",
+          "by:community",
+          "research",
+          "requirements",
+          "testing",
+          "interview"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "open-mercato/skills/skills/om-setup-discovery-pipeline",
+      "name": "om-setup-discovery-pipeline",
+      "skills.sh": {
+        "url": "https://skills.sh/open-mercato/skills/om-setup-discovery-pipeline",
+        "installs": 3000,
+        "weeklyInstalls": [245, 189, 134, 121, 115, 102, 60, 74],
+        "firstSeen": "2026-09-14"
+      },
+      "skillMd": {
+        "version": "c19344f39e29cc9c38a833beb1d3ef2e867b8dba",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Adds product rules to the Open Mercato agent pipeline, so that agents only build tickets that are ready.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "Your repository uses the Open Mercato pipeline and agents start on half-defined tickets"
+            },
+            {
+              "label": "It does",
+              "text": "Asks about your team's roles, then adds rules to SDLC.md, the process document your agents follow, and to the settings"
+            },
+            {
+              "label": "You get",
+              "text": "A definition of a ready ticket, protected product decisions, and a folder for research"
+            },
+            {
+              "label": "Needs",
+              "text": "om-setup-agent-pipeline, which it runs first if the repository isn't set up yet"
+            },
+            {
+              "label": "Not needed for",
+              "text": "om-discover and om-synthetic-users, which work without it"
+            }
+          ],
+          "text": "The pipeline from the same repo takes a ticket to a merged pull request. This one-time setup covers what comes before: deciding what gets built and why. Once it's on, the skills that work through issues check whether a ticket is ready and stop with a clear reason instead of guessing. The code review also looks at whether a change goes against what the product brief rules out. The setup asks a few questions, such as whether there's a designer or an expert for the field, and shows each change to the shared files before writing it. The new sections are marked, and running it twice changes nothing. At the end it offers to commit, and names the product skills that are missing.",
+          "permalink": "https://github.com/open-mercato/skills/tree/c19344f39e29cc9c38a833beb1d3ef2e867b8dba/skills/om-setup-discovery-pipeline"
+        },
+        "tags": [
+          "category:planning",
+          "category:agents",
+          "type:setup",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "planning",
+          "requirements",
+          "agent-workflows",
+          "guardrails"
+        ],
+        "note": "Extends the files that om-setup-agent-pipeline creates, and the rules take effect through the bundle's other skills.",
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Jakeschincariol/replica-skill/replica-recon",
+      "name": "replica-recon",
+      "skills.sh": {
+        "url": "https://skills.sh/jakeschincariol/replica-skill/replica-recon",
+        "installs": 3100,
+        "weeklyInstalls": [378, 268, 283, 269, 252, 216, 221, 191],
+        "firstSeen": "2026-10-03"
+      },
+      "skillMd": {
+        "version": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Studies an existing app from the outside and writes down everything needed to build your own version.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You want to build an app that does what another one does, and need to know what that involves"
+            },
+            {
+              "label": "It does",
+              "text": "Goes through public pages, store listings, help articles, screenshots and your own account"
+            },
+            {
+              "label": "You get",
+              "text": "A map of screens, user paths, components and likely data, plus a feature list as a CSV file"
+            },
+            {
+              "label": "Limits",
+              "text": "No source code, private interfaces, scraping or tricks to get past a login; whether you may copy the app is for you to check"
+            },
+            {
+              "label": "First step of",
+              "text": "Replica, a pack of eleven skills that build and launch such an app"
+            }
+          ],
+          "text": "You give a link or a name, and the agent works out what the app does. Every screen gets an entry, and the main paths are followed step by step, such as how a guest books a meeting. From what's visible it infers which data the app must store. The feature list marks what's essential and what could wait, and becomes the checklist for building. It says plainly what can't be copied, such as a network of partners or years of content, and estimates how big the job is. The rule is to rebuild what an app does, never what it owns: no logo, texts, pictures or code. Screenshots serve as a reference only. If you use your own account, the agent reads pages with you present and never asks for the password.",
+          "permalink": "https://github.com/Jakeschincariol/replica-skill/tree/77c9436fb3d18c3d58169efb8caf4fe906b0dc51/replica-recon"
+        },
+        "tags": [
+          "category:planning",
+          "category:design",
+          "type:workflow",
+          "effect:local",
+          "needs:none",
+          "by:community",
+          "research",
+          "requirements",
+          "design",
+          "planning"
+        ],
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Jakeschincariol/replica-skill/replica-diff",
+      "name": "replica-diff",
+      "skills.sh": {
+        "url": "https://skills.sh/jakeschincariol/replica-skill/replica-diff",
+        "installs": 3000,
+        "weeklyInstalls": [361, 261, 274, 255, 241, 212, 209, 181],
+        "firstSeen": "2026-10-03"
+      },
+      "skillMd": {
+        "version": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Measures how close your version of an app is to the original, in features and in layout.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're rebuilding an app and want to know what's still missing"
+            },
+            {
+              "label": "It does",
+              "text": "Scores the feature list by importance, and compares pairs of screenshots while ignoring color"
+            },
+            {
+              "label": "You get",
+              "text": "Two scores, the missing features in the order to build them, and pictures that mark differences"
+            },
+            {
+              "label": "Needs",
+              "text": "Python, screenshots of both apps, and the feature list that replica-recon writes"
+            },
+            {
+              "label": "Main idea",
+              "text": "The same features in a similar layout; colors and branding should be your own"
+            }
+          ],
+          "text": "The feature score answers whether people could do everything in your app that they could in the original. Essential features weigh three times as much as nice extras, half-finished ones count half, and if anything essential is missing the tool says the app isn't ready. The layout score looks at whether information sits in the same places, so that people who switch feel at home. Color is left out because your version should have its own. For a fair comparison, take both screenshots with the same window size and in the same state. The agent also walks through how things behave, and gathers everything in a report. The scripts need nothing beyond Python itself. It warns against copying the original's look exactly, since that can belong to its owner.",
+          "permalink": "https://github.com/Jakeschincariol/replica-skill/tree/77c9436fb3d18c3d58169efb8caf4fe906b0dc51/replica-diff"
+        },
+        "tags": [
+          "category:debugging",
+          "category:design",
+          "type:tool",
+          "effect:local",
+          "needs:cli",
+          "by:community",
+          "stack:python",
+          "verification",
+          "testing",
+          "design"
+        ],
+        "note": "Scores the feature list that replica-recon writes and the other skills of the pack keep up to date.",
+        "model": "Claude Opus 5.6",
+        "effort": "xhigh"
+      }
+    },
+    {
+      "id": "Jakeschincariol/replica-skill/replica-entrepreneur",
+      "name": "replica-entrepreneur",
+      "skills.sh": {
+        "url": "https://skills.sh/jakeschincariol/replica-skill/replica-entrepreneur",
+        "installs": 3000,
+        "weeklyInstalls": [361, 256, 272, 256, 247, 214, 212, 184],
+        "firstSeen": "2026-10-03"
+      },
+      "skillMd": {
+        "version": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+        "updated": "2026-12-31",
+        "skew": 0
+      },
+      "agentReview": {
+        "description": "Reads real reviews of an app to find what its users hate or miss, and turns that into your advantage.",
+        "tldr": {
+          "glance": [
+            {
+              "label": "Use it when",
+              "text": "You're building an alternative to a known app and need a reason for people to switch"
+            },
+            {
+              "label": "It does",
+              "text": "Collects public reviews from several places, 100 or more if there are that many, and ranks the complaints with a script"
+            },
+            {
+              "label": "You get",
+              "text": "Lists of what people hate, what they find lacking and which needs the app ignores, plus fixes and ways to position yourself"
+            },
+            {
+              "label": "Every quote",
+              "text": "Is real, word for word, with a link; reviews without a link are dropped"
+            },
+            {
+              "label": "Needs",
+              "text": "Python; no other Replica skill, though its fixes go into the feature list that replica-recon starts"
+            }
+          ],
+          "text": "An exact copy gives nobody a reason to change. The agent reads reviews in app stores, on sites for business software, on Reddit and Hacker News, and in the app's own list of requests. It reads them as a person would, or through official feeds, and doesn't scrape. The middling reviews matter too, because \"I love it, but\" often holds the best idea. A script sorts the comments into themes and gives more weight to recent and angry ones. A theme with fewer than three reviews is marked as thin, so a few loud voices don't look like a trend. From the strongest themes come fixes, with size and evidence, and a sentence for each possible position in the market. It never writes fake reviews, and says how many it really read.",
+          "permalink": "https://github.com/Jakeschincariol/replica-skill/tree/77c9436fb3d18c3d58169efb8caf4fe906b0dc51/replica-entrepreneur"
+        },
+        "tags": [
+          "category:business",
+          "category:marketing",
+          "type:workflow",
+          "effect:local",
+          "needs:cli",
+          "by:community",
+          "stack:python",
+          "research",
+          "marketing",
+          "planning"
         ],
         "model": "Claude Opus 5.6",
         "effort": "xhigh"
