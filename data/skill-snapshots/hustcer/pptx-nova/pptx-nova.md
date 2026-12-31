@@ -168,8 +168,8 @@ Use these only to choose the entry reference; the routing table owns details.
   and verify the loaded Viewer build. Shape deletion must preserve surviving timing conditions or reject.
   For P14 transitions, follow `references/content/animations.md`'s per-kind schema and independent capability axes;
   inspect source/fallback timing separately and never equate authoring with playback certification.
-  For Morph, use exact `!!` object names, run `morph-check`, and bind delivery evidence to the
-  bundled PowerPoint playback probe when that probe is available.
+  For Morph, use exact `!!` object names, run `morph-check`, and run the optional
+  PowerPoint playback probe only when the user requests it and the prerequisites are available.
 - **Refurbish / translate**: use `references/edit/refurbish-runner.md` / `references/translation/translation-runner.md`. The runner owns route,
   evidence, one canonical comparison, and publication; read only references it names on failure.
   For translation, confirm native `textStyleMapping` before drafting and screen the stable candidate
@@ -187,13 +187,12 @@ Use these only to choose the entry reference; the routing table owns details.
   different slide sizes, and the workflow must not invent `opResults` or silently fit donor geometry.
   Verify independent notes/chart/workbook/classic palette ownership and copied navigation as
   described in `references/edit/template-following.md`; equal previews do not prove editing isolation.
-- **Export / diff / preview / check**: use `references/review/export-and-check.md`. Run semantic diff once on a stable
-  candidate; only reliable changes are machine facts. Preview is for inspection, while the canonical
-  visual evidence consumed through the applicable workflow gate remains the delivery authority. For compact `visual-audit` results, pass the full on-disk `manifest.json` to the gate.
+- **Export / diff / preview / check**: see [Preflight Checks](references/review/export-and-check.md#preflight-checks) for read-only package validation with `xdoc pptx validate` when available.
+  Run semantic diff once on a stable candidate. Only reliable changes are machine facts. For compact `visual-audit` results, pass the full on-disk `manifest.json` to the gate.
+  Preview is for inspection, while the canonical visual evidence consumed through the applicable workflow gate remains the delivery authority.
   Check action-specific DPI limits and defaults. Refresh renders after upgrades or calendar changes per `references/review/fidelity-diagnosis.md`.
   For clickable PDF navigation, use `references/review/export-and-check.md#verify-links-and-navigation`.
-  For input quota or authorization failures, follow `references/runtime/troubleshooting.md#conversion-input-quotas-and-authorization-failures`;
-  use the local CLI contract, keeping SDK product limits and proposed APIs separate.
+  For [quota or authorization failures](references/runtime/troubleshooting.md#conversion-input-quotas-and-authorization-failures), use the local CLI contract. SDK limits and proposed APIs have separate scope.
 - **ChartEx or structural risk**: bind the specialized audit and PowerPoint-native evidence when
   required; an unavailable optional evidence route is disclosed risk, not invented proof.
 - **Chart numeric precision**: follow `references/content/charts.md`'s numeric checks for long labels, extreme
@@ -301,7 +300,7 @@ For explicit feedback requests (e.g. `need feedback` or Chinese equivalents), re
 `node <skill-root>/scripts/cli/review/feedback-gate.mjs --run-dir <run-dir> --prompt-file <prompt.txt> --workflow <workflow> --strict --overwrite --json > <run-dir>/feedback-gate.json`.
 Choose create, refurbish, translation or other. For known requests without a saved prompt, replace `--prompt-file <prompt.txt>` with `--require-feedback`. Fix failures with real feedback or corrected scores.
 
-Investigate unexpected xdoc rendering during creation or editing. Compare affected slides with PowerPoint-native screenshots or, if needed and available, capture them with `<skill-root>/scripts/cli/office/powerpoint-snapshot.nu`. Mark inconclusive or missing native checks unverified. Record evidence and every confirmed new bug in `skill-feedback.md`. Report all confirmed bugs in the final summary, even beyond three items.
+Investigate unexpected xdoc rendering during creation or editing. Compare affected slides with PowerPoint-native screenshots or, only if explicitly requested and available, capture them with `<skill-root>/scripts/cli/office/powerpoint-snapshot.nu`. Mark inconclusive or missing native checks unverified. Record evidence and every confirmed new bug in `skill-feedback.md`. Report all confirmed bugs in the final summary, even beyond three items.
 
 ## Common Creation Hard Rules
 
@@ -358,9 +357,13 @@ These rules apply to all new decks, including Express and Studio:
 - Record AI-completed factual content in `deck_lock.assumptions[]`; never label unverified competitors,
   metrics, cases or market facts as user-provided.
 - If the final path pre-existed the task, ask for a fresh destination; do not replace it with `--overwrite`.
-- For creation tasks, `vision-check` `summary.bySeverity.high` and `summary.bySeverity.medium` must both be 0, and the full-package semantic evidence must be internally consistent with `semanticSummary.passed=true`, `semanticSummary.issueCount=0`, at least 82 source rules / 81 normalized rules, and `semanticIssues=[]`. Dry-run and apply must each disclose `semanticIssues=[]`; a missing semantic field is not proof of safety.
+- For creation, translation, refurbishment and reconstruction, validate the staged candidate before any review. Use the runner's guarded repair pass, then revalidate and regenerate all downstream evidence on the resulting bytes. Report remaining warnings with locations. Stop on errors, incomplete evidence or observed Repair. Never infer safe opening from a preview.
+- Create requires zero high/medium vision issues, consistent semantic reports with at least 82 source and 81 normalized rules, and explicit dry-run/apply issue arrays. Every residual semantic finding must match an individual delivery warning on the same bytes. Older runtimes require zero semantic issues.
   Image and PDF reconstruction follows the same semantic gate. A high or medium layout finding requires an authorized candidate render with an explicit review of the finding against the supplied source, including any limitation the user accepts.
-- Check rendered contrast and `textFit` in Create, Edit and Translation. Review every PNG for wraps, overlap, fonts, occlusion, chrome and composition.
+- Check rendered contrast and `textFit` in Create, Edit and Translation. Review every PNG for wraps,
+  overlap, fonts, occlusion, chrome and composition, and re-inspect slides whose positions moved to
+  clear margin/overflow warnings even after machine findings hit zero so text stays clear of
+  adjacent painted edges, rules and cast shadows.
   Resolve alerts before recording `--check textFit=pass` per `references/review/export-and-check.md`.
 - Give peers semantic icons or specific visuals. Add maintained components for missing slots.
   Follow kit rules. Number only sequences, ranks or references.
@@ -423,24 +426,25 @@ For client-facing, investor-facing, or formal-report decks, all visible text suc
 - Expected single-line text such as `subtitle`, `eyebrow`, `kicker`, `badge`, and `label` must not have a stranded trailing word. Handle `vision-check` `text-unexpected-wrap` by shortening copy, widening the container, or changing layout.
 - Main titles and subtitles should not break layout in order to express complete sentences. Remove terminal periods by default and move overlong content to subtitle, callout, body, or notes.
 - When running `xdoc` in Free mode, generated PPTX files and converted PNG/PDF previews may carry a Free-mode runtime watermark (typically in the top-right corner). Never ignore or conceal a runtime watermark from the user: explicitly disclose its presence and Free-mode cause in the delivery summary, and treat it as a blocker whenever unwatermarked output or `--require-unwatermarked` is required. During layout triage, attribute it to runtime authorization mode rather than misdiagnosing it as a DeckKit composition or template defect.
-- Bundled `.nu` PowerPoint helpers are optional, capability-gated evidence integrations, never baseline dependencies. Missing prerequisites remain explicitly unverified and do not block the baseline unless PowerPoint-native proof was explicitly required; never claim missing evidence. Read the routed animation/chart reference for exact use.
+- PowerPoint is optional in every workflow. Never assume installation or probe, launch or automate Office by default. Only run clean-open, screenshots, playback, or save/reopen checks when explicitly requested and available. Do not ask users to install Office to complete the baseline. Missing prerequisites remain explicitly unverified and do not block the baseline unless PowerPoint-native proof was explicitly required; never claim missing evidence. Read the routed animation/chart reference for exact use.
 
 Apply the final slide checklist in `references/review/export-and-check.md` to every rendered page.
 
 - For custom drawing groups, resolve members by stable object identity before computing bounds. Reject empty selections and non-finite coordinates before writing XML. Validate the grouped input before attaching animations.
 - For grouped drawings, animations, Morph or manually assembled PPTX files, run `scripts/cli/review/structure-check.mjs --pptx <candidate> --output <run-dir>/structure-check.json --json` with Node on the final bytes, including custom workflows. A failed check blocks delivery. Fix the generator and rebuild.
-- For deliverable PPTX files run the clean-open smoke gate when macOS + PowerPoint are available. Follow `references/review/export-and-check.md` for the command, prerequisites, delayed Repair-dialog checks, and skipped-evidence disclosure. A repair prompt blocks delivery. Repeat the gates after any change and verify the delivered file matches the checked SHA-256.
+- Publish through `scripts/cli/review/deliver.mjs` or the matching workflow finalizer. For custom Create use `--workflow custom` as described in `references/common-workflow.md`. Never copy a candidate directly to the delivery path. Require the workflow's final acceptance and a passing integrity receipt matching the delivered SHA-256. Repeat after any change.
+- PowerPoint clean-open is optional supplementary evidence. Follow `references/review/export-and-check.md` when requested. An observed Repair prompt blocks delivery even if structural validation passed.
 
 ## Required Validation
 
 - For new decks and visually significant changes, run these steps in order.
-  `check-lock -> dry-run semanticIssues=0 -> apply semanticIssues=0 -> vision-check visual high/medium=0 + semanticSummary.passed=true for create -> structure-check when needed -> high-risk evidence finalizer when required -> PNG/contact-sheet design review -> design_review.json + visual_review.json -> clean-open gate when available/high-risk -> narrative quality review when required -> optional xdoc check`
+  `check-lock -> dry-run -> apply -> validate and repair -> vision-check visual high/medium=0 + no unresolved semantic errors for create -> structure-check when needed -> high-risk evidence finalizer when required -> PNG/contact-sheet design review -> design_review.json + visual_review.json -> optional native checks when requested -> narrative quality review when required -> optional xdoc check`
 - Generic Edit/Micro Edit also requires the edit contract.
   `optional session-rules resolve -> edit-contract -> dry-run target coverage -> apply -> one final semantic diff -> declared scoped/style/structure evidence including vision-diff when visible -> edit-contract gate (including applicable session rules) -> PNG review when visible -> publish`
 - For Refurbish Existing Deck, also run the following steps.
   `refurbish-skin report gate -> source/candidate layout snapshots -> one final pptx semantic diff when source/candidate are stable -> one review-policy evaluation -> non-governing Finding Analysis shadow -> fidelity gate -> one full refurbish-compare render plus lower-layout-DPI Agent review assembly from the same page cache -> refurbish-compare delivery gate -> optional contact-diff aliases from that same compare evidence -> optional legacy supplemental audit`
 - For high-risk animation, structural, or compatibility tasks, also run these checks.
-  `OPC zip check -> XML well-formed check -> targeted OOXML semantic audit -> target-Office compatibility gate -> PowerPoint clean-open smoke gate when available`
+  `OPC zip check -> XML well-formed check -> targeted OOXML semantic audit -> target-Office compatibility gate -> optional PowerPoint clean-open when requested`
 
 Morph authoring requires the exact adjacent-pair `morph-check`. The Node playback probe is optional;
 without it the baseline continues but PowerPoint playback stays unverified. An explicit native-proof
