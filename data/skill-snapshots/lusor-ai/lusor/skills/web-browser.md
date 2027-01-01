@@ -1,6 +1,6 @@
 ---
 name: web-browser
-description: Open websites in a phone web browser such as Safari, Chrome, Brave, Samsung Internet, Firefox, Edge, Opera or DuckDuckGo, on Android or iPhone. Use when the task names a website, web address or URL (such as example.com), or asks to open, visit, go to or browse a site or the web in any browser.
+description: Open websites in a phone web browser such as Safari, Chrome, Brave, Samsung Internet, Firefox, Edge, Opera or DuckDuckGo, on Android or iPhone. Use when the task names a website, web address or URL (such as example.com), or asks to open, visit, go to or browse a site or the web in any browser, or to use Incognito, close tabs, check Desktop site or find text on a page in Chrome on Android.
 keywords: [browser, website, url, address, web page, new tab, safari, chrome, brave, samsung internet, firefox, edge, opera]
 platform: [android, ios]
 app_package: [com.android.chrome, com.brave.browser, com.sec.android.app.sbrowser, org.mozilla.firefox, com.microsoft.emmx, com.opera.browser, com.duckduckgo.mobile.android]
@@ -10,6 +10,8 @@ bundle_id: [com.apple.mobilesafari, com.google.chrome.ios]
 # Web browsers
 
 ## Opening a site on another domain
+For Incognito or private browsing on Android, never use `phone_open({url})`: it opens a standard tab and saves the address in the history. Follow [references/android-chrome.md](references/android-chrome.md) instead.
+
 On Android, unless the task names another browser, call `phone_open({url})` with the address. It opens the site in a new Chrome tab without touching the tab in front, and returns the address once it has loaded.
 
 If that call fails or isn't available:
@@ -40,6 +42,9 @@ A tab showing the Lusor app or site (lusor.ai or any of its subdomains) is the u
 Never run a blind loop of `scroll("up")` calls without checking `phone_snapshot` or `phone.snapshot()` between moves. Dragging down at the top of a mobile browser page triggers pull-to-refresh, which reloads the tab and can wipe unsaved state or signed-out sessions.
 
 Before scrolling up, check whether the page is already at the top, such as a visible header, first message, or "Scroll to bottom" button. Stop as soon as one upward scroll reveals no new content.
+
+## Reference guides
+- [references/android-chrome.md](references/android-chrome.md): read this on Android before you use Incognito, close tabs, check Desktop site or use Find in page in Chrome, or when a page looks empty in the snapshot.
 
 ## Before reporting
 Wait for the page to load, check the address bar shows the requested site, then read the page and report what it shows.

@@ -15,6 +15,11 @@ bundle_id: com.amazon.Amazon
   (or omit `activity` to dispatch the LAUNCHER intent).
 - Cold start takes 3-5s; wait before interacting.
 - Tap the bottom-left Home tab to return to Home and refresh the page to the top.
+- On Windows, `phone doctor` without arguments can crash with a stack overflow (phone-cli issue 51). `phone doctor android` works.
+
+## Detailed Android reference
+- For a tested step by step walkthrough of delivery location, search, filters, product pages and cart on Android, read `references/android-search-filters-cart.md`.
+- It covers the auto-rotating Home feed that causes stale refs and failed accessibility dumps, price presets that differ by delivery location, the add-on sheet that can appear after Add to cart, and safe swipe positions that avoid the fixed Add to Cart bar.
 
 ## Search Flow
 1. Tap the search bar at the top of the home screen (resource_id: `com.amazon.mShop.android.shopping:id/chrome_search_hint_view`) with `tap`.
@@ -33,13 +38,16 @@ bundle_id: com.amazon.Amazon
 - After tapping a product, the detail page loads in 1-2s.
 - The **Add to Cart** button is usually below the fold. Scroll down to find it.
 - Resource ID for Add to Cart: `com.amazon.mShop.android.shopping:id/add-to-cart-button`
+- On recent Android builds the buy box button appears in the tree as "Add to cart" and a fixed bar at the bottom reads "Add to Cart". After tapping it, an add-on sheet with a "DONE" button can open; tap "DONE" and check the cart count before claiming the item was added.
 - "Buy Now" is nearby and places the order in one step: use it when the user asks to buy now; otherwise add to cart.
 - Product title, price, and rating are near the top of the page.
+- Lower sections of the page contain moving carousels that can make accessibility dumps fail. If a snapshot fails with "could not get idle state", wait or use a screenshot, and say when a value came from a screenshot.
 
 ## Cart
-- Cart icon is in the top-right corner of most screens.
-- Resource ID: `com.amazon.mShop.android.shopping:id/chrome_action_bar_cart_count`
-- Cart page shows item list with quantities and subtotal.
+- On Android the cart is the third bottom tab, labelled "Cart N item Tab 3 of 4", with the item count in its description. Older layouts show a cart icon in the top-right corner with resource ID `com.amazon.mShop.android.shopping:id/chrome_action_bar_cart_count`.
+- On a scrolled product page the bottom tab bar can be replaced by a fixed "Add to Cart" bar; check a screenshot before tapping the cart position.
+- Cart page shows item list with quantities and subtotal, for example "Subtotal (2 items): $39.98".
+- Quantity controls are buttons whose description includes the full product title. Delete removes the whole product line immediately with no confirmation, so only delete when asked.
 
 ## "Customers Say" AI Summary
 - Not all products have the AI-generated "Customers say" summary in their reviews. It typically appears on products with a large number of reviews (5,000+), but there is no hard threshold.
@@ -64,6 +72,7 @@ bundle_id: com.amazon.Amazon
 - Set the slider with `phone_type` and a range value such as "20 to 60". Don't drag the handles by hand.
 - Read both prices back. A slider snaps to fixed steps, so a bound can land on a rounded step instead of the task's exact number. Treat a snapped bound as an approximate range: report the range it shows and do not claim an exact match.
 - Tap the button at the bottom of the sheet ("Show N results") to apply. Check the results page now shows the price filter before reading any result.
+- On the Android app the Price & Deals preset chips depend on the delivery location. With a US ZIP the chips may be $15 to $25, $25 to $35 and $35 & above instead of $15 to $20 and so on. Read the chips after opening the tab, use the nearest one when the exact range is not offered, and report the range that was applied. If the text "Show N results" matches twice, pass the index option with 0 or tap the snapshot ref. See `references/android-search-filters-cart.md`.
 - If the fill fails twice, close the sheet with its X, use the nearest price chip if one fits, and report the range you could apply.
 
 ## iPhone

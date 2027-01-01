@@ -22,6 +22,10 @@ bundle_id: com.linkedin.LinkedIn
 - Read the tab labels at the bottom and the search field at the top from the screen before tapping.
 - Report a person's name, headline and company, or a job's title, company and location, as the screen shows them.
 
+## Detailed Android reference
+- For a tested real-phone guide to navigating to the Jobs tab, submitting queries in the Compose AI job search bar, using multi-filter bottom sheets, reading job cards, resetting filters, and stopping at pre-apply gates on Android, read `references/android-jobs-search-and-filters.md`.
+- It covers the omitted `home_bottom_bar` on Home, the `Searches must include letters` rejection from non-humanized text input, auto-scrolling chip rows hiding `All filters`, disabled `Show results` taps that return `ok` silently, and false occluders bleeding through on job detail screens.
+
 ## Do not act for the person
 Connect, Follow, Message, Post, Like, Easy Apply and Apply act in the person's name. Tap them only when the task asks for that action on that person, post or job. Opening a profile can tell its owner who viewed it, so open only the profiles the task needs.
 

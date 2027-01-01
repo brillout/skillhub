@@ -12,11 +12,12 @@ bundle_id: com.apple.Preferences
 ## Both platforms
 - Reach a known page with `phone_goto`, naming each row by the words on screen. Routes differ by platform: `phone_goto({route: ["General", "About"]})` on iPhone, `phone_goto({route: ["About phone"]})` on Android.
 - `phone_scrape` reads a page without changing anything, and requires screenshots in `hybrid` or `screen` read mode. A tree-only session refuses `phone_scrape`, so use `phone_goto` and read the screen it returns.
-- Row names differ by maker and OS version. Some iOS 27 builds show `Appearance` while others show `Display & Brightness`, and Dark/Light appearance sits inside whichever page the screen shows. When a row is not on screen, read the screen or scroll the whole list before deciding it is missing. If `phone_goto` reports that a name is not on screen, its error lists the navigation rows that are there, so use one of those names instead of repeating the old one.
+- Row names differ by maker and OS version. Some iOS 27 builds show `Appearance` while others show `Display & Brightness`, and Dark/Light appearance sits inside whichever page the screen shows. When a row is not on screen, read the screen or scroll the whole list before deciding it is missing. If `phone_goto` reports that a name is not on screen and the error lists candidate rows, use the labels it shows instead of repeating the old one.
 - A switch's state is the answer to "is X on". Read it from the switch, not from the row's subtitle, and confirm it again after you toggle it.
 - Change only the setting the task names. Leave every other switch, slider and picker as it is.
 
 ## Android
+- On Samsung, see [Verify display options](references/samsung-display.md) for motion smoothness, screen mode, scheduling and timeout.
 - The main list on a stock or Pixel phone, top to bottom: Network & internet, Connected devices, Apps, Notifications, Battery, Storage, Sound & vibration, Display, Accessibility, Security & privacy, System, About phone. Samsung puts Wi-Fi and Bluetooth under Connections, and About phone near the bottom.
 - The search field is at the top of the main list ("Search settings"). Type the setting's name and open the matching result. Results show the path under each title.
 - Wi-Fi: Network & internet > Internet. Bluetooth: Connected devices > Connection preferences > Bluetooth. On Samsung, both are under Connections.

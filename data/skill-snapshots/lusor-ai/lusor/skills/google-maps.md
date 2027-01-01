@@ -1,6 +1,6 @@
 ---
 name: google-maps
-description: Search places and read place details in the Google Maps app on Android and iPhone. Use when the task involves finding a place, business or address, reading its rating, review count, category or opening hours, checking wheelchair access on Android, browsing nearby categories, or looking up directions.
+description: Search places and read place details in the Google Maps app on Android and iPhone. Use when the task involves finding a place, business or address, reading its rating, review count, individual reviews by topic or keyword on Android, category or opening hours, checking wheelchair access on Android, browsing nearby categories, or looking up directions.
 keywords: [google maps, maps, map, place, address, directions, rating, reviews, opening hours, nearby, restaurants, hotels, coffee, route, accessibility, wheelchair access]
 platform: [android, ios]
 app_package: com.google.android.apps.maps
@@ -45,6 +45,7 @@ bundle_id: com.google.Maps
 - Never write a review, add a photo or edit a place from Contribute unless the task asks.
 
 ## Reference guides
+- [Read reviews on Android](references/android-reviews.md) before searching inside one place's reviews, sorting them or changing topics. A previous topic can stay active across sorts.
 - [Wheelchair access on Android](references/wheelchair-access.md) explains how to check entrances, parking and toilets when comparing venues.
 - [references/android-filters-and-layers.md](references/android-filters-and-layers.md): read this on Android before you filter a search, report a filtered result or change map layers.
 - [references/filters-and-layers.md](references/filters-and-layers.md): on iPhone, the layers sheet, Explore chips, category filter chips and the full Filters sheet.

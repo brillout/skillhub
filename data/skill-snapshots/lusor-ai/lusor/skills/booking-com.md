@@ -12,7 +12,9 @@ bundle_id: com.booking.BookingApp
 ## Opening and moving around
 - Open it with `phone_open({app: "com.booking"})` on Android or `phone_open({app: "com.booking.BookingApp"})` on iPhone.
 - On first launch, "Please turn on notifications" comes up: tap "Not now". A sign-in sheet follows: close it with the X to browse as a guest.
-- The top tabs are Stays, Flights and Car rental. The bottom bar holds Search, Saved, Bookings and Sign in. Pick tabs by label, not position.
+- The top tabs are Stays, Flights and Car rental (Android 71.8 also shows Transfers and Attractions). The bottom bar holds Search, Saved, Bookings and Sign in. Pick tabs by label, not position.
+
+For detailed Android 16 notes covering guest-mode Compose quirks, calendar check-out label changes, SeekBar occupancy steppers, nested Filter sheet stale refs, room rate per-adult pricing traps, review subscores, and Map-to-List recovery, open [`references/android-stays-stress-guide.md`](references/android-stays-stress-guide.md).
 
 ## Searching
 1. On Search with Stays selected, tap the destination field and pick the matching suggestion.

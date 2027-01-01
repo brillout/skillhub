@@ -21,9 +21,11 @@ When no one is signed in, Reddit opens on a full screen welcome page headed "The
 
 ## Signed in
 - The feed opens on Home. The bottom bar holds the main sections, and Search is at the top. Pick them by label, not position.
-- To find posts, open Search, type the query and press Enter. Results split into tabs such as Posts, Communities, Comments and People.
+- To find posts, open Search and type the query. On Android, tap the arrow button described as "Send" in the search box to run it, because Enter only adds a line break. On iPhone, press Enter. Results split into tabs such as Posts, Communities, Comments and People.
+- On Android, read [references/android-search-and-communities.md](references/android-search-and-communities.md) before sorting or filtering results, opening a community or searching inside one.
 - A post card shows the community (r/name), the author, the title, the vote count between the up and down arrows, and the comment count. Tap the title to open the post and its comments.
 - Comments are threaded. Tap a collapsed thread or "more replies" to expand it. The sort control above the comments changes the order.
+- On Android, read [references/android-comments.md](references/android-comments.md) before opening comments from an image post, sorting them or expanding replies.
 
 ## Do not act for the person
 - Never vote, comment, post, join a community, send a chat message or award a post unless the task asks.
