@@ -11,13 +11,14 @@ bundle_id: com.google.ios.youtube
 
 ## Opening and moving around
 - Open it with `phone_open({app: "com.google.android.youtube"})` on Android or `phone_open({app: "com.google.ios.youtube"})` on iPhone.
-- The bottom bar holds Home, Shorts, the Create button (+), Subscriptions and You. Pick tabs by label, not position.
+- The bottom bar holds Home, Shorts, the Create button (+), Subscriptions and You. On newer Android 16 builds (YouTube 21.51.370), the bottom bar shows four tabs (Home, Shorts, Create and You) and Subscriptions moves to the top horizontal bar as "Subs". Pick tabs by label, not position.
 - Search is the magnifying glass at the top right. Type the query and press Enter.
-- On Android, read [references/android-search-and-filters.md](references/android-search-and-filters.md) before applying Search filters, skipping Sponsored results, sorting a channel's Videos tab or checking the contents of a creator playlist.
+- On Android, read [references/android-search-and-filters.md](references/android-search-and-filters.md) for the tablet Filter button and read-only playlist menu checks, and before applying Search filters, skipping Sponsored results, sorting a channel's Videos tab or checking the contents of a creator playlist.
+- On iPhone, read [references/ios-search-and-filters.md](references/ios-search-and-filters.md) for the four-tab pivot bar, full-screen Search filters (no Apply button), space-drop verification after typing, and transient accessibility label degradation.
 - You holds the history, playlists, Watch later and the account switcher.
 
 ## Watching a video
-- Tap a result's thumbnail or title to open the player. On Android 21.51.x, the title sits above a compact line with the @handle, abbreviated views, likes, upload age and "more", followed by the channel row with Subscribe, thumbs up, Dislike, Share, Ask Gemini and overflow "More actions" (Save sits behind "More actions").
+- Tap a result's thumbnail or title to open the player. On Android 21.51.x, the title sits above a compact line with the @handle, abbreviated views, likes, upload age and "more", followed by the channel row with Subscribe, thumbs up, Dislike, Share, Ask Gemini (labeled "Ask" on some locales such as en-IN) and overflow "More actions" (Save sits behind "More actions").
 - Tap "more" on the metadata line to open the full description sheet for the exact date, view count, like count, chapters and transcript.
 - Comments sit below the action row in a collapsed preview card that shows the total comment count.
 - Tap the video once to show the controls: play or pause in the center, the seek bar and time at the bottom, full screen at the bottom right, and the settings gear (labeled "More options" on Android) for quality, speed and captions. Controls hide again after a few seconds.
@@ -25,6 +26,8 @@ bundle_id: com.google.ios.youtube
 - On Android, read [references/android-description-and-player.md](references/android-description-and-player.md) before expanding the description sheet, opening Chapters or Show transcript, or catching the auto-hiding player Settings sheet.
 - On Android, use [references/android-cli-reliability.md](references/android-cli-reliability.md) for cold CLI recovery, verified media-key playback, chapter selection with missing labels, scrim occlusion, channel tabs and transcript discovery when accessibility output disagrees with the screen.
 - On Android, read [references/android-comments.md](references/android-comments.md) before sorting comments or expanding reply threads.
+- On Android 16 or en-IN/en-GB locales, read [references/android-16-stress-and-nested-sheets.md](references/android-16-stress-and-nested-sheets.md) before handling unlabeled 2-column Shorts search grids, nested Quality or Playback speed sheets, horizontal channel tab overflow or localized button labels.
+- On iPhone, read [references/ios-player-comments-and-shorts.md](references/ios-player-comments-and-shorts.md) for the unnamed Subscribe button trap, warm-daemon overlay capture, sticky footer occlusion, single-tap Close on Transcript, Comments sorting, mini player, and Shorts controls.
 
 ## Ads
 - An ad shows "Sponsored" or "Ad" and a countdown. When "Skip" or "Skip ad" appears at the lower right, tap it. On Android 21.51.x, two overlapping "Skip ad" accessibility nodes share the button bounds, so target the first match by index or resource ID. If no Skip button appears, wait for the ad to end.
@@ -52,6 +55,9 @@ bundle_id: com.google.ios.youtube
 - [references/android-cli-reliability.md](references/android-cli-reliability.md): Android emulator and real-phone findings for live selectors, full snapshots, ad-aware playback verification, visible but unlabeled chapter rows, explicit panel dismissal and read-only channel navigation.
 - [references/android-comments.md](references/android-comments.md): collapsed comment count, Top and Newest sorting, unnamed reply toggles and read-only sheet dismissal on Android.
 - [references/android-shorts.md](references/android-shorts.md): starting a Short from Search or in Incognito, reading unnamed counts, the covered Next Video control, comments and exact stats on Android.
+- [references/android-16-stress-and-nested-sheets.md](references/android-16-stress-and-nested-sheets.md): Android 16 real-phone findings for unlabeled 2-column Shorts search grids, filter reset after Clear, nested Quality and Playback speed sheets, en-IN/en-GB label drift, channel tab overflow and SystemUI focus recovery.
+- [references/ios-search-and-filters.md](references/ios-search-and-filters.md): four-tab pivot bar, full-screen Search filters with no Apply button, multi-word typing verification, and transient accessibility degradation on iPhone.
+- [references/ios-player-comments-and-shorts.md](references/ios-player-comments-and-shorts.md): unnamed Subscribe safety trap, warm-daemon overlay capture, pre-roll ad panels, sticky footer occlusion, Transcript single-tap Close, Comments sort state, mini player, and Shorts on iPhone.
 
 ## Before reporting
 Report counts as the screen shows them (for example 1.2M views or 114,068 views), with the video title or Short handle they belong to. When a child text node disagrees with the accessibility description inside an animated sheet, prefer the settled screenshot or full description label.

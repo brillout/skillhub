@@ -24,7 +24,7 @@ If no account is listed and the task needs the person's email, stop and ask them
 
 ## Reading mail
 - The inbox lists messages newest first: sender, subject, the first line of the body and the time. Unread messages are in bold.
-- The search field at the top ("Search in mail") finds mail by sender, subject or words. Type the query and press Enter, then use the chips under it (such as From, Date and Has attachment) to narrow the results.
+- The search field at the top ("Search in mail") finds mail by sender, subject or words. Type the query and press Enter, then use the chips under it (such as From, Date and Has attachment) to narrow the results. On Gmail 2026.11.02 for Android, the collapsed search bar has empty text and description, so read [references/android-search-drawer-and-compose.md](references/android-search-drawer-and-compose.md) to target it by resource ID.
 - The menu at the top left lists Inbox, Starred, Sent, Drafts, All mail, Spam and the person's labels. The avatar at the top right switches accounts.
 - Tap a message to open it. The subject is at the top, then the sender, the date and the body. A conversation with several messages is collapsed. Tap a collapsed message to expand it.
 
@@ -40,6 +40,7 @@ If no account is listed and the task needs the person's email, stop and ask them
 
 ## Reference guides
 - [references/sign-in-and-guest-gates.md](references/sign-in-and-guest-gates.md): the no-account screens on iPhone and Android and what to do there.
+- [references/android-search-drawer-and-compose.md](references/android-search-drawer-and-compose.md): Android 2026.11.02 empty search bar resource ID, filter chips, drawer unread counts, open-drawer tap-through trap and Compose labels.
 
 ## Before reporting
 Report the sender, subject and date with each value you read, as the screen shows them.

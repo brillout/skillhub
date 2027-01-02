@@ -23,7 +23,9 @@ If the task needs Uber and you see this page, stop and ask the person to sign in
 
 ## Signed in
 - The home screen has a "Where to?" search field and shortcuts for services such as Ride. The bottom bar holds Home, Services, Activity and Account. Pick tabs by label, not position.
-- To check a price, tap "Where to?", enter the pickup and destination, and pick the matching suggestions. The ride list shows each ride type with its price and arrival time.
+- To check a price, tap the search box, enter the pickup and destination, and pick the matching suggestions. The box reads "Where to?", or "Enter pick-up location" when the phone's location is off. Check which field has the cursor before you type.
+- The ride list shows each ride type with its price and arrival time. A row's label can leave out a price that the screen shows, so take a screenshot before you report that a ride has no price.
+- On Android, read [references/ride-list-and-prices.md](references/ride-list-and-prices.md) before you compare prices, read the whole ride list, look for Auto or Bike, or change the destination.
 - Activity lists past and upcoming trips. Open a trip for its date, route and fare.
 
 ## Do not request a ride unless explicitly asked

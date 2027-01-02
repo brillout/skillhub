@@ -55,3 +55,4 @@ bundle_id: com.airbnb.app
 
 ## Reference guides
 - [references/sign-in-and-signup.md](references/sign-in-and-signup.md): signing in or creating an account on iPhone when the task asks for it, including the email code field, the birthdate wheels, the two consent screens and the identity check.
+- [references/android-stays-search.md](references/android-stays-search.md): searching stays on Android with dates, guests, filters and prices, and reading what a listing offers. Open it before you search on Android.

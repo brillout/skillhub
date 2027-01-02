@@ -42,6 +42,7 @@ If the task needs X and you see this screen, stop and ask the person to sign in.
 
 ## Reference guides
 - [references/sign-in-and-guest-gates.md](references/sign-in-and-guest-gates.md): the iPhone notifications onboarding, the signed-out welcome screen on each platform and what to do there.
+- [references/android-navigation-and-recovery.md](references/android-navigation-and-recovery.md): reaching screens and recovering missed taps on Android. The hidden on scroll bottom bar, stale refs across settle animations, icon only tabs that defeat the text selector, coordinate taps that report ok but miss, the search box that has no label until focused, the reply composer that occludes the first reply, and the Home tab that re-refreshes the feed.
 
 ## Before reporting
 Report each value with the @handle and the start of the post it came from, and the counts as the screen shows them (for example 12.4K).

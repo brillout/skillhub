@@ -1,7 +1,7 @@
 ---
 name: web-browser
-description: Open websites in a phone web browser such as Safari, Chrome, Brave, Samsung Internet, Firefox, Edge, Opera or DuckDuckGo, on Android or iPhone. Use when the task names a website, web address or URL (such as example.com), or asks to open, visit, go to or browse a site or the web in any browser, or to use Incognito, close tabs, check Desktop site or find text on a page in Chrome on Android.
-keywords: [browser, website, url, address, web page, new tab, safari, chrome, brave, samsung internet, firefox, edge, opera]
+description: Open websites in a phone web browser such as Safari, Chrome, Brave, Samsung Internet, Firefox, Edge, Opera or DuckDuckGo, on Android or iPhone. Use when the task names a website, web address or URL (such as example.com), or asks to open, visit, go to or browse a site or the web in any browser, or to use Incognito, close tabs, check Desktop site, find text on a page, or manage bookmarks, the Reading list, history and downloads in Chrome on Android.
+keywords: [browser, website, url, address, web page, new tab, safari, chrome, brave, samsung internet, firefox, edge, opera, bookmark, reading list, history, download]
 platform: [android, ios]
 app_package: [com.android.chrome, com.brave.browser, com.sec.android.app.sbrowser, org.mozilla.firefox, com.microsoft.emmx, com.opera.browser, com.duckduckgo.mobile.android]
 bundle_id: [com.apple.mobilesafari, com.google.chrome.ios]
@@ -12,7 +12,7 @@ bundle_id: [com.apple.mobilesafari, com.google.chrome.ios]
 ## Opening a site on another domain
 For Incognito or private browsing on Android, never use `phone_open({url})`: it opens a standard tab and saves the address in the history. Follow [references/android-chrome.md](references/android-chrome.md) instead.
 
-On Android, unless the task names another browser, call `phone_open({url})` with the address. It opens the site in a new Chrome tab without touching the tab in front, and returns the address once it has loaded.
+On Android, unless the task names another browser, call `phone_open({url})` with the address. It opens the site in a new Chrome tab without touching the tab in front, and returns the address once it has loaded. Don't press Back to leave that page: in Chrome it closes the new tab. Use the tab switcher to return to the earlier tab.
 
 If that call fails or isn't available:
 1. Open a new tab first. Tap the tab switcher (the button that shows the tab count) and then its new tab button ("+" or "New tab"), or choose "New tab" in the browser menu. If neither is visible, press Home, long-press the browser's icon and choose "New tab".
@@ -45,6 +45,7 @@ Before scrolling up, check whether the page is already at the top, such as a vis
 
 ## Reference guides
 - [references/android-chrome.md](references/android-chrome.md): read this on Android before you use Incognito, close tabs, check Desktop site or use Find in page in Chrome, or when a page looks empty in the snapshot.
+- [references/android-saved-pages-and-downloads.md](references/android-saved-pages-and-downloads.md): read this on Android before you save, find or delete a bookmark, Reading list page, history entry or download in Chrome, or return to an earlier tab.
 
 ## Before reporting
 Wait for the page to load, check the address bar shows the requested site, then read the page and report what it shows.

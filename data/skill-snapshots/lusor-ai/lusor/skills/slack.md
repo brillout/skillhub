@@ -22,6 +22,7 @@ bundle_id: com.tinyspeck.chatlyio
 ## When the person is signed in
 - Check the workspace name at the top matches the task before reading anything. The person may belong to several.
 - Read the tab labels and the channel list from the screen before tapping. Open a thread with its reply count under the message.
+- On Android, read [references/android-search-threads-saved.md](references/android-search-threads-saved.md) before searching one channel, opening a thread, keeping or clearing a reply draft, or saving and clearing saved items.
 - Report a message with its sender, channel and time as the screen shows them.
 
 ## Do not act for the person

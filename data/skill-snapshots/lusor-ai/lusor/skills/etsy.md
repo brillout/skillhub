@@ -19,8 +19,9 @@ bundle_id: com.etsy.etsyforios
 2. The results show the item count (for example 10,000+ items) and a grid of listings.
 
 ## Filters
-- Tap Filters on the results page. The panel starts with Sort by and Etsy's best, then Category, Item type, Item format, Estimated delivery, Price, Shipping, Ships to and Ships from. Sections after those depend on the item (Material, Color, Occasion and others). Scroll the panel to reach a section.
-- Apply the filters with the panel's button at the bottom, then check that the result count changed.
+- Open the filter panel from the results page. On Android it is an icon with the description `Filter`. The panel starts with Sort by and Etsy's best, then Category, Item type, Item format, Estimated delivery, Price, Shipping, Ships to and Ships from. Sections after those depend on the item (Material, Color, Occasion and others). Scroll the panel to reach a section.
+- Apply the filters with the panel's button at the bottom, then check the selected chips above the results. The count can stay at 10,000+ items.
+- On Android, open [references/android-search-filters-and-real-prices.md](references/android-search-filters-and-real-prices.md) before you sort, set a price range, compare prices or report a listing's price, rating or shipping.
 
 ## Reading a listing
 - Tap a listing's photo or title to open it. The heart on a card adds it to Favorites, so don't tap it unless the task asks.

@@ -27,6 +27,7 @@ bundle_id: com.expedia.bookings
 - After applying, check the chip shows the filter count and the results changed.
 
 ## Reading a listing
+- On Android, read [room rate checks](references/android-room-rate-checks.md) when changing travelers or filters, checking cancellation terms or comparing a result with a room rate.
 - A card shows the photo, name, area, guest rating with the review count and the price. Check whether the price is per night or the total, and whether taxes are included, from the card's labels.
 - Tap a card to open the property and its rooms.
 
